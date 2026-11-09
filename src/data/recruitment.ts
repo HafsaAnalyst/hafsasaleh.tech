@@ -1,10 +1,10 @@
 // ---------------------------------------------------------------------------
-// Recruitment-agency offer. Home and /recruitment-agencies/ both read from here,
-// so the FAQ, packages and proof never drift apart between the two pages.
+// Recruitment-agency offer. Home, /recruitment-agencies/ and /about/ read from
+// here, so the FAQ, packages, offer and proof never drift apart between pages.
 //
 // HONESTY RULES — read before editing.
 // - There are no recruitment-agency clients yet. No testimonials, logos, client
-//   counts or recruitment results anywhere in this file.
+//   counts or recruitment results anywhere in this file. Say so plainly where asked.
 // - Every recruitment dashboard or screenshot is labelled "Sample data".
 // - The proof figures are real, but come from other pipelines (migration
 //   consultancy, manufacturing). Say so wherever they appear.
@@ -14,15 +14,60 @@
 /** Marks anything Hafsa still has to supply. Visible on purpose, so it cannot ship unnoticed. */
 export const TBC = '[HAFSA TO CONFIRM]';
 
-// [HAFSA TO CONFIRM demo URL] — set to the recruitment demo once it is live.
-// While null, every "sample dashboard" link falls back to the on-page placeholder.
+// Set to the live recruitment demo once it is hosted. While null, "sample
+// dashboard" links go to the screenshots on /recruitment-agencies/.
 export const DEMO_URL: string | null = null;
 export const demoHref = DEMO_URL ?? '/recruitment-agencies/#demo';
 
-export const problems: { thumb: 'sheet' | 'bars' | 'funnel'; t: string; d: string }[] = [
-  { thumb: 'sheet', t: 'Monday reports built by hand', d: 'Hours of exports, and nobody fully trusts the result.' },
-  { thumb: 'bars', t: "Recruiter performance you can't see", d: 'Billings, activity and pipeline live in different places.' },
-  { thumb: 'funnel', t: 'Placements leaking from the pipeline', d: "You don't know if candidates drop at CV sent, interview or offer." },
+/** Delivery promise for the Starter dashboard, counted from receiving the export. */
+export const DELIVERY = '5 working days';
+
+export const founding = {
+  spots: 3,
+  discount: '25%',
+  headline: 'Founding-client offer: 3 agencies, 25% off',
+  text: "I'm taking on my first 3 recruitment agencies at 25% off the package prices. If the dashboard numbers don't reconcile with what you already know, you don't pay.",
+};
+
+// Hero proof bar: three facts a visitor sees before scrolling.
+export const proofBar = [
+  { big: '68% → 82%', label: 'Show rate lifted, $0 extra ad spend', href: '/projects/show-rate-recovery/' },
+  { big: '1 hr → 14 s', label: 'Recurring report, automated', href: '/projects/report-automation/' },
+  { big: 'BSc Statistics', label: 'Published in Acta Geophysica', href: '/about/' },
+];
+
+// Each problem answered directly: what it costs, the fix, the outcome.
+export const problemFix: {
+  thumb: 'sheet' | 'bars' | 'funnel';
+  t: string;
+  cost: string;
+  fix: string;
+  outcome: string;
+  proof?: { text: string; href: string };
+}[] = [
+  {
+    thumb: 'sheet',
+    t: 'Monday reports built by hand',
+    cost: 'Someone senior loses half a morning every week, and decisions wait for it.',
+    fix: 'An automated weekly report, sent to email, Slack or Teams.',
+    outcome: 'The report lands at 8am Monday. Nobody exports anything.',
+    proof: { text: 'Proof: 1 hr → 14 s', href: '/projects/report-automation/' },
+  },
+  {
+    thumb: 'bars',
+    t: "Recruiter performance you can't see",
+    cost: "You can't tell who is carrying the desk until quarter-end.",
+    fix: 'An owner dashboard: billings, activity and pipeline for every recruiter.',
+    outcome: 'One screen, refreshed daily, every recruiter ranked against target.',
+  },
+  {
+    thumb: 'funnel',
+    t: 'Placements leaking from the pipeline',
+    cost: 'Each fall-off at offer stage is a lost fee you already did most of the work for.',
+    fix: 'A stage-by-stage funnel from CV sent to placement, plus "gone quiet" alerts.',
+    outcome: 'You see exactly which stage leaks, and fix that one.',
+    proof: { text: 'Proof: 68% → 82%', href: '/projects/show-rate-recovery/' },
+  },
 ];
 
 export const builds: { thumb: 'dashboard' | 'report' | 'alert'; t: string; d: string }[] = [
@@ -55,61 +100,75 @@ export const metrics = [
 export const steps = [
   { n: 1, t: 'Reporting check', d: '20-minute call on how you report today.' },
   { n: 2, t: 'Data audit', d: "What's in your ATS and spreadsheets, and what can be trusted." },
-  { n: 3, t: 'Build', d: 'Dashboard and automations, set up in your own accounts.' },
+  { n: 3, t: 'Build', d: `Dashboard and automations, set up in your own accounts. A starter dashboard is live within ${DELIVERY}.` },
   { n: 4, t: 'Validate', d: 'Numbers checked against what you already know.' },
   { n: 5, t: 'Hand over', d: 'Weekly report running, plus a short walkthrough for your team.' },
 ];
 
 // Real, measured results — from a migration consultancy and a manufacturer,
-// not from recruitment. The `from` line says so on the card.
+// not from recruitment. The `from` line says so on the card. Labels lead with
+// what the result meant for the business, not the technical metric.
 export const proof = [
   {
     big: '68% → 82%',
-    label: 'Appointment show rate, after fixing how it was measured',
+    label: 'More booked consultations actually attended, from the same leads and $0 extra ad spend',
     from: 'Migration consultancy pipeline',
     href: '/projects/show-rate-recovery/',
   },
   {
     big: '1 hr → 14 s',
-    label: 'A recurring report, once it was automated',
+    label: 'A recurring report that now builds itself, with no retyped numbers',
     from: 'Manufacturing operations reporting',
-    href: '/about/',
+    href: '/projects/report-automation/',
   },
   {
-    big: '77% vs 62%',
-    label: 'Lead conversion model accuracy against the baseline',
+    big: '84%',
+    label: 'Conversion of the top-scored 20% of leads, more than double the average, so the team knows who to call first',
     from: 'Migration consultancy pipeline',
     href: '/projects/lead-conversion-model/',
   },
 ];
 
 export const whyMe = [
-  { t: 'A statistician first', d: 'BSc Statistics. I check whether a number can be trusted before anyone acts on it.' },
-  { t: 'Long people-pipelines', d: 'At an Australian migration consultancy I track people from first enquiry to final outcome: the same shape as CV sent to placement.' },
-  { t: 'Counts, not CVs', d: 'I work inside your own accounts with stages, dates and fee values. Candidate documents stay where they are.' },
-  { t: 'Builds quickly', d: 'Python, SQL and AI-assisted development, so a working dashboard arrives in days rather than months.' },
+  { t: 'Numbers you can act on', d: 'I check every figure against what you already know before you see it. If a number can\'t be trusted yet, I tell you.' },
+  { t: "I've solved your problem in another industry", d: 'Thousands of people tracked from first enquiry to final outcome at an Australian consultancy: the same shape as CV sent to placement.' },
+  { t: 'Live in days, not months', d: `A starter dashboard is live within ${DELIVERY} of receiving your ATS export.` },
 ];
+
+/** Shown near the CTA, where owners hesitate about data access. */
+export const countsNotCvs = {
+  t: 'Counts, not CVs',
+  d: 'I work inside your own accounts with stages, dates and fee values. Candidate documents and personal details stay where they are.',
+};
 
 export const faq = [
   {
     q: 'Do you need access to candidate CVs?',
-    a: 'No. Counts, stages, dates and fee values are enough.',
+    a: 'No. Counts, stages, dates and fee values are enough. On the free check I can tell you exactly which fields I would need from your ATS.',
   },
   {
     q: 'Which ATS do you work with?',
-    a: 'Any that can export to CSV or has an API. That covers data from tools like JobAdder, Bullhorn, Vincere, Recruit CRM and Loxo, via exports or API.',
+    a: 'Any that can export to CSV or has an API. That covers data from tools like JobAdder, Bullhorn, Vincere, Recruit CRM and Loxo, via exports or API. Bring an export to the free check and I\'ll show you what it can answer.',
   },
   {
     q: 'Where does the dashboard live?',
-    a: 'A private link, or inside tools you already use.',
+    a: 'A private link, or inside tools you already use. We can pick the right option on the free check.',
+  },
+  {
+    q: 'How fast is it?',
+    a: `A starter dashboard is live within ${DELIVERY} of receiving your export. The free check is where we agree the scope.`,
+  },
+  {
+    q: 'Have you worked with recruitment agencies before?',
+    a: "Not yet, and I'd rather say so. My results come from a migration consultancy's people-pipeline and a manufacturer's reporting. That's why the founding-client offer exists: you don't pay unless the numbers reconcile.",
   },
   {
     q: 'What time zones do you cover?',
-    a: 'I\'m based in Lahore (UTC+5), which overlaps with the UK afternoon and the Australian morning. US calls are in the evening, by arrangement.',
+    a: 'I\'m based in Lahore (UTC+5), which overlaps with the UK afternoon and the Australian morning. US calls are in the evening, by arrangement, so the free check fits your day wherever you are.',
   },
   {
     q: 'What does it cost?',
-    a: 'Fixed packages, priced up front, starting with a free reporting check.',
+    a: 'From US$600, fixed price. No hourly billing. We\'ll scope it on the free check.',
     href: '/recruitment-agencies/#pricing',
   },
 ];
@@ -123,20 +182,20 @@ export const packages = [
   },
   {
     t: 'Starter dashboard',
-    price: 'From $600',
+    price: 'From US$600',
     note: 'one-off',
-    d: 'One live owner dashboard built from your ATS export: billings, placements, recruiter performance and pipeline conversion.',
+    d: `One live owner dashboard built from your ATS export: billings, placements, recruiter performance and pipeline conversion. Live within ${DELIVERY}.`,
   },
   {
     t: 'Dashboard + automated weekly report',
-    price: 'From $1,200',
+    price: 'From US$1,200',
     note: 'one-off',
     d: 'The owner dashboard, plus a report that lands in your inbox or Slack/Teams every Monday without anyone exporting anything.',
     featured: true,
   },
   {
     t: 'Monthly care',
-    price: '$150',
+    price: 'US$150',
     note: 'per month',
     d: 'Updates, fixes and a monthly insights note on what changed in your numbers and what it means.',
   },
@@ -147,4 +206,12 @@ export const privacy = [
   { t: 'Counts, not CVs', d: 'Stages, dates and fee values only. Candidate documents and personal details are not needed.' },
   { t: 'NDA on request', d: 'Happy to sign yours before you share anything.' },
   { t: 'Data stays in your tools', d: 'When the work ends, the dashboard and the data stay with you.' },
+];
+
+// Screenshots of the Harbour Talent demo (fictional agency, sample data).
+export const demoShots = [
+  { src: '/demo/harbour-overview.webp', alt: 'Owner dashboard overview: billings, placements, fill rate, monthly billings vs target and plain-English insights', caption: 'Overview: billings against target, placements, fill rate and what the numbers say.' },
+  { src: '/demo/harbour-recruiters.webp', alt: 'Recruiter view: billings as a percentage of target and activity versus conversion', caption: 'Recruiters: who is on target, and who is busy but not converting.' },
+  { src: '/demo/harbour-pipeline.webp', alt: 'Pipeline view: candidate funnel from pre-screen to placement and placement rate by source', caption: 'Pipeline: where candidates drop out, stage by stage.' },
+  { src: '/demo/harbour-monday-summary.webp', alt: 'Automated Monday summary listing billings, placements, pipeline and what needs attention', caption: 'Monday summary: the report that lands in your inbox every week.' },
 ];

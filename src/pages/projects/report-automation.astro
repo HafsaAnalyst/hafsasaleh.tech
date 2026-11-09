@@ -1,0 +1,82 @@
+---
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+import StorySteps from '../../components/StorySteps.astro';
+import Figure from '../../components/charts/Figure.astro';
+import BarChart from '../../components/charts/BarChart.astro';
+import StatBand from '../../components/charts/StatBand.astro';
+
+// Every figure here comes from the original project record: 1 hour → 14 seconds,
+// transcription errors removed, 4+ team hours reclaimed per run.
+const steps = [
+  {
+    kicker: 'The problem',
+    headline: 'An hour of copy-and-paste, every single run',
+    body:
+      'A recurring operations report was built by hand from SAP/ERP exports: pull the data, reshape it in Excel, retype figures into the report. It took an hour of analyst time each run, and every manual step was a chance to mistype a number that production leadership would then act on.',
+  },
+  {
+    kicker: 'What it cost',
+    headline: 'Time, and trust in the numbers',
+    body:
+      'The hour was the visible cost. The hidden one was transcription errors: when a figure is retyped, nobody can be fully sure it matches the source, so the people acting on it are trusting a copy.',
+  },
+  {
+    kicker: 'What I did',
+    headline: 'Replaced the manual steps with one pipeline',
+    body:
+      'I wrote a Python pipeline (Pandas and OpenPyXL) that reads the exports, applies the same transformations every time, and writes the finished report. Same inputs, same rules, no retyping.',
+  },
+  {
+    kicker: 'The result',
+    headline: '1 hour → 14 seconds, with no transcription errors',
+    body:
+      'The report now builds in 14 seconds. Because nothing is retyped, the transcription errors are gone, and the automation reclaimed 4+ team hours per run.',
+  },
+];
+---
+
+<CaseStudyLayout
+  title="The report that took an hour now takes 14 seconds"
+  eyebrow="Impact story · Manual reporting → Automation"
+  hook="A recurring report rebuilt by hand from SAP exports every run. One pipeline later, it builds itself, and nobody retypes a number again."
+  description="A recurring operations report built by hand from SAP/ERP exports took an hour per run. A Python pipeline cut it to 14 seconds, removed transcription errors and reclaimed 4+ team hours per run."
+  org="Sapphire Finishing Mills"
+  year="2024"
+  stack={['Python', 'Pandas', 'OpenPyXL', 'SAP/ERP exports', 'Process automation']}
+>
+  <p class="lead">
+    Most reporting pain isn't analysis. It's the copying, reshaping and retyping that
+    happens before anyone gets to look at the numbers.
+  </p>
+
+  <StorySteps steps={steps} />
+
+  <Figure title="Time to build the report, per run" sub="Before and after the pipeline">
+    <BarChart
+      rows={[
+        { label: 'By hand', value: 3600, display: '60 min' },
+        { label: 'Automated', value: 14, display: '14 s' },
+      ]}
+      highlight={['Automated']}
+      categoryHeader="Method"
+      valueHeader="Time per run"
+    />
+  </Figure>
+
+  <StatBand
+    stats={[
+      { value: '14 s', label: 'Per run, down from 1 hour' },
+      { value: '4+ hrs', label: 'Team time reclaimed per run' },
+      { value: '0', label: 'Retyped figures' },
+      { value: 'Same', label: 'Source data and rules' },
+    ]}
+  />
+
+  <h2>Why this matters for a recruitment agency</h2>
+  <p>
+    The Monday report in most agencies is the same job: export from the ATS, reshape in
+    Excel, retype into a summary, and hope nothing slipped. Billings, placements and
+    pipeline numbers can be pulled and assembled the same way, every week, without anyone
+    touching a spreadsheet.
+  </p>
+</CaseStudyLayout>

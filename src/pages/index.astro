@@ -4,8 +4,11 @@ import SampleDashboard from '../components/SampleDashboard.astro';
 import Row from '../components/Row.astro';
 import Thumb from '../components/Thumb.astro';
 import CtaCard from '../components/CtaCard.astro';
+import CostCalculator from '../components/CostCalculator.astro';
 import { site } from '../site';
-import { problems, builds, steps, proof, whyMe, faq, demoHref } from '../data/recruitment';
+import {
+  proofBar, problemFix, steps, proof, whyMe, countsNotCvs, faq, founding, DELIVERY,
+} from '../data/recruitment';
 ---
 
 <BaseLayout
@@ -13,60 +16,77 @@ import { problems, builds, steps, proof, whyMe, faq, demoHref } from '../data/re
   description={site.description}
 >
   <div class="index">
-    <!-- ============ HEADER ============ -->
+    <!-- ============ 1. HERO + PROOF BAR ============ -->
     <header class="index-header">
       <p class="eyebrow">Dashboards &amp; reporting automation for recruitment agencies</p>
       <h1>Know which recruiters, clients and candidates actually make you money.</h1>
       <p class="intro">
         Your ATS already holds the answers. I turn it into a live dashboard and an automated
-        Monday report, so you stop rebuilding numbers in Excel.
+        Monday report, live within {DELIVERY}, so you stop rebuilding numbers in Excel.
       </p>
       <div class="actions">
-        <a class="btn btn-primary" href={site.booking} rel="noopener">Book a free 20-minute reporting check</a>
-        <a class="text-link" href={demoHref}>See a sample dashboard →</a>
+        <a class="btn btn-primary" href={site.booking} rel="noopener">Book a free reporting check</a>
+        <a class="text-link" href="#demo">See a sample dashboard →</a>
       </div>
+
+      <ul class="proof-bar">
+        {proofBar.map((p) => (
+          <li>
+            <a href={p.href}>
+              <span class="pb-big">{p.big}</span>
+              <span class="pb-label">{p.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </header>
 
-    <!-- ============ PROBLEMS ============ -->
+    <!-- ============ 2. PROBLEM → FIX → OUTCOME ============ -->
     <section class="section">
-      <h2>Sound familiar?</h2>
+      <h2>Sound familiar? Here's the fix.</h2>
       <ul class="rows">
-        {problems.map((p, i) => (
-          <Row label={`Problem ${i + 1}`} title={p.t} text={p.d}>
+        {problemFix.map((p, i) => (
+          <Row label={`Problem ${i + 1}`} title={p.t}>
             <Thumb slot="thumb" kind={p.thumb} />
+            <dl class="pfo">
+              <div><dt>What it costs</dt><dd>{p.cost}</dd></div>
+              <div><dt>The fix</dt><dd>{p.fix}</dd></div>
+              <div><dt>The outcome</dt><dd>{p.outcome}{p.proof && <> <a href={p.proof.href}>{p.proof.text} →</a></>}</dd></div>
+            </dl>
           </Row>
         ))}
       </ul>
     </section>
 
-    <!-- ============ WHAT I BUILD ============ -->
+    <!-- ============ 3. RESULTS ============ -->
     <section class="section">
-      <h2>What I build for recruitment agencies</h2>
+      <h2>Results from pipelines like yours</h2>
       <p class="section-intro">
-        A recruitment agency dashboard and the reporting around it, built from the data
-        already in your ATS and spreadsheets.
+        <strong>Same pipeline problem, different industry.</strong> People moving through
+        stages, and numbers nobody trusted. Here's what changed when I fixed it.
       </p>
       <ul class="rows">
-        {builds.map((b) => (
-          <Row label="What you get" title={b.t} text={b.d} href="/recruitment-agencies/">
-            <Thumb slot="thumb" kind={b.thumb} />
+        {proof.map((s) => (
+          <Row label={s.from} title={s.label} href={s.href}>
+            <Thumb slot="thumb" kind="text" value={s.big} />
+            <a class="read" href={s.href}>Read the case study →</a>
           </Row>
         ))}
-        <CtaCard inList />
       </ul>
     </section>
 
-    <!-- ============ SAMPLE DASHBOARD ============ -->
-    <section class="section">
+    <!-- ============ 4. SAMPLE DASHBOARD ============ -->
+    <section class="section" id="demo">
       <h2>A recruiter performance dashboard, at a glance</h2>
       <p class="section-intro">
-        Billings, placements and pipeline conversion on one screen, refreshed without anyone
-        exporting a thing.
+        This is the kind of owner dashboard I build: billings against target, recruiter
+        performance, where placements leak, and a Monday summary. Built on sample data for a
+        fictional agency.
       </p>
       <SampleDashboard />
     </section>
 
-    <!-- ============ HOW IT WORKS ============ -->
+    <!-- ============ 5. HOW IT WORKS ============ -->
     <section class="section">
       <h2>How it works</h2>
       <ul class="rows compact">
@@ -75,39 +95,38 @@ import { problems, builds, steps, proof, whyMe, faq, demoHref } from '../data/re
             <Thumb slot="thumb" kind="text" value={String(s.n).padStart(2, '0')} />
           </Row>
         ))}
+        <CtaCard inList heading="See where your numbers leak" button="Book a free reporting check" />
       </ul>
     </section>
 
-    <!-- ============ PROOF ============ -->
-    <section class="section">
-      <h2>Results from other pipelines like yours</h2>
-      <p class="section-intro">
-        Measured results from a migration consultancy and a manufacturer, not from recruitment
-        agencies. Same shape of problem: people or orders moving through stages, and reporting
-        nobody trusted.
-      </p>
-      <ul class="rows">
-        {proof.map((s) => (
-          <Row label={s.from} title={s.label} href={s.href}>
-            <Thumb slot="thumb" kind="text" value={s.big} />
-          </Row>
-        ))}
-      </ul>
-    </section>
-
-    <!-- ============ WHY ME ============ -->
+    <!-- ============ 6. WHY ME ============ -->
     <section class="section">
       <h2>Why me</h2>
       <ul class="rows compact">
         {whyMe.map((x) => <Row title={x.t} text={x.d} />)}
       </ul>
-      <div class="actions">
-        <a class="text-link" href="/about/">More about me →</a>
-        <a class="text-link" href="/projects/show-rate-recovery/">Read a case study →</a>
+      <div class="callout">
+        <p class="date">{countsNotCvs.t}</p>
+        <p>{countsNotCvs.d}</p>
       </div>
     </section>
 
-    <!-- ============ FAQ ============ -->
+    <!-- ============ 7. PRICING + FOUNDING OFFER ============ -->
+    <section class="section">
+      <h2>Fixed prices, no hourly billing</h2>
+      <p class="section-intro">
+        Packages from <strong>US$600</strong>, agreed before any work starts.
+        <a class="inline" href="/recruitment-agencies/#pricing">See all packages →</a>
+      </p>
+      <div class="founding">
+        <p class="date">Founding clients</p>
+        <h3>{founding.headline}</h3>
+        <p>{founding.text}</p>
+        <a class="btn btn-primary" href={site.booking} rel="noopener">Get your Monday report automated</a>
+      </div>
+    </section>
+
+    <!-- ============ 8. FAQ ============ -->
     <section class="section">
       <h2>Questions owners ask</h2>
       <div class="faq">
@@ -120,7 +139,65 @@ import { problems, builds, steps, proof, whyMe, faq, demoHref } from '../data/re
       </div>
     </section>
 
-    <!-- ============ FINAL CTA ============ -->
-    <CtaCard heading="If your weekly reporting takes more than an hour, let's talk." button="Book a free 20-minute reporting check" />
+    <!-- ============ 9. NOT READY? CALCULATOR ============ -->
+    <section class="section">
+      <h2>Not ready to book? Work out what Monday reporting costs you</h2>
+      <CostCalculator />
+    </section>
+
+    <!-- ============ 10. FINAL CTA ============ -->
+    <CtaCard
+      heading="If your weekly reporting takes more than an hour, let's talk."
+      button="Book a free 20-minute reporting check"
+      fine={`Founding-client offer: ${founding.spots} agencies at ${founding.discount} off, and you don't pay if the numbers don't reconcile.`}
+    />
   </div>
 </BaseLayout>
+
+<style>
+  /* ---- hero proof bar ---- */
+  .proof-bar {
+    list-style: none; padding: 0; margin: 40px 0 0;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .proof-bar li + li { border-left: 1px solid var(--line); }
+  .proof-bar a { display: flex; flex-direction: column; gap: 4px; padding: 20px 16px; text-decoration: none; height: 100%; }
+  .proof-bar li:first-child a { padding-left: 0; }
+  .proof-bar a:hover .pb-big { color: var(--accent); }
+  .pb-big { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.15; color: var(--accent-ink); }
+  .pb-label { font-size: 13px; line-height: 1.4; color: var(--muted); }
+
+  /* ---- problem / fix / outcome ---- */
+  .pfo { margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
+  .pfo div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 10px; }
+  .pfo dt { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--faint); padding-top: 2px; }
+  .pfo dd { margin: 0; color: var(--muted); }
+  .pfo div:last-child dd { color: var(--ink); }
+  .pfo a, .read, .inline { color: var(--accent-ink); font-weight: 700; text-decoration: none; }
+  .pfo a:hover, .read:hover, .inline:hover { color: var(--accent); }
+  .read { display: inline-block; margin-top: 6px; font-size: 14px; }
+
+  /* ---- callout + founding ---- */
+  .callout {
+    margin-top: 24px; padding: 18px 20px;
+    border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0;
+  }
+  .callout p:last-child { color: var(--ink); margin-top: 4px; }
+  .founding {
+    margin-top: 24px; padding: 28px; border-radius: 14px;
+    border: 1px solid var(--accent); background: var(--accent-tint);
+  }
+  .founding h3 { margin: 6px 0 8px; }
+  .founding p:not(.date) { color: var(--ink-2); }
+  .founding .btn { margin-top: 18px; }
+
+  @media (max-width: 640px) {
+    .proof-bar { grid-template-columns: 1fr; }
+    .proof-bar li + li { border-left: 0; border-top: 1px solid var(--line); }
+    .proof-bar a { padding: 14px 0; flex-direction: row; align-items: baseline; gap: 12px; }
+    .pb-big { font-size: 19px; min-width: 7.2rem; }
+    .pfo div { grid-template-columns: 1fr; gap: 2px; }
+    .founding { padding: 22px 18px; }
+  }
+</style>

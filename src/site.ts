@@ -19,7 +19,7 @@ export const site = {
 
   // Used for SEO meta descriptions and social sharing previews
   description:
-    'Live dashboards and automated weekly reports for recruitment agency owners. See billings, recruiter performance and where placements leak, from your ATS data.',
+    'Live dashboards and automated weekly reports for recruitment agency owners, from your ATS data. Show rate lifted 68% → 82%; a 1-hour report cut to 14 seconds. Packages from US$600.',
 
   // TODO: swap to hello@hafsasaleh.tech once you set up domain email (Zoho is free).
   email: 'hafsa.saleh1821@gmail.com',

@@ -1,0 +1,61 @@
+---
+// Reporting-cost calculator: hours per week × hourly cost × 52. Runs entirely in
+// the browser; the figures are the visitor's own, nothing is sent anywhere.
+import { site } from '../site';
+---
+
+<div class="calc" data-calc>
+  <div class="inputs">
+    <label>
+      Hours a week spent on reporting
+      <input type="number" name="hours" min="0" max="80" step="0.5" value="4" inputmode="decimal" />
+    </label>
+    <label>
+      Hourly cost of whoever does it (US$)
+      <input type="number" name="rate" min="0" max="1000" step="5" value="50" inputmode="decimal" />
+    </label>
+  </div>
+  <p class="result" aria-live="polite">
+    That's <b data-out="cost">US$10,400</b> a year, and <b data-out="hours">208 hours</b>,
+    spent rebuilding numbers by hand.
+  </p>
+  <p class="note">Your own figures. Nothing you type here is sent anywhere.</p>
+  <a class="btn btn-primary" href={site.booking} rel="noopener">Get those hours back</a>
+</div>
+
+<style>
+  .calc {
+    margin-top: 24px; padding: 28px; border-radius: 14px;
+    background: var(--surface-2); border: 1px solid var(--card-line);
+  }
+  .inputs { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  label { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--title); }
+  input {
+    font: 400 18px var(--font-body); color: var(--ink);
+    background: var(--paper); border: 1px solid var(--card-line); border-radius: 8px;
+    padding: 12px 14px; width: 100%;
+  }
+  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .result { margin-top: 20px; font-size: 18px; color: var(--ink); }
+  .result b { font-family: var(--font-display); color: var(--accent-ink); }
+  .note { font-size: 13px; color: var(--faint); margin-top: 6px; }
+  .calc .btn { margin-top: 18px; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-calc]').forEach((root) => {
+    const hours = root.querySelector<HTMLInputElement>('input[name="hours"]')!;
+    const rate = root.querySelector<HTMLInputElement>('input[name="rate"]')!;
+    const outCost = root.querySelector('[data-out="cost"]')!;
+    const outHours = root.querySelector('[data-out="hours"]')!;
+    const update = () => {
+      const h = Math.max(0, Number(hours.value) || 0);
+      const r = Math.max(0, Number(rate.value) || 0);
+      outCost.textContent = `US$${Math.round(h * r * 52).toLocaleString('en-US')}`;
+      outHours.textContent = `${Math.round(h * 52).toLocaleString('en-US')} hours`;
+    };
+    hours.addEventListener('input', update);
+    rate.addEventListener('input', update);
+    update();
+  });
+</script>
