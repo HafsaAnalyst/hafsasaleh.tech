@@ -6,7 +6,7 @@ const channels = [
   { label: 'Email', value: site.email, href: `mailto:${site.email}`, note: 'Fastest way to reach me' },
   { label: 'WhatsApp', value: 'Message me', href: site.whatsapp ? `https://wa.me/${site.whatsapp}` : '', note: 'Quick questions and call scheduling' },
   { label: 'LinkedIn', value: 'Connect with me', href: site.socials.linkedin, note: 'Roles and professional enquiries' },
-  { label: 'Upwork', value: 'Hire me on Upwork', href: site.socials.upwork, note: 'Contract analytics and dashboard work' },
+  { label: 'Upwork', value: 'See my fixed-price projects', href: '/upwork/', note: 'Dashboards, reporting and automation packages, ordered through Upwork' },
   { label: 'Fiverr', value: 'Hire me on Fiverr', href: site.socials.fiverr, note: 'Packaged, fixed-scope projects' },
   { label: 'GitHub', value: 'See my code', href: site.socials.github, note: 'Repositories and notebooks' },
 ].filter((c) => Boolean(c.href));

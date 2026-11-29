@@ -55,5 +55,6 @@ export const nav = [
 
 export const moreNav = [
   { href: '/recruitment-agencies/#pricing', label: 'Packages' },
+  { href: '/upwork/', label: 'Upwork projects' },
   { href: '/contact/', label: 'Contact' },
 ];
