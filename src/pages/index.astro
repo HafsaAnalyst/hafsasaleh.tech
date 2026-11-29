@@ -7,7 +7,7 @@ import CtaCard from '../components/CtaCard.astro';
 import CostCalculator from '../components/CostCalculator.astro';
 import { site } from '../site';
 import {
-  proofBar, problemFix, steps, proof, whyMe, countsNotCvs, faq, founding, DELIVERY,
+  proofBar, beforeAfter, problemFix, steps, proof, whyMe, countsNotCvs, faq, founding, DELIVERY,
 } from '../data/recruitment';
 ---
 
@@ -39,13 +39,33 @@ import {
         {proofBar.map((p) => (
           <li>
             <a href={p.href}>
-              <span class="pb-big">{p.big}</span>
+              {/* Final value is in the HTML; the count-up only animates up to it. */}
+              <span class="pb-big" data-count={/^\d/.test(p.big) ? p.big : undefined}>{p.big}</span>
               <span class="pb-label">{p.label}</span>
             </a>
           </li>
         ))}
       </ul>
     </header>
+
+    <!-- ============ 1b. BEFORE / AFTER ============ -->
+    <section class="section">
+      <p class="eyebrow">Before and after</p>
+      <h2>What changes when your reporting runs itself</h2>
+      <div class="ba">
+        <div class="ba-col before">
+          <p class="date">Before</p>
+          <ul>{beforeAfter.before.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="ba-col after">
+          <p class="date">After</p>
+          <ul>{beforeAfter.after.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href={site.booking} rel="noopener">Get your free reporting check</a>
+      </div>
+    </section>
 
     <!-- ============ 2. PROBLEM → FIX → OUTCOME ============ -->
     <section class="section services-section">
@@ -170,7 +190,7 @@ import {
   /* ---- hero proof bar ---- */
   .proof-bar {
     list-style: none; padding: 0; margin: 40px 0 0;
-    display: grid; grid-template-columns: repeat(3, 1fr);
+    display: grid; grid-template-columns: repeat(4, 1fr);
     border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   }
   .proof-bar li + li { border-left: 1px solid var(--line); }
@@ -204,12 +224,63 @@ import {
   .founding p:not(.date) { color: var(--ink-2); }
   .founding .btn { margin-top: 18px; }
 
+  /* ---- before / after ---- */
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+  .ba-col { padding: 26px 28px; border: 1px solid var(--line); background: var(--surface-2); }
+  .ba-col.after { border-color: var(--accent); background: var(--accent-tint); }
+  .ba-col ul { list-style: none; padding: 0; margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
+  .ba-col li { position: relative; padding-left: 28px; color: var(--ink-2); }
+  .ba-col li::before { position: absolute; left: 0; top: 0; font-weight: 700; }
+  .before li::before { content: '✕'; color: var(--faint); }
+  .after li::before { content: '✓'; color: var(--accent-ink); }
+  .after li { color: var(--ink); }
+
+  @media (max-width: 900px) {
+    .proof-bar { grid-template-columns: 1fr 1fr; }
+    .proof-bar li:nth-child(3) { border-left: 0; }
+    .proof-bar li:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .proof-bar li:nth-child(3) a { padding-left: 0; }
+  }
   @media (max-width: 640px) {
-    .proof-bar { grid-template-columns: 1fr; }
-    .proof-bar li + li { border-left: 0; border-top: 1px solid var(--line); }
-    .proof-bar a { padding: 14px 0; flex-direction: row; align-items: baseline; gap: 12px; }
-    .pb-big { font-size: 19px; min-width: 7.2rem; }
+    .ba { grid-template-columns: 1fr; }
+    .ba-col { padding: 20px; }
+    .proof-bar a { padding: 14px 10px; }
+    .pb-big { font-size: 19px; }
     .pfo div { grid-template-columns: 1fr; gap: 2px; }
     .founding { padding: 22px 18px; }
   }
 </style>
+
+<script>
+  // Count-up on the stats row. The final value is already in the HTML, so with no
+  // JS, no IntersectionObserver or reduced motion, the real number is what shows.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    const animate = (el: HTMLElement) => {
+      const final = el.dataset.count ?? '';
+      // Animate only the numeric runs, leaving arrows, %, + and words in place.
+      const parts = final.split(/(\d[\d,.]*)/);
+      const nums = parts.map((p) => (/^\d/.test(p) ? parseFloat(p.replace(/,/g, '')) : null));
+      const t0 = performance.now();
+      const dur = 900;
+      const step = (now: number) => {
+        const prog = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - prog, 3);
+        el.textContent = parts
+          .map((p, i) => (nums[i] === null ? p : Math.round(nums[i]! * eased).toLocaleString('en-US')))
+          .join('');
+        if (prog < 1) requestAnimationFrame(step);
+        else el.textContent = final; // always land exactly on the real value
+      };
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        animate(en.target as HTMLElement);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll<HTMLElement>('.pb-big[data-count]').forEach((el) => io.observe(el));
+  }
+</script>

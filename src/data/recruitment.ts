@@ -29,12 +29,30 @@ export const founding = {
   text: "I'm taking on my first 3 recruitment agencies at 25% off the package prices. If the dashboard numbers don't reconcile with what you already know, you don't pay.",
 };
 
-// Hero proof bar: three facts a visitor sees before scrolling.
+// Hero stats row: four facts a visitor sees before scrolling. Every figure is
+// real (from Hafsa's own work); never replace these with invented numbers.
 export const proofBar = [
+  { big: '5,200+', label: 'Leads tracked from enquiry to outcome', href: '/projects/show-rate-recovery/' },
   { big: '68% → 82%', label: 'Show rate lifted, $0 extra ad spend', href: '/projects/show-rate-recovery/' },
   { big: '1 hr → 14 s', label: 'Recurring report, automated', href: '/projects/report-automation/' },
-  { big: 'BSc Statistics', label: 'Published in Acta Geophysica', href: '/about/' },
+  { big: 'Since 2022', label: 'Analysing data, BSc Statistics', href: '/about/' },
 ];
+
+// Before / after, in the owner's terms. Describes the service, not a client result.
+export const beforeAfter = {
+  before: [
+    'Monday morning lost to exporting from the ATS into Excel',
+    'Recruiter performance argued about, not measured',
+    'Fall-offs discovered after the fee is already lost',
+    'Three spreadsheets, three different answers',
+  ],
+  after: [
+    'A Monday report in your inbox at 8am, built automatically',
+    'Every recruiter ranked against target, refreshed daily',
+    'A stage-by-stage funnel showing exactly where placements leak',
+    'One set of numbers the whole team agrees on',
+  ],
+};
 
 // Each problem answered directly: what it costs, the fix, the outcome.
 export const problemFix: {
@@ -161,6 +179,10 @@ export const faq = [
   {
     q: 'Have you worked with recruitment agencies before?',
     a: "Not yet, and I'd rather say so. My results come from a migration consultancy's people-pipeline and a manufacturer's reporting. That's why the founding-client offer exists: you don't pay unless the numbers reconcile.",
+  },
+  {
+    q: 'Is this a long-term commitment?',
+    a: 'No. The dashboard and weekly report are one-off builds that stay yours. Monthly care is optional. The free check is where we work out which you actually need.',
   },
   {
     q: 'What time zones do you cover?',

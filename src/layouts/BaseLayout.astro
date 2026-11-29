@@ -1,5 +1,6 @@
 ---
 import { site } from '../site';
+import OfferBanner from '../components/OfferBanner.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
@@ -83,6 +84,7 @@ const personSchema = {
   </head>
 
   <body>
+    <OfferBanner />
     <Header />
     <main>
       <slot />

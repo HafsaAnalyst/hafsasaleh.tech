@@ -8,10 +8,7 @@ const isCurrent = (href: string) =>
 
 <header class="site-header">
   <div class="topbar-inner">
-    <a class="brand" href="/">
-      <img src="/favicon.svg" alt="" width="34" height="34" />
-      {site.name}
-    </a>
+    <a class="brand" href="/">{site.name}</a>
 
     <div class="top-right">
       <nav class="nav" aria-label="Main">
@@ -66,7 +63,7 @@ const isCurrent = (href: string) =>
   /* Phones: brand, toggle and button on the first line, nav links on the second */
   @media (max-width: 640px) {
     .topbar-inner { flex-wrap: wrap; padding-block: 12px; row-gap: 6px; }
-    .brand { font-size: 0; gap: 0; }
+    .brand { font-size: 17px; }
     .top-right { display: contents; }
     .theme-btn { margin-left: auto; }
     .nav { order: 3; width: 100%; margin-left: -8px; }
