@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Thumb from '../../components/Thumb.astro';
 import { site } from '../../site';
-import { services } from '../../data/services';
+import { services, imagesFor } from '../../data/services';
 ---
 
 <BaseLayout
@@ -25,7 +25,9 @@ import { services } from '../../data/services';
     <div class="svc-grid">
       {services.map((s) => (
         <a class="svc-card" href={`/services/${s.slug}/`}>
-          <Thumb kind={s.thumb} />
+          {imagesFor(s)[0]
+            ? <img class="svc-img" src={imagesFor(s)[0].src} alt={imagesFor(s)[0].alt} loading="lazy" width="1320" height="990" />
+            : <Thumb kind={s.thumb} />}
           <h2>{s.title}</h2>
           <p class="svc-hook">{s.intro[0]}</p>
           <p class="svc-meta"><span>{s.from}</span><span>{s.delivery}</span></p>
@@ -33,6 +35,7 @@ import { services } from '../../data/services';
         </a>
       ))}
     </div>
+    <p class="svc-note">Screenshots are from demo builds and use sample data.</p>
   </div>
 </BaseLayout>
 
@@ -46,10 +49,12 @@ import { services } from '../../data/services';
   }
   .svc-card:hover { border-color: var(--accent); }
   .svc-card :global(.thumb) { width: 100%; }
+  .svc-img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 1px solid var(--card-line); display: block; }
   .svc-card h2 { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.3; margin: 4px 0 0; color: var(--title); }
   .svc-hook { color: var(--muted); font-size: .95rem; margin: 0; flex: 1; }
   .svc-meta { display: flex; justify-content: space-between; gap: 12px; font-size: .92rem; color: var(--muted); margin: 0; padding-top: 12px; border-top: 1px solid var(--line); }
   .svc-meta span:first-child { font-weight: 700; color: var(--ink); }
   .svc-more { color: var(--accent-ink); font-weight: 600; font-size: .93rem; }
+  .svc-note { margin-top: 20px; font-size: .85rem; color: var(--faint); }
   .svc-card:hover .svc-more { text-decoration: underline; }
 </style>

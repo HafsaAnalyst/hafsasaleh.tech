@@ -456,3 +456,22 @@ export const services: Service[] = [
     "upwork": "https://www.upwork.com/services/product/marketing-a-gohighlevel-ga4-meta-ads-lead-tracking-dashboard-in-looker-studio-2060850543956198017"
   }
 ];
+
+// Screenshots in /public/services/<slug>-<n>.webp, from the Upwork catalog images.
+// Only demo builds (sample data) are used. The lead-tracking screenshots that show
+// real client data (The Migration's site URLs and traffic) are left out until the
+// client gives permission.
+const imageCount: Record<string, number> = {
+  'ai-data-connector': 1,
+  'sales-team-performance-report': 1,
+  'weekly-business-review-dashboard': 1,
+  'finance-reconciliation-dashboard': 3,
+  'ai-lead-follow-up-automation': 2,
+  'lead-tracking-dashboard': 2,
+};
+
+export const imagesFor = (s: Service) =>
+  Array.from({ length: imageCount[s.slug] ?? 0 }, (_, i) => ({
+    src: `/services/${s.slug}-${i + 1}.webp`,
+    alt: `${s.title}, example screen ${i + 1} (sample data)`,
+  }));
