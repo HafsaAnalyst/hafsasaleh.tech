@@ -50,7 +50,7 @@ export const site = {
 export const nav = [
   { href: '/', label: 'Home' },
   { href: '/recruitment-agencies/', label: 'Recruitment Agencies' },
-  { href: '/upwork/', label: 'Upwork Projects' },
+  { href: '/services/', label: 'Services' },
   { href: '/about/', label: 'About' },
 ];
 
