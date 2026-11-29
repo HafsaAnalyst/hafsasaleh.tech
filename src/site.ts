@@ -50,11 +50,11 @@ export const site = {
 export const nav = [
   { href: '/', label: 'Home' },
   { href: '/recruitment-agencies/', label: 'Recruitment Agencies' },
+  { href: '/upwork/', label: 'Upwork Projects' },
   { href: '/about/', label: 'About' },
 ];
 
 export const moreNav = [
   { href: '/recruitment-agencies/#pricing', label: 'Packages' },
-  { href: '/upwork/', label: 'Upwork projects' },
   { href: '/contact/', label: 'Contact' },
 ];
