@@ -84,8 +84,11 @@ const personSchema = {
   </head>
 
   <body>
-    <OfferBanner />
-    <Header />
+    {/* Banner and header stick together, so the offer stays visible while scrolling */}
+    <div class="site-top">
+      <OfferBanner />
+      <Header />
+    </div>
     <main>
       <slot />
     </main>
