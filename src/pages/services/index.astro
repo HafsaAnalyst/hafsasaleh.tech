@@ -3,10 +3,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Thumb from '../../components/Thumb.astro';
 import { site } from '../../site';
 import { services, imagesFor } from '../../data/services';
+import { breadcrumbSchema } from '../../data/seo';
 ---
 
 <BaseLayout
-  title="Fixed-price services"
+  title="Fixed-Price Dashboard, Reporting & Automation Services"
+  schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }])]}
   description="Fixed-price dashboards, reporting and automation by Hafsa Saleh: lead tracking in Looker Studio, weekly KPI dashboards, sales team reports, finance reconciliation, n8n automation and AI data connectors."
 >
   <div class="index">

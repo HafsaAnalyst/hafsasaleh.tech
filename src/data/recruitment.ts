@@ -153,6 +153,24 @@ export const whyMe = [
   { t: 'Live in days, not months', d: `A starter dashboard is live within ${DELIVERY} of receiving your ATS export.` },
 ];
 
+// "Works with data from" strip. Plain text, never logos: these are data
+// sources, not partners or integrations.
+export const dataSources = ['JobAdder', 'Bullhorn', 'Vincere', 'Recruit CRM', 'Loxo', 'Excel', 'Google Sheets', 'Any CSV export'];
+
+// The three ways an owner can get these numbers today. General, factual
+// differences only; no claims about any named product.
+export const compareOptions = {
+  cols: ['Rebuilt in Excel', 'Standard ATS reports', 'Owner dashboard'],
+  rows: [
+    ['Time each week', 'Hours of exporting and pasting', 'Minutes, if someone runs them', 'None: it refreshes itself'],
+    ['Billings per recruiter', 'If someone builds it', 'Varies by ATS', 'Yes, against target'],
+    ['CV sent → placement funnel', 'Rarely kept up', 'Partly, stage by stage', 'Yes, by recruiter and client'],
+    ['One set of numbers everyone trusts', 'Each version differs', 'Depends who ran it', 'Yes, checked against yours'],
+    ['Monday report in your inbox', 'No', 'No', 'Yes, automatically'],
+    ['Cost', 'Senior staff time', 'Included in your ATS', 'From US$600, one-off'],
+  ],
+};
+
 /** Shown near the CTA, where owners hesitate about data access. */
 export const countsNotCvs = {
   t: 'Counts, not CVs',

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../site';
 import { services, imagesFor, type Service } from '../../data/services';
+import { serviceSchema, breadcrumbSchema } from '../../data/seo';
 
 export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -12,10 +13,15 @@ const [head, ...rows] = s.tiers;
 const tierNames = ['Starter', 'Standard', 'Advanced'];
 const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.title)}`;
 const imgs = imagesFor(s);
+const path = `/services/${s.slug}/`;
+const schema = [
+  serviceSchema({ name: s.title, description: s.intro.join(' '), path, serviceType: s.title, priceFrom: s.from.replace(/[^0-9]/g, '') }),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: s.title, path }]),
+];
 const others = services.filter((o) => o.slug !== s.slug);
 ---
 
-<BaseLayout title={s.title} description={`${s.intro[0]} ${s.from}, ${s.delivery}.`}>
+<BaseLayout title={s.title} description={`${s.intro[0]} ${s.from}, ${s.delivery}.`} schema={schema}>
   <article class="index svc">
     <p class="back"><a href="/services/">← All services</a></p>
     <header class="index-header">

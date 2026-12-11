@@ -1,0 +1,406 @@
+---
+// Free tool page (lead magnet + search landing page). The calculator runs in the
+// browser; nothing typed is sent anywhere. Long-form sections below it target
+// "recruitment funnel", "CV to placement ratio" and "recruitment KPIs" searches.
+//
+// HONESTY: no industry benchmarks are quoted, because published ones vary too much
+// to be useful. The worked example uses made-up numbers and is labelled as such.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaCard from '../../components/CtaCard.astro';
+import { site } from '../../site';
+import { DELIVERY } from '../../data/recruitment';
+import { faqSchema, breadcrumbSchema, toolSchema } from '../../data/seo';
+
+const path = '/tools/recruitment-funnel-calculator/';
+const title = 'Free Recruitment Funnel Calculator: CV to Placement Ratio & KPIs';
+const description =
+  'Free recruitment funnel calculator for agency owners. Enter CVs sent, interviews, offers and placements to get your CV-to-placement ratio, stage conversion rates and the fees lost after offer. No sign-up.';
+
+const sample = { cvs: 120, interviews: 40, offers: 12, placements: 9, fee: 8000 };
+
+const howSteps = [
+  { t: 'Enter one month of numbers', d: 'CVs sent to clients, first interviews, offers made and placements, straight from your ATS or your spreadsheet.' },
+  { t: 'Add your average fee', d: 'Your average fee per placement, in whatever currency you invoice in.' },
+  { t: 'Read where it leaks', d: 'You get the conversion rate at each stage, CVs needed per placement, monthly billings and what offer-stage fall-offs cost you.' },
+];
+
+const measures = [
+  { t: 'CV to interview rate', d: 'How often a CV you send turns into a first interview. Low means shortlists miss what the client wants.' },
+  { t: 'Interview to offer rate', d: 'How often an interview becomes an offer. Low points to candidate prep or role fit.' },
+  { t: 'Offer to placement rate', d: 'How many offers turn into a placement that sticks. Every miss here is a fee you nearly earned.' },
+  { t: 'CVs per placement', d: 'How many CVs it takes to make one placement: the single best measure of desk efficiency.' },
+  { t: 'Monthly billings', d: 'Placements multiplied by your average fee, so the funnel is tied to money.' },
+  { t: 'Fees lost after offer', d: 'Offers that did not become placements, priced at your average fee.' },
+];
+
+const glossary = [
+  { t: 'CV-to-interview ratio', f: 'First interviews ÷ CVs sent', d: 'Also called the submittal-to-interview ratio. Shows the quality of your shortlists in the client’s eyes.' },
+  { t: 'Interview-to-offer ratio', f: 'Offers ÷ first interviews', d: 'Shows how well candidates are prepared and matched once they are in front of the client.' },
+  { t: 'Offer acceptance rate', f: 'Offers accepted ÷ offers made', d: 'Low acceptance usually means salary, counter-offers or a slow process.' },
+  { t: 'Fall-off rate', f: 'Placements that collapse ÷ offers accepted', d: 'Candidates who accept and then pull out before starting or during the guarantee period.' },
+  { t: 'CVs per placement', f: 'CVs sent ÷ placements', d: 'Also called submittals per hire. The fewer CVs a placement takes, the more efficient the desk.' },
+  { t: 'Fill rate', f: 'Jobs filled ÷ jobs taken on', d: 'Are you winning the jobs you work? A low fill rate means effort spent on roles that never pay.' },
+  { t: 'Time to fill', f: 'Days from job registered to offer accepted', d: 'Long times to fill raise the chance a contingent role goes to a competitor.' },
+  { t: 'Billings per recruiter', f: 'Fees invoiced ÷ number of recruiters, per month or quarter', d: 'Shows who is carrying the desk, and whether new hires are ramping up.' },
+  { t: 'Contract margin', f: '(Charge rate − pay rate − on-costs) ÷ charge rate', d: 'For contract desks: which contractors and clients actually earn money.' },
+];
+
+const compare = {
+  cols: ['This calculator', 'Standard ATS reports', 'Live owner dashboard'],
+  rows: [
+    ['Set-up', 'None', 'Already in your ATS', `Live within ${DELIVERY}`],
+    ['Updates', 'You type the numbers', 'Run when someone remembers', 'Refreshes automatically'],
+    ['Breakdown by recruiter and client', 'No', 'Varies by ATS', 'Yes'],
+    ['Trend month to month', 'No, one month at a time', 'Usually needs exporting', 'Yes'],
+    ['Monday report in your inbox', 'No', 'No', 'Yes'],
+    ['Cost', 'Free', 'Included in your ATS', 'From US$600, one-off'],
+  ],
+};
+
+const faqs = [
+  {
+    q: 'How do you calculate a recruitment funnel conversion rate?',
+    a: 'Divide the number at one stage by the number at the stage before it. For example, interviews ÷ CVs sent gives your CV-to-interview rate. Multiply the stage rates together, or divide placements by CVs sent, for the overall CV-to-placement rate.',
+  },
+  {
+    q: 'What is a good CV-to-placement ratio for a recruitment agency?',
+    a: 'It depends heavily on sector, seniority and whether you work retained or contingent, so published benchmarks vary too much to be useful. The comparison that matters is your own ratio month to month, and recruiter to recruiter on the same desk.',
+  },
+  {
+    q: 'What is the difference between fill rate and placement rate?',
+    a: 'Fill rate is jobs filled divided by jobs taken on: it tells you whether you win the roles you work. A placement rate usually means placements divided by candidates submitted: it tells you how efficient the process is. You need both.',
+  },
+  {
+    q: 'Which recruitment KPIs should an agency owner track weekly?',
+    a: 'Billings per recruiter, CVs sent, interviews, offers and placements (the funnel), offer acceptance and fall-offs, fill rate and time to fill, and revenue by client. Contract desks should add contract margin.',
+  },
+  {
+    q: 'Where do I find these numbers?',
+    a: 'In your ATS. Tools like JobAdder, Bullhorn, Vincere, Recruit CRM and Loxo can export CVs sent, interviews, offers and placements to CSV. If your team tracks some stages in spreadsheets, use those.',
+  },
+  {
+    q: 'Is the data I enter stored anywhere?',
+    a: 'No. The calculator runs entirely in your browser. Nothing you type is sent to me or saved.',
+  },
+  {
+    q: 'Can this be tracked automatically instead?',
+    a: `Yes. I build live owner dashboards from your ATS data that show this funnel by recruiter, client and month, with a report emailed every Monday. A starter dashboard is live within ${DELIVERY}.`,
+  },
+];
+
+const schema = [
+  toolSchema({ name: 'Recruitment Funnel Calculator', description, path }),
+  faqSchema(faqs),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Recruitment Funnel Calculator', path },
+  ]),
+];
+---
+
+<BaseLayout fullTitle={`${title} | ${site.name}`} description={description} schema={schema}>
+  <div class="index">
+    <header class="index-header">
+      <p class="eyebrow">Free tool for recruitment agency owners</p>
+      <h1>Free recruitment funnel calculator</h1>
+      <p class="intro">
+        Enter one month of numbers from your ATS and see your CV-to-placement ratio, the
+        conversion rate at every stage, and how much offer-stage fall-offs cost you. No sign-up,
+        nothing stored.
+      </p>
+    </header>
+
+    <!-- ============ THE TOOL ============ -->
+    <section class="tool" data-funnel aria-labelledby="tool-h">
+      <h2 id="tool-h" class="visually-hidden">Calculator</h2>
+      <div class="tool-grid">
+        <form class="tool-inputs" onsubmit="return false">
+          <p class="sample-note">Sample numbers shown. Replace them with yours.</p>
+          <label>CVs sent to clients <span>this month</span><input type="number" name="cvs" min="0" step="1" value={sample.cvs} inputmode="numeric" /></label>
+          <label>First interviews <span>this month</span><input type="number" name="interviews" min="0" step="1" value={sample.interviews} inputmode="numeric" /></label>
+          <label>Offers made <span>this month</span><input type="number" name="offers" min="0" step="1" value={sample.offers} inputmode="numeric" /></label>
+          <label>Placements <span>this month</span><input type="number" name="placements" min="0" step="1" value={sample.placements} inputmode="numeric" /></label>
+          <div class="fee-row">
+            <label>Average fee per placement<input type="number" name="fee" min="0" step="100" value={sample.fee} inputmode="numeric" /></label>
+            <label>Currency
+              <select name="cur">
+                <option value="US$">US$</option>
+                <option value="£">£</option>
+                <option value="A$">A$</option>
+              </select>
+            </label>
+          </div>
+          <button type="button" class="text-link reset" data-reset>Reset to sample numbers</button>
+        </form>
+
+        <div class="tool-out" aria-live="polite">
+          <div class="bars" aria-hidden="true">
+            <div class="bar"><span class="bar-fill" data-bar="cvs"></span><span class="bar-label">CVs sent <b data-n="cvs"></b></span></div>
+            <div class="bar"><span class="bar-fill" data-bar="interviews"></span><span class="bar-label">Interviews <b data-n="interviews"></b></span></div>
+            <div class="bar"><span class="bar-fill" data-bar="offers"></span><span class="bar-label">Offers <b data-n="offers"></b></span></div>
+            <div class="bar"><span class="bar-fill" data-bar="placements"></span><span class="bar-label">Placements <b data-n="placements"></b></span></div>
+          </div>
+          <dl class="stats">
+            <div><dt>CV → interview</dt><dd data-out="r1">–</dd></div>
+            <div><dt>Interview → offer</dt><dd data-out="r2">–</dd></div>
+            <div><dt>Offer → placement</dt><dd data-out="r3">–</dd></div>
+            <div><dt>CVs per placement</dt><dd data-out="cpp">–</dd></div>
+            <div><dt>Billings this month</dt><dd data-out="billings">–</dd></div>
+            <div class="warn"><dt>Fees lost after offer</dt><dd data-out="lost">–</dd></div>
+          </dl>
+          <p class="insight" data-out="insight"></p>
+          <p class="error" data-out="error" hidden></p>
+        </div>
+      </div>
+      <div class="tool-cta">
+        <p>Want this funnel by recruiter, client and month, updated automatically?</p>
+        <a class="btn btn-primary" href={site.booking} rel="noopener">Book a free reporting check</a>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section">
+      <h2>How the recruitment funnel calculator works</h2>
+      <ol class="steps3">
+        {howSteps.map((s, i) => (
+          <li><span class="n">{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- ============ WORKED EXAMPLE ============ -->
+    <section class="section">
+      <h2>Worked example: a 5-recruiter perm agency</h2>
+      <p class="section-intro">Made-up numbers, to show how to read the results.</p>
+      <div class="example">
+        <p>
+          The agency sent <b>120 CVs</b> last month, which led to <b>40 first interviews</b>,
+          <b>12 offers</b> and <b>9 placements</b> at an average fee of <b>US$8,000</b>.
+        </p>
+        <ul>
+          <li><b>CV → interview: 33%.</b> One in three CVs gets an interview.</li>
+          <li><b>Interview → offer: 30%.</b> Fewer than one in three interviews turns into an offer.</li>
+          <li><b>Offer → placement: 75%.</b> 3 of 12 offers were declined or fell off.</li>
+          <li><b>13.3 CVs per placement</b>, and <b>US$72,000</b> billed.</li>
+          <li><b>US$24,000 lost after offer.</b> Halving those fall-offs would add 1.5 placements, about US$12,000 a month.</li>
+        </ul>
+        <p>
+          The fall-offs are the cheapest fix: the work of sourcing, shortlisting and interviewing is
+          already done. That is where this agency should look first.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ WHAT IT MEASURES ============ -->
+    <section class="section">
+      <h2>What the calculator measures</h2>
+      <div class="cards">
+        {measures.map((m) => <div class="card"><h3>{m.t}</h3><p>{m.d}</p></div>)}
+      </div>
+    </section>
+
+    <!-- ============ LIMITS ============ -->
+    <section class="section">
+      <h2>Where a one-month calculator falls short</h2>
+      <ul class="limits">
+        <li><b>It is a snapshot.</b> One month can be noisy. Run it for the last three months and compare.</li>
+        <li><b>It hides who and which client.</b> An agency average can look fine while one desk or one client drags it down.</li>
+        <li><b>Offer → placement mixes two problems.</b> Declined offers and fall-offs after acceptance need different fixes. Track them separately if you can.</li>
+        <li><b>It is only as good as the inputs.</b> If interviews are not logged consistently in your ATS, the rates will be off.</li>
+      </ul>
+    </section>
+
+    <!-- ============ COMPARISON ============ -->
+    <section class="section">
+      <h2>Calculator vs ATS reports vs a live dashboard</h2>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead><tr><th></th>{compare.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>
+            {compare.rows.map((r) => (
+              <tr><th scope="row">{r[0]}</th>{r.slice(1).map((c) => <td>{c}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">ATS names are given as examples of data sources only.</p>
+    </section>
+
+    <!-- ============ GLOSSARY ============ -->
+    <section class="section" id="glossary">
+      <h2>Recruitment KPI glossary</h2>
+      <p class="section-intro">The recruitment metrics agency owners ask about most, with the formula for each.</p>
+      <dl class="glossary">
+        {glossary.map((g) => (
+          <div>
+            <dt>{g.t}</dt>
+            <dd><code>{g.f}</code><p>{g.d}</p></dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section">
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="related">
+        Related: <a href="/recruitment-agencies/">Dashboards for recruitment agencies</a> ·
+        <a href="/recruitment-agencies/#demo">Sample owner dashboard</a> ·
+        <a href="/projects/show-rate-recovery/">How a 68% → 82% show rate was recovered</a>
+      </p>
+    </section>
+
+    <CtaCard
+      heading="Stop calculating it by hand every month."
+      text="I turn your ATS data into a live dashboard that shows this funnel by recruiter and client, with a report in your inbox every Monday."
+      button="Book a free 20-minute reporting check"
+    />
+  </div>
+</BaseLayout>
+
+<style>
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tool { margin-top: 36px; padding: 28px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--card-line); }
+  .tool-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 36px; align-items: start; }
+  .tool-inputs { display: grid; gap: 14px; }
+  .sample-note { margin: 0; font-size: 13px; color: var(--faint); }
+  .tool label { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-display); font-size: 15px; color: var(--title); }
+  .tool label span { font-family: var(--font-body); font-size: 12px; color: var(--faint); margin-top: -4px; }
+  .tool input, .tool select {
+    font: 400 17px var(--font-body); color: var(--ink);
+    background: var(--paper); border: 1px solid var(--card-line); border-radius: 8px;
+    padding: 10px 12px; width: 100%;
+  }
+  .tool input:focus, .tool select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .fee-row { display: grid; grid-template-columns: 1fr 96px; gap: 10px; }
+  .reset { background: none; border: 0; padding: 0; cursor: pointer; justify-self: start; font-size: 14px; }
+
+  .bars { display: grid; gap: 8px; }
+  .bar { position: relative; height: 40px; border-radius: 8px; background: var(--paper); border: 1px solid var(--card-line); overflow: hidden; }
+  .bar-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent-tint); border-right: 3px solid var(--accent); transition: width .35s ease; }
+  .bar-label { position: relative; display: flex; justify-content: space-between; align-items: center; height: 100%; padding: 0 14px; font-size: 14px; color: var(--ink-2); }
+  .bar-label b { font-family: var(--font-display); font-size: 17px; color: var(--title); font-weight: 400; }
+  @media (prefers-reduced-motion: reduce) { .bar-fill { transition: none; } }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 0; }
+  .stats div { padding: 12px 14px; border-radius: 10px; background: var(--paper); border: 1px solid var(--card-line); }
+  .stats dt { font-size: 12px; letter-spacing: .4px; text-transform: uppercase; color: var(--faint); }
+  .stats dd { margin: 4px 0 0; font-family: var(--font-display); font-size: 24px; color: var(--title); }
+  .stats .warn dd { color: var(--gold); }
+  .insight { margin: 16px 0 0; font-size: 15px; color: var(--ink-2); }
+  .error { margin: 12px 0 0; font-size: 14px; color: var(--gold); }
+  .tool-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .tool-cta p { margin: 0; color: var(--ink-2); }
+
+  .steps3 { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .steps3 .n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-tint); color: var(--accent-ink); font-weight: 700; }
+  .steps3 h3 { margin: 12px 0 6px; font-size: 1.15rem; }
+  .steps3 p { margin: 0; color: var(--muted); }
+
+  .example { margin-top: 20px; padding: 24px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 12px 12px 0; }
+  .example p { margin: 0 0 12px; }
+  .example ul { margin: 0 0 12px; padding-left: 20px; }
+  .example li { margin-bottom: 6px; }
+  .example p:last-child { margin-bottom: 0; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; margin-top: 24px; }
+  .card { padding: 20px; border-radius: 12px; border: 1px solid var(--card-line); background: var(--surface-2); }
+  .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .limits { margin: 20px 0 0; padding-left: 20px; max-width: 760px; }
+  .limits li { margin-bottom: 10px; color: var(--ink-2); }
+
+  .table-wrap { margin-top: 24px; overflow-x: auto; }
+  .compare { width: 100%; border-collapse: collapse; min-width: 560px; }
+  .compare th, .compare td { text-align: left; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 15px; }
+  .compare thead th { font-size: 13px; letter-spacing: .5px; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+  .compare thead th:last-child, .compare td:last-child { color: var(--accent-ink); font-weight: 600; }
+  .compare tbody th { font-weight: 500; color: var(--title); }
+  .compare td { color: var(--muted); }
+  .fine { margin-top: 10px; font-size: 13px; color: var(--faint); }
+
+  .glossary { margin: 24px 0 0; display: grid; gap: 0; }
+  .glossary > div { display: grid; grid-template-columns: 240px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .glossary dt { font-family: var(--font-display); font-size: 1.1rem; color: var(--title); }
+  .glossary dd { margin: 0; }
+  .glossary code { font-family: var(--font-mono); font-size: 13px; color: var(--accent-ink); background: var(--accent-tint); padding: 2px 6px; border-radius: 4px; }
+  .glossary dd p { margin: 6px 0 0; color: var(--muted); }
+
+  .related { font-size: 15px; color: var(--muted); }
+  .related a { color: var(--accent-ink); }
+
+  @media (max-width: 860px) {
+    .tool-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .steps3 { grid-template-columns: 1fr; }
+    .glossary > div { grid-template-columns: 1fr; gap: 6px; }
+  }
+  @media (max-width: 640px) {
+    .tool { padding: 20px 16px; }
+    .stats dd { font-size: 20px; }
+  }
+</style>
+
+<script>
+  const SAMPLE = { cvs: 120, interviews: 40, offers: 12, placements: 9, fee: 8000 };
+  document.querySelectorAll<HTMLElement>('[data-funnel]').forEach((root) => {
+    const input = (n: string) => root.querySelector<HTMLInputElement>(`input[name="${n}"]`)!;
+    const cur = root.querySelector<HTMLSelectElement>('select[name="cur"]')!;
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const keys = ['cvs', 'interviews', 'offers', 'placements'] as const;
+
+    const pct = (a: number, b: number) => (b > 0 ? `${Math.round((a / b) * 100)}%` : '–');
+    const money = (v: number) => `${cur.value}${Math.round(v).toLocaleString('en-US')}`;
+
+    const update = () => {
+      const v = Object.fromEntries(keys.map((k) => [k, Math.max(0, Math.floor(Number(input(k).value) || 0))])) as Record<(typeof keys)[number], number>;
+      const fee = Math.max(0, Number(input('fee').value) || 0);
+      const max = Math.max(v.cvs, 1);
+
+      keys.forEach((k) => {
+        root.querySelector<HTMLElement>(`[data-bar="${k}"]`)!.style.width = `${Math.min(100, (v[k] / max) * 100)}%`;
+        root.querySelector<HTMLElement>(`[data-n="${k}"]`)!.textContent = v[k].toLocaleString('en-US');
+      });
+
+      const bad = v.interviews > v.cvs || v.offers > v.interviews || v.placements > v.offers;
+      const err = out('error');
+      err.hidden = !bad;
+      err.textContent = bad ? 'Each stage should be no bigger than the one before it. Check the numbers, or whether some stages are logged in a different month.' : '';
+
+      out('r1').textContent = pct(v.interviews, v.cvs);
+      out('r2').textContent = pct(v.offers, v.interviews);
+      out('r3').textContent = pct(v.placements, v.offers);
+      out('cpp').textContent = v.placements > 0 ? (v.cvs / v.placements).toFixed(1) : '–';
+      out('billings').textContent = money(v.placements * fee);
+      const lostN = Math.max(0, v.offers - v.placements);
+      out('lost').textContent = money(lostN * fee);
+
+      out('insight').textContent = bad
+        ? ''
+        : lostN > 0 && fee > 0
+          ? `${lostN} offer${lostN === 1 ? '' : 's'} didn't become a placement. Halving that would add about ${money((lostN / 2) * fee)} a month, or ${money((lostN / 2) * fee * 12)} a year, from work your team has already done.`
+          : v.placements > 0
+            ? 'Every offer became a placement this month. The next place to look is interview → offer.'
+            : '';
+    };
+
+    root.querySelectorAll('input, select').forEach((el) => el.addEventListener('input', update));
+    root.querySelector('[data-reset]')!.addEventListener('click', () => {
+      (Object.keys(SAMPLE) as (keyof typeof SAMPLE)[]).forEach((k) => (input(k).value = String(SAMPLE[k])));
+      update();
+    });
+    update();
+  });
+</script>

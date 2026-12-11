@@ -56,5 +56,6 @@ export const nav = [
 
 export const moreNav = [
   { href: '/recruitment-agencies/#pricing', label: 'Packages' },
+  { href: '/tools/recruitment-funnel-calculator/', label: 'Free funnel calculator' },
   { href: '/contact/', label: 'Contact' },
 ];

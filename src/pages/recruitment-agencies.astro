@@ -5,12 +5,26 @@ import Row from '../components/Row.astro';
 import Thumb from '../components/Thumb.astro';
 import CtaCard from '../components/CtaCard.astro';
 import { site } from '../site';
-import { builds, metrics, packages, privacy, faq, steps, founding, DELIVERY, TBC } from '../data/recruitment';
+import { builds, metrics, packages, privacy, faq, steps, founding, DELIVERY, TBC, dataSources, compareOptions } from '../data/recruitment';
+import { faqSchema, serviceSchema, breadcrumbSchema } from '../data/seo';
+
+const schema = [
+  serviceSchema({
+    name: 'Recruitment agency dashboards and reporting automation',
+    description: 'Live owner dashboards and automated weekly reports for recruitment and staffing agencies, built from ATS data: billings per recruiter, CV sent to placement conversion, fill rate and fall-offs.',
+    path: '/recruitment-agencies/',
+    serviceType: 'Recruitment agency reporting and dashboards',
+    priceFrom: '600',
+  }),
+  faqSchema(faq),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Recruitment Agencies', path: '/recruitment-agencies/' }]),
+];
 ---
 
 <BaseLayout
   fullTitle="Dashboards for Recruitment Agencies: Billings, Pipeline & Recruiter Performance"
   description="Recruitment agency dashboards and staffing agency reporting automation: billings per recruiter, CV sent to placement conversion, fill rate and fall-offs, built from your ATS data."
+  schema={schema}
 >
   <div class="index">
     <!-- ============ HEADER ============ -->
@@ -25,8 +39,12 @@ import { builds, metrics, packages, privacy, faq, steps, founding, DELIVERY, TBC
       </p>
       <p class="fit">
         Built for perm and contract agencies with 2 to 20 recruiters, in Australia, the UK and
-        the US. Works with data from tools like JobAdder and Bullhorn (via exports or API).
+        the US.
       </p>
+      <div class="sources">
+        <p class="date">Works with data exported from</p>
+        <ul>{dataSources.map((d) => <li>{d}</li>)}</ul>
+      </div>
       <div class="actions">
         <a class="btn btn-primary" href={site.booking} rel="noopener">Book a free 20-minute reporting check</a>
         <a class="text-link" href="#pricing">See the packages →</a>
@@ -44,7 +62,10 @@ import { builds, metrics, packages, privacy, faq, steps, founding, DELIVERY, TBC
     <!-- ============ METRICS ============ -->
     <section class="section">
       <h2>The recruitment KPIs I put in front of owners</h2>
-      <p class="section-intro">Six numbers that answer the questions owners actually ask on a Monday.</p>
+      <p class="section-intro">
+        Six numbers that answer the questions owners actually ask on a Monday. Want yours now?
+        Try the <a href="/tools/recruitment-funnel-calculator/">free recruitment funnel calculator</a>.
+      </p>
       <div class="table-wrap">
         <table class="kpis">
           <thead>
@@ -53,6 +74,22 @@ import { builds, metrics, packages, privacy, faq, steps, founding, DELIVERY, TBC
           <tbody>
             {metrics.map((r) => (
               <tr><td>{r.m}</td><td>{r.w}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ COMPARISON ============ -->
+    <section class="section">
+      <h2>Excel, ATS reports or an owner dashboard?</h2>
+      <p class="section-intro">The three ways agency owners get their numbers today, side by side.</p>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead><tr><th></th>{compareOptions.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>
+            {compareOptions.rows.map((r) => (
+              <tr><th scope="row">{r[0]}</th>{r.slice(1).map((c) => <td>{c}</td>)}</tr>
             ))}
           </tbody>
         </table>
@@ -155,6 +192,16 @@ import { builds, metrics, packages, privacy, faq, steps, founding, DELIVERY, TBC
   .founding .btn { margin-top: 18px; }
   @media (max-width: 640px) { .founding { padding: 22px 18px; } }
 
+  .sources { margin-top: 18px; }
+  .sources ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .sources li { font-size: 13px; padding: 5px 12px; border: 1px solid var(--card-line); border-radius: 999px; color: var(--ink-2); background: var(--surface-2); }
+  .section-intro a { color: var(--accent-ink); }
+  .compare { width: 100%; border-collapse: collapse; min-width: 600px; }
+  .compare th, .compare td { text-align: left; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 15px; }
+  .compare thead th { font-family: var(--font-body); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--faint); font-weight: 600; border-top: 1px solid var(--line); }
+  .compare thead th:last-child, .compare td:last-child { color: var(--accent-ink); font-weight: 600; }
+  .compare tbody th { font-weight: 500; color: var(--title); }
+  .compare td { color: var(--muted); }
   .table-wrap { margin-top: 30px; overflow-x: auto; }
   .kpis { width: 100%; border-collapse: collapse; }
   .kpis th, .kpis td { text-align: left; padding: 16px 14px 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; }

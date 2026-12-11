@@ -13,6 +13,8 @@ interface Props {
   /** Set true on article pages so JSON-LD/OG switch to article type */
   article?: boolean;
   publishedDate?: Date;
+  /** Extra JSON-LD blocks for this page (FAQPage, Service, BreadcrumbList…) */
+  schema?: Record<string, unknown>[];
 }
 
 const {
@@ -21,6 +23,7 @@ const {
   description = site.description,
   article = false,
   publishedDate,
+  schema = [],
 } = Astro.props;
 
 const pageTitle = fullTitle ?? (title ? `${title} — ${site.shortName}` : `${site.name} — ${site.role}`);
@@ -81,6 +84,7 @@ const personSchema = {
     />
 
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...s })} />)}
   </head>
 
   <body>
