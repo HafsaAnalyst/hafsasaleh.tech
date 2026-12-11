@@ -184,8 +184,9 @@ const schema = [
   .fit { color: var(--faint); font-size: 14px; margin-top: 12px; }
   .currency { font-size: 13px; color: var(--faint); margin-top: 14px; }
   .founding {
-    margin-top: 30px; padding: 28px; border-radius: 14px;
-    border: 1px solid var(--accent); background: var(--accent-tint);
+    margin-top: 30px; padding: 30px; border-radius: var(--radius);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); background: var(--accent-tint);
+    box-shadow: var(--shadow-sm);
   }
   .founding h3 { margin: 6px 0 8px; }
   .founding p:not(.date) { color: var(--ink-2); }
