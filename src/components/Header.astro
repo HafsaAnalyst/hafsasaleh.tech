@@ -2,24 +2,28 @@
 import { site, nav } from '../site';
 
 const path = Astro.url.pathname;
-const isCurrent = (href: string) =>
-  href === '/' ? path === '/' : path.startsWith(href);
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
 <header class="site-header">
-  <div class="topbar-inner">
-    <a class="brand" href="/">{site.name}</a>
+  <div class="wrap topbar">
+    <a class="brand" href="/" aria-label={`${site.name}, home`}>
+      <svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="1" y="12" width="5" height="9" rx="1.5" fill="var(--c-meta)" />
+        <rect x="8.5" y="7" width="5" height="14" rx="1.5" fill="var(--c-organic)" />
+        <rect x="16" y="1" width="5" height="20" rx="1.5" fill="var(--accent)" />
+      </svg>
+      {site.name}
+    </a>
 
     <div class="top-right">
       <nav class="nav" aria-label="Main">
         {nav.map((item) => (
-          <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-            {item.label}
-          </a>
+          <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
         ))}
       </nav>
 
-      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch theme" title="Switch theme">
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch between light and dark theme">
         <svg class="i-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
           <circle cx="12" cy="12" r="4.2" fill="currentColor" />
           <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -31,22 +35,18 @@ const isCurrent = (href: string) =>
         </svg>
       </button>
 
-      <a class="btn btn-primary btn-sm hire" href={site.booking} rel="noopener">Book an attribution check</a>
+      <a class="btn btn-primary btn-sm hire" href={site.booking} rel="noopener" data-book="header">Book a check</a>
     </div>
   </div>
 </header>
 
 <style>
   .theme-btn {
-    display: inline-grid; place-items: center;
-    width: 32px; height: 32px; padding: 0;
-    cursor: pointer; color: var(--faint);
-    background: transparent; border: 1px solid var(--line); border-radius: 999px;
+    display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; cursor: pointer;
+    color: var(--muted); background: transparent; border: 1px solid var(--line-2); border-radius: 999px;
   }
-  .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .theme-btn:hover { color: var(--accent-ink); border-color: var(--accent); }
   .theme-btn svg { grid-area: 1 / 1; }
-
-  /* Show the icon for the theme you'd switch TO, so the control reads as an action */
   .i-sun { display: none; }
   .i-moon { display: block; }
   @media (prefers-color-scheme: dark) {
@@ -57,18 +57,17 @@ const isCurrent = (href: string) =>
   :root[data-theme="dark"] .i-moon { display: none; }
   :root[data-theme="light"] .i-sun { display: none; }
   :root[data-theme="light"] .i-moon { display: block; }
+  .hire { white-space: nowrap; }
 
-  .hire { margin-left: 6px; white-space: nowrap; }
-
-  /* Phones: brand, toggle and button on the first line, nav links on the second */
-  @media (max-width: 640px) {
-    .topbar-inner { flex-wrap: wrap; padding-block: 12px; row-gap: 6px; }
-    .brand { font-size: 17px; }
+  @media (max-width: 900px) {
+    .topbar { flex-wrap: wrap; row-gap: 8px; padding-block: 10px; }
     .top-right { display: contents; }
     .theme-btn { margin-left: auto; }
-    .nav { order: 3; width: 100%; margin-left: 0; flex-wrap: wrap; justify-content: center; }
-    .nav a { padding-inline: 5px; font-size: 12.5px; }
-    .hire { padding: 9px 12px; font-size: 13px; }
+    .nav { order: 3; width: 100%; justify-content: space-between; overflow-x: auto; }
+  }
+  @media (max-width: 420px) {
+    .brand { font-size: 17px; }
+    .nav a { padding: 8px 6px; font-size: 14px; }
   }
 </style>
 
@@ -76,12 +75,10 @@ const isCurrent = (href: string) =>
   const btn = document.getElementById('theme-toggle');
   btn?.addEventListener('click', () => {
     const root = document.documentElement;
-    // Whatever is on screen right now — whether it came from a stamp or the OS
-    const showing =
-      root.dataset.theme ??
-      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const showing = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     const next = showing === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('theme', next); } catch (e) {}
+    window.dispatchEvent(new CustomEvent('themechange'));
   });
 </script>

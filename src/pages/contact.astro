@@ -5,105 +5,79 @@ import { site } from '../site';
 const channels = [
   { label: 'Email', value: site.email, href: `mailto:${site.email}`, note: 'Fastest way to reach me' },
   { label: 'WhatsApp', value: 'Message me', href: site.whatsapp ? `https://wa.me/${site.whatsapp}` : '', note: 'Quick questions and call scheduling' },
-  { label: 'LinkedIn', value: 'Connect with me', href: site.socials.linkedin, note: 'Roles and professional enquiries' },
-  { label: 'Services', value: 'See my fixed-price services', href: '/services/', note: 'Tracking audits, attribution setup and revenue dashboards' },
-  { label: 'Upwork', value: 'Hire me on Upwork', href: site.socials.upwork, note: 'Same packages, paid through Upwork' },
-  { label: 'Fiverr', value: 'Hire me on Fiverr', href: site.socials.fiverr, note: 'Packaged, fixed-scope projects' },
-  { label: 'GitHub', value: 'See my code', href: site.socials.github, note: 'Repositories and notebooks' },
+  { label: 'LinkedIn', value: 'Connect with me', href: site.socials.linkedin, note: 'Professional enquiries' },
+  { label: 'Upwork', value: 'Hire me on Upwork', href: site.socials.upwork, note: 'Same services, paid through Upwork' },
+  { label: 'Fiverr', value: 'Hire me on Fiverr', href: site.socials.fiverr, note: 'Fixed-scope projects' },
 ].filter((c) => Boolean(c.href));
 ---
 
 <BaseLayout
-  title="Book a free attribution check"
-  description="Book a free 20-minute attribution check, or get in touch with Hafsa Saleh by email, WhatsApp or LinkedIn."
+  title="Book a Free Attribution Check"
+  description="Book a free 20-minute attribution check with Hafsa Saleh, or get in touch by email, WhatsApp or LinkedIn."
+  ogImage="/og/contact.png"
 >
-  <div class="index">
-    <header class="index-header">
-      <p class="eyebrow">Contact</p>
-      <h1>Book a free 20-minute attribution check</h1>
-      <p class="intro">
-        A short call on how your leads, sources and revenue are tracked today: which platforms
-        you run, where leads are recorded, and which numbers don't match. You leave knowing
-        where your attribution is weakest, whether or not we work together.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href={site.booking} rel="noopener">Pick a time on Calendly</a>
-      </div>
-    </header>
+  <div class="wrap page-head">
+    <p class="eyebrow">Contact</p>
+    <h1>Book a free 20-minute attribution check</h1>
+    <p class="lead">
+      A short call on how your leads, sources and revenue are tracked today: which platforms you
+      run, where leads are recorded, and which numbers don’t match. You leave knowing where the
+      biggest gap is, whether or not we work together.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href={site.booking} rel="noopener" data-book="contact-head">Pick a time on Calendly</a>
+    </div>
+  </div>
 
-    {/* Fallback for anyone who would rather not use Calendly: drafts an email. */}
-    <form id="check-form" class="check" action={`mailto:${site.email}`} method="post" enctype="text/plain">
-      <h4>Prefer email? Tell me about your business</h4>
+  <div class="wrap section contact-grid">
+    <form class="check" action={`mailto:${site.email}`} method="post" enctype="text/plain">
+      <h2>Prefer email? Tell me about your business</h2>
       <div class="frow">
         <label>Your name<input name="Name" autocomplete="name" required /></label>
         <label>Email<input name="Email" type="email" autocomplete="email" required /></label>
       </div>
-      <div class="frow three">
-        <label>Business name <em>optional</em><input name="Business" autocomplete="organization" /></label>
+      <div class="frow">
         <label>Ad platforms you run <em>optional</em><input name="Platforms" placeholder="e.g. Google Ads, Meta" /></label>
         <label>CRM you use <em>optional</em><input name="CRM" placeholder="e.g. GoHighLevel" /></label>
       </div>
       <label>How do you report revenue by channel today? <em>optional</em><textarea name="Message" rows="4"></textarea></label>
-      <button class="btn btn-primary" type="submit">Request my attribution check</button>
+      <button class="btn btn-primary" type="submit">Write the email</button>
       <p class="form-note">This opens a pre-filled email in your mail app. Nothing is sent until you press send.</p>
     </form>
 
-    <section class="section">
-      <h2>Or reach me directly</h2>
-      <ul class="rows compact">
+    <section aria-labelledby="direct-h">
+      <h2 id="direct-h">Or reach me directly</h2>
+      <ul class="channels" role="list">
         {channels.map((c) => (
-          <li class="row">
-            <div class="row-body">
-              <p class="date">{c.label}</p>
-              <a class="row-title" href={c.href} rel={c.href.startsWith('http') ? 'noopener' : undefined}>{c.value}</a>
-              <p class="row-text">{c.note}</p>
-            </div>
+          <li>
+            <span class="ch-l">{c.label}</span>
+            <a href={c.href} rel={c.href.startsWith('http') ? 'noopener' : undefined}>{c.value}</a>
+            <span class="ch-n">{c.note}</span>
           </li>
         ))}
       </ul>
-      <p class="tz">
-        Based in {site.location} (UTC+5): overlaps with the UK afternoon and the Australian
-        morning. US calls in the evening, by arrangement.
-      </p>
+      <p class="tz">Based in {site.location} (UTC+5): overlaps with the UK afternoon and the Australian morning. US calls in the evening, by arrangement.</p>
     </section>
   </div>
 </BaseLayout>
 
 <style>
-  .check {
-    margin-top: 30px; padding: 36px 28px; border-radius: 14px;
-    background: var(--surface-2); border: 1px solid var(--card-line);
-    display: flex; flex-direction: column; gap: 16px;
-  }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: start; padding-bottom: 40px; }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+  h2 { font-size: 22px; }
+  .check { padding: clamp(20px, 3vw, 32px); border-radius: 18px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px; }
   .frow { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
-  .frow.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
-  label { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--title); }
-  label em { font-family: var(--font-body); font-style: normal; font-weight: 400; color: var(--faint); font-size: 12px; }
-  input, textarea {
-    font: 400 16px var(--font-body); color: var(--ink);
-    background: var(--paper); border: 1px solid var(--card-line); border-radius: 8px;
-    padding: 12px 14px; width: 100%;
-  }
-  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
-  textarea { resize: vertical; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  label em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 13px; }
+  input, textarea { font: 400 16px var(--font-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line-2); border-radius: 10px; padding: 12px 14px; width: 100%; }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .check .btn { align-self: flex-start; }
-  .form-note { font-size: 13px; color: var(--faint); }
-  .tz { margin-top: 24px; color: var(--faint); font-size: 14px; }
+  .form-note { font-size: 14px; color: var(--muted); }
+  .channels { list-style: none; padding: 0; margin: 16px 0 0; border-top: 1px solid var(--line); }
+  .channels li { display: grid; grid-template-columns: 90px 1fr; gap: 2px 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .ch-l { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; grid-row: span 2; padding-top: 3px; }
+  .channels a { font-weight: 600; color: var(--accent-ink); overflow-wrap: anywhere; }
+  .ch-n { font-size: 14px; color: var(--muted); }
+  .tz { margin-top: 16px; font-size: 14px; color: var(--muted); }
 </style>
-
-<script>
-  // Build a readable email instead of relying on the browser's raw form-to-mailto
-  // encoding. Without JS the form's own mailto action still works.
-  const form = document.getElementById('check-form') as HTMLFormElement | null;
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const data = new FormData(form);
-    const val = (k: string) => String(data.get(k) ?? '').trim();
-    const lines = ['Name', 'Email', 'Business', 'Platforms', 'CRM']
-      .map((k) => `${k}: ${val(k) || '-'}`);
-    const body = [...lines, '', 'How we report revenue by channel today:', val('Message') || '-'].join('\n');
-    const subject = `Attribution check request${val('Business') ? ` - ${val('Business')}` : ''}`;
-    const to = form.action.replace(/^mailto:/, '');
-    location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
-</script>

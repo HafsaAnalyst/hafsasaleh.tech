@@ -1,0 +1,64 @@
+---
+import ChartCard from '../ChartCard.astro';
+---
+
+<section class="model" data-model="lead-scoring" aria-labelledby="m3-title">
+  <div class="model-head">
+    <span class="sample-label">Interactive demo, sample data</span>
+    <h3 id="m3-title">Lead Priority Scoring</h3>
+    <p class="muted">500 sample leads, each scored on its chance of becoming a paying client. Choose how many your team can call.</p>
+  </div>
+
+  <div class="model-controls controls">
+    <label class="slider ls-slider">
+      <span class="slider-top"><span>How many leads can your team call this week?</span><output data-out="capacity"></output></span>
+      <input type="range" name="capacity" min="10" max="500" step="10" value="100" />
+    </label>
+    <label class="chip-toggle toggle"><input type="checkbox" name="leak" /><span>Add the leaky field (pipeline stage)</span></label>
+  </div>
+
+  <div class="ls-readout" aria-live="polite"><p class="insight">Loading the model…</p></div>
+
+  <div class="model-grid">
+    <ChartCard chart="gains" title="Paying clients reached, by how many leads you call" sub="Cumulative gains: model score against random calling" wide />
+    <ChartCard chart="bands" title="Conversion rate by score band" sub="Leads split into five equal groups by score" />
+    <figure class="chart-card">
+      <figcaption>
+        <span class="viz-title">Ranked call list</span>
+        <span class="viz-sub">First 12 leads of the week. Re-order them by score.</span>
+      </figcaption>
+      <fieldset class="control">
+        <legend class="sr-only">Order</legend>
+        <div class="seg">
+          <label><input type="radio" name="order" value="arrival" checked /><span>Arrival order</span></label>
+          <label><input type="radio" name="order" value="score" /><span>By score</span></label>
+        </div>
+      </fieldset>
+      <div class="rank-wrap" tabindex="0" role="region" aria-label="Ranked call list, scrolls sideways on small screens">
+        <table class="rank">
+          <thead><tr><th scope="col">Lead</th><th scope="col">Source</th><th scope="col">First reply</th><th scope="col">Pages</th><th scope="col">Score</th><th scope="col">Outcome, known later</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .ls-slider { flex: 1 1 320px; }
+  .ls-readout :global(.leak-warn) { margin-top: 10px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--bad); color: var(--ink); font-size: 15px; }
+  .rank-wrap { overflow-x: auto; margin-top: 12px; }
+  .rank { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 460px; }
+  .rank th, .rank td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  .rank th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .rank tr { position: relative; background: var(--surface); }
+  .rank :global(.score) { display: inline-block; min-width: 38px; padding: 2px 6px; border-radius: 6px; text-align: center; font-weight: 700; background: color-mix(in srgb, var(--accent) calc(var(--s) * 1%), var(--surface-2)); color: var(--ink); }
+  :global(.leak-line) { stroke: var(--bad); }
+</style>
+
+<script>
+  import { whenVisible } from '../../lib/viz';
+  document.querySelectorAll<HTMLElement>('[data-model="lead-scoring"]').forEach((root) => {
+    whenVisible(root, () => import('../../lib/models/lead-scoring').then((m) => m.mount(root)));
+  });
+</script>

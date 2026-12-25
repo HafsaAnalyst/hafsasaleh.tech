@@ -1,0 +1,25 @@
+---
+import { site } from '../site';
+interface Props { heading?: string; text?: string; where?: string; }
+const {
+  heading = 'Find out where your revenue goes missing',
+  text = 'A free 20-minute attribution check. We look at how your leads, sources and revenue are tracked today, and you leave knowing where the biggest gap is.',
+  where = 'book-panel',
+} = Astro.props;
+---
+
+<section class="book" aria-labelledby={`book-${where}`}>
+  <div>
+    <h2 id={`book-${where}`}>{heading}</h2>
+    <p>{text}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href={site.booking} rel="noopener" data-book={where}>Book a free attribution check</a>
+    </div>
+  </div>
+  <ul>
+    <li>20 minutes, free</li>
+    <li>Fixed prices in US$, agreed before work starts</li>
+    <li>Built in your own accounts</li>
+    <li>NDA on request</li>
+  </ul>
+</section>

@@ -1,0 +1,108 @@
+---
+// Colour mini-charts that explain each model's idea at a glance.
+// Sample/illustrative shapes only; labels carry the meaning, so colour is
+// never the only cue. Text uses text inks, never the series colour.
+interface Props { n: number; }
+const { n } = Astro.props;
+
+// Model 2: ten booked appointments, today vs with follow-up
+const today = 7, after = 8;
+const dots = Array.from({ length: 10 }, (_, i) => i);
+const dx = (i: number) => 112 + i * 16.5;
+
+// Model 4: waterfall bars (y top, y bottom) on a 0..100 scale mapped to px
+const wf = [
+  { l: 'Reported', a: 14, b: 108, c: 'f-accent', v: '' },
+  { l: 'Double', a: 14, b: 27, c: 'f-bad', v: '−' },
+  { l: 'Unpaid', a: 27, b: 36, c: 'f-bad', v: '−' },
+  { l: 'Refund', a: 36, b: 42, c: 'f-bad', v: '−' },
+  { l: 'Missing', a: 32, b: 42, c: 'f-good', v: '+' },
+  { l: 'Bank', a: 32, b: 108, c: 'f-accent', v: '' },
+];
+const wx = (i: number) => 14 + i * 44;
+// running total after each bar: the dashed connector carries it to the next bar
+const levels = [14, 27, 36, 42, 32];
+---
+
+<svg viewBox="0 0 280 150" class="mp" aria-hidden="true">
+  {n === 2 && (
+    <g>
+      <text x="8" y="36" class="mp-t">Today</text>
+      <text x="8" y="50" class="mp-s">7 of 10 show</text>
+      {dots.map((i) => (i < today
+        ? <circle cx={dx(i)} cy="40" r="6.5" class="f-good" />
+        : <circle cx={dx(i)} cy="40" r="5.5" class="mp-miss" />))}
+      <text x="8" y="90" class="mp-t">With follow-up</text>
+      <text x="8" y="104" class="mp-s">8 of 10 show</text>
+      {dots.map((i) => (i < after
+        ? <circle cx={dx(i)} cy="94" r="6.5" class={i === today ? 'f-accent mp-pop' : 'f-good'} />
+        : <circle cx={dx(i)} cy="94" r="5.5" class="mp-miss" />))}
+      <path d={`M${dx(today)} 50 V 84`} class="mp-arrow" />
+      <text x={dx(today)} y="70" dx="9" class="mp-s">recovered</text>
+      <g class="mp-key">
+        <circle cx="12" cy="134" r="5" class="f-good" /><text x="21" y="138" class="mp-s">Attended</text>
+        <circle cx="88" cy="134" r="4.5" class="mp-miss" /><text x="97" y="138" class="mp-s">No-show</text>
+        <text x="162" y="138" class="mp-s">Same ad spend</text>
+      </g>
+    </g>
+  )}
+
+  {n === 3 && (
+    <g>
+      <defs>
+        <linearGradient id="mp-area" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" class="mp-area-a" />
+          <stop offset="1" class="mp-area-b" />
+        </linearGradient>
+      </defs>
+      <rect x="24" y="12" width="49" height="106" class="mp-band" rx="4" />
+      <text x="48.5" y="25" text-anchor="middle" class="mp-s mp-strong">Top 20%</text>
+      <path d="M24 118 C 60 50, 130 22, 268 14 L268 118 Z" fill="url(#mp-area)" />
+      <path d="M24 118 L268 14" class="mp-random" />
+      <path d="M24 118 C 60 50, 130 22, 268 14" class="mp-curve" />
+      <path d="M73 97 V 66" class="mp-arrow" />
+      <circle cx="72" cy="63" r="5" class="f-accent mp-ring" />
+      <circle cx="72" cy="97.5" r="4" class="f-spend mp-ring" />
+      <text x="112" y="54" class="mp-s mp-strong">Called by score</text>
+      <text x="168" y="88" class="mp-s">Called at random</text>
+      <line x1="24" y1="118" x2="268" y2="118" class="mp-axis" />
+      <text x="24" y="134" class="mp-s">Leads called →</text>
+      <text x="268" y="134" text-anchor="end" class="mp-s">More buyers reached ↑</text>
+    </g>
+  )}
+
+  {n === 4 && (
+    <g>
+      {levels.map((lv, i) => <line x1={wx(i) + 30} x2={wx(i + 1)} y1={lv} y2={lv} class="mp-conn" />)}
+      {wf.map((s, i) => (
+        <g>
+          <rect x={wx(i)} y={s.a} width="30" height={s.b - s.a} rx="4" class={s.c} />
+          {s.v && <text x={wx(i) + 15} y={s.a - 4} text-anchor="middle" class="mp-s mp-strong">{s.v}</text>}
+          <text x={wx(i) + 15} y="124" text-anchor="middle" class="mp-s">{s.l}</text>
+        </g>
+      ))}
+      <line x1="8" x2="272" y1="108" y2="108" class="mp-axis" />
+      <text x="140" y="142" text-anchor="middle" class="mp-s">Each step adds up exactly to the bank total</text>
+    </g>
+  )}
+</svg>
+
+<style>
+  .mp { width: 100%; height: auto; display: block; background: var(--surface-2); border-radius: 10px; padding: 8px; margin-bottom: 6px; overflow: visible; }
+  .mp-t { font: 700 11.5px var(--font-display); fill: var(--ink); }
+  .mp-s { font: 500 9.5px var(--font-body); fill: var(--muted); }
+  .mp-strong { font-weight: 700; fill: var(--ink-2); }
+  /* a background-coloured outline keeps labels readable where they cross a line */
+  .mp-s { paint-order: stroke; stroke: var(--surface-2); stroke-width: 3px; stroke-linejoin: round; }
+  .mp-miss { fill: none; stroke: var(--bad); stroke-width: 1.8; stroke-dasharray: 2.5 2; }
+  .mp-pop { stroke: var(--surface); stroke-width: 2; }
+  .mp-arrow { stroke: var(--ink-2); stroke-width: 1.4; marker-end: none; stroke-dasharray: 3 3; }
+  .mp-band { fill: var(--accent); fill-opacity: .1; stroke: var(--accent); stroke-opacity: .35; stroke-dasharray: 3 3; }
+  .mp-area-a { stop-color: var(--accent); stop-opacity: .38; }
+  .mp-area-b { stop-color: var(--accent); stop-opacity: .02; }
+  .mp-curve { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+  .mp-random { fill: none; stroke: var(--c-spend); stroke-width: 2; stroke-dasharray: 5 4; }
+  .mp-ring { stroke: var(--surface); stroke-width: 2; }
+  .mp-axis { stroke: var(--axis); stroke-width: 1; }
+  .mp-conn { stroke: var(--line-2); stroke-width: 1.2; stroke-dasharray: 3 3; }
+</style>

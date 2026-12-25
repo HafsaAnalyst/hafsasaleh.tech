@@ -1,0 +1,74 @@
+---
+// The four real figures. Final values are in the HTML; numbers count up once
+// when the strip first scrolls into view (skipped for reduced motion).
+---
+
+<section class="proof" aria-label="Results from client work">
+  <div class="wrap">
+    <ul class="proof-list" role="list" data-proof>
+      <li style="--i:0">
+        <a href="/projects/ad-to-revenue-attribution/">
+          <b><span data-count="5200" data-comma>5,200</span>+</b>
+          <span>leads tracked from enquiry to outcome</span>
+        </a>
+      </li>
+      <li style="--i:1">
+        <a href="/projects/show-rate-recovery/">
+          <b>68% → <span data-count="82" data-from="68">82</span>%</b>
+          <span>show rate, with no extra ad spend</span>
+        </a>
+      </li>
+      <li style="--i:2">
+        <a href="/projects/lead-priority-scoring/">
+          <b><span data-count="84">84</span>%</b>
+          <span>conversion for the top-scored 20% of leads, more than double the average</span>
+        </a>
+      </li>
+      <li style="--i:3">
+        <a href="/about/">
+          <b>1 hr → <span data-count="14" data-from="60">14</span> s</b>
+          <span>for a recurring report, now automated</span>
+        </a>
+      </li>
+    </ul>
+    <p class="proof-note">Real results from client work. The models on this site use sample data.</p>
+  </div>
+</section>
+
+<style>
+  .proof { margin-top: clamp(40px, 6vw, 72px); background: var(--navy, #0b1230); color: #e6e9f5; padding-block: 28px 18px; }
+  .proof-list { list-style: none; padding: 0; margin: 0; perspective: 800px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .proof-list a { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 12px; color: inherit; text-decoration: none; height: 100%; }
+  .proof-list a:hover { background: rgba(255, 255, 255, .06); }
+  .proof-list a:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 2px; }
+  .proof-list b { font-family: var(--font-display); font-size: clamp(28px, 3.2vw, 38px); font-weight: 800; letter-spacing: -.03em; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .proof-list span:not([data-count]) { font-size: 14px; line-height: 1.45; color: #c7cde3; }
+  .proof-note { margin-top: 10px; padding-inline: 14px; font-size: 13px; color: #aab3cf; }
+  /* 3D entrance: each figure flips up from the floor as it counts */
+  .proof-list.armed li { opacity: 0; transform: rotateX(80deg); transform-origin: 50% 100%; transition: opacity 400ms ease-out, transform 600ms cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i) * 90ms); }
+  .proof-list.armed.in li { opacity: 1; transform: none; }
+  @media (max-width: 860px) { .proof-list { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 400px) { .proof-list { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const list = document.querySelector('[data-proof]');
+  if (list && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const nums = [...list.querySelectorAll<HTMLElement>('[data-count]')];
+    const fmt = (el: HTMLElement, v: number) => (el.textContent = el.hasAttribute('data-comma') ? Math.round(v).toLocaleString('en-US') : String(Math.round(v)));
+    list.classList.add('armed');
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      list.classList.add('in');
+      const t0 = performance.now(), D = 600;
+      const step = (now: number) => {
+        const p = Math.min(1, (now - t0) / D), e = 1 - (1 - p) ** 3;
+        nums.forEach((el) => { const to = +el.dataset.count!, from = +(el.dataset.from ?? 0); fmt(el, from + (to - from) * e); });
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.4 });
+    io.observe(list);
+  }
+</script>

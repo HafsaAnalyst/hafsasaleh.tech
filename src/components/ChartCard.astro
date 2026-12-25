@@ -1,0 +1,17 @@
+---
+// One chart: title, subtitle, the SVG container, a live text summary and a
+// data table. The model script fills [data-chart], [data-summary], [data-table].
+interface Props { chart: string; title: string; sub?: string; wide?: boolean; }
+const { chart, title, sub, wide = false } = Astro.props;
+---
+
+<figure class:list={['chart-card', { wide }]}>
+  <figcaption>
+    <span class="viz-title">{title}</span>
+    {sub && <span class="viz-sub">{sub}</span>}
+  </figcaption>
+  <div class="viz" data-chart={chart}></div>
+  <p class="viz-summary" data-summary={chart} aria-live="polite"></p>
+  <details class="viz-table" data-table={chart}><summary>Show data table</summary></details>
+  <slot />
+</figure>

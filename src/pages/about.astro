@@ -1,142 +1,95 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Row from '../components/Row.astro';
-import Thumb from '../components/Thumb.astro';
-import CtaCard from '../components/CtaCard.astro';
+import BookPanel from '../components/BookPanel.astro';
 import { site } from '../site';
-import { builds } from '../data/offer';
+import { proof } from '../data/content';
 
-const services = builds;
-
-const steps = [
-  { t: 'Listen first', d: 'A 20-minute call on how your leads arrive, where they are recorded, and how you report revenue today.' },
-  { t: 'Trace the data', d: 'Follow a sample of leads from ad click to paid outcome, and find where the source or stage gets lost.' },
-  { t: 'Build', d: 'Tracking fixes, the data pipeline and the dashboard, set up in your own accounts.' },
-  { t: 'Validate', d: 'Reconcile every total against your CRM, ad platforms and accounting before you see it.' },
-  { t: 'Hand over', d: 'Your weekly report runs on its own, with written definitions your team can check against.' },
-];
-
-const expect = [
-  'I work inside your accounts with counts, stages, dates, source fields and revenue values, not client files.',
-  "I'll tell you when a number can't be trusted rather than give you a confident wrong answer.",
-  "I'm based in Lahore (UTC+5), which overlaps with Australian mornings and UK afternoons. US calls are in my evening.",
-];
-
-// Results stay as placeholders until Hafsa confirms them.
 const facts = [
-  '[result: one confirmed attribution or revenue result]',
   'BSc (Honours) Statistics, University of the Punjab',
   'Published in Acta Geophysica (Springer, 2025)',
-  'Tools: Python, SQL, GA4, GoHighLevel, Looker Studio, Power BI',
-  'In progress: IBM Generative AI and IBM AI-Native Data Engineer certificates (Coursera)',
+  'Tools: Python, SQL, GA4, GoHighLevel, Looker Studio, Power BI, n8n, Google Sheets and Apps Script',
+  `Based in ${site.location} (UTC+5): overlaps with Australian mornings and UK afternoons. US calls in my evening.`,
+];
+const expect = [
+  'I work with counts, stages, dates, source fields and revenue values. Client files and contact details stay in your CRM.',
+  'I tell you when a number can’t be trusted, instead of giving you a confident wrong answer.',
+  'Everything is built in your own accounts, with written definitions, so it keeps working after I hand it over.',
 ];
 ---
 
 <BaseLayout
-  title="About"
-  description="Hafsa Saleh is a statistics-trained senior data analyst who builds the tracking, data pipelines and reporting that connect leads, bookings and paid clients to ad spend and channels."
+  title="About Hafsa Saleh"
+  description="Hafsa Saleh is a statistics-trained data analyst who builds revenue and attribution infrastructure: tracking, data pipelines and reporting that connect ad spend to paying clients."
+  ogImage="/og/about.png"
 >
-  <div class="index">
-    <header class="index-header">
-      <p class="eyebrow">About</p>
-      <h1>I build the reporting that shows which marketing produces paying clients.</h1>
-      <p class="intro">
-        I'm Hafsa, a senior data analyst with a BSc (Hons) in Statistics and [3] years'
-        experience. I build the tracking, data pipelines and reporting that connect leads,
-        bookings and client outcomes to ad spend and channels, and I check every number before
-        anyone acts on it.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href={site.booking} rel="noopener">Book a free attribution check</a>
-      </div>
-    </header>
+  <div class="wrap page-head">
+    <p class="eyebrow">About</p>
+    <h1>I build the reporting that shows which ads bring in paying clients.</h1>
+    <p class="lead">
+      I’m Hafsa, a data analyst with a BSc (Hons) in Statistics. I connect ad platforms, analytics
+      and CRMs so a business can follow each lead from the ad that produced it to the payment
+      in the bank, and I check every number before anyone acts on it.
+    </p>
+  </div>
 
-    <section class="section">
-      <h2>My story</h2>
-      <div class="prose story">
-        <p>
-          I started at Sapphire Finishing Mills as a Management Trainee Officer, working as a data
-          analyst on reporting and forecasting from SAP data. That's where I learned that a number
-          is only useful if someone trusts it enough to act on it. One recurring report there took
-          [result: time before] to build by hand; I automated it down to [result: time after].
-        </p>
-        <p>
-          Since 2022 I've also worked as a freelance analyst for research clients, and I've
-          published a regression model on air quality in
-          <a href="https://rdcu.be/eF8VH" rel="noopener"><em>Acta Geophysica</em></a>.
-        </p>
-        <p>
-          Today I work at an Australian migration consultancy, tracking leads from first enquiry
-          through consultation to paid outcome across [confirm: channels]. By fixing how
-          consultation outcomes were recorded, I helped lift the
-          <a href="/projects/show-rate-recovery/">show rate</a> [result: from X% to Y%].
-        </p>
-        <p>
-          Most businesses that run ads already hold this data across their ad accounts, CRM and
-          accounting system, but can't get one straight answer out of it.
-          <strong>I connect those sources so you can see which spend produces paying clients.</strong>
-        </p>
-      </div>
-    </section>
+  <section class="wrap section" aria-labelledby="results-h">
+    <h2 id="results-h">Results from client work</h2>
+    <ul class="results" role="list">
+      {proof.map((p) => (
+        <li><b>{p.display}</b><span>{p.label}</span></li>
+      ))}
+    </ul>
+  </section>
 
-    <section class="section">
-      <h2>What I do</h2>
-      <ul class="rows">
-        {services.map((s) => (
-          <Row label="What you get" title={s.t} text={s.d} href="/packages/">
-            <Thumb slot="thumb" kind={s.thumb} />
-          </Row>
-        ))}
-      </ul>
-    </section>
+  <section class="wrap section prose story" aria-labelledby="story-h">
+    <h2 id="story-h">How I got here</h2>
+    <p>
+      I started at Sapphire Finishing Mills as a Management Trainee Officer, working as a data
+      analyst on reporting and forecasting from SAP data. That’s where I learned that a number is
+      only useful if someone trusts it enough to act on it. One recurring report there took an
+      hour to build by hand; I automated it to 14 seconds.
+    </p>
+    <p>
+      Since 2022 I’ve also worked as a freelance analyst for research clients, and I’ve published a
+      regression model on air quality in <a href="https://rdcu.be/eF8VH" rel="noopener"><em>Acta Geophysica</em></a>.
+    </p>
+    <p>
+      Today I build lead and revenue tracking for an Australian consultancy that runs ads and uses
+      GoHighLevel. I’ve tracked more than 5,200 leads from first enquiry to outcome, helped lift the
+      <a href="/projects/show-rate-recovery/">show rate</a> from 68% to 82% with no extra ad spend, and built a
+      <a href="/projects/lead-priority-scoring/">lead score</a> whose top 20% convert at 84%.
+    </p>
+    <p>
+      Most businesses that run ads already hold the data they need, spread across ad accounts, a
+      CRM and the bank. <strong>I join it up so you can see which spend produces paying clients.</strong>
+    </p>
+  </section>
 
-    <section class="section">
-      <h2>How I work</h2>
-      <ul class="rows compact">
-        {steps.map((s, i) => (
-          <Row label={`Step ${i + 1}`} title={s.t} text={s.d}>
-            <Thumb slot="thumb" kind="text" value={String(i + 1).padStart(2, '0')} />
-          </Row>
-        ))}
-      </ul>
-    </section>
+  <section class="wrap section" aria-labelledby="expect-h">
+    <h2 id="expect-h">What you can expect</h2>
+    <ul class="ticks">{expect.map((e) => <li>{e}</li>)}</ul>
+  </section>
 
-    <section class="section">
-      <h2>What you can expect from me</h2>
-      <ul class="ticks">
-        {expect.map((e) => <li>{e}</li>)}
-      </ul>
-    </section>
+  <section class="wrap section" aria-labelledby="facts-h">
+    <h2 id="facts-h">Quick facts</h2>
+    <ul class="ticks">{facts.map((f) => <li>{f}</li>)}</ul>
+  </section>
 
-    <section class="section">
-      <h2>Quick facts</h2>
-      <ul class="facts">
-        {facts.map((f) => <li>{f}</li>)}
-      </ul>
-    </section>
-
-    <CtaCard
-      heading="If you can't say which channel produced last month's paying clients, let's talk."
-      button="Book a free 20-minute attribution check"
-    />
+  <div class="wrap section">
+    <BookPanel where="about" />
   </div>
 </BaseLayout>
 
 <style>
-  .story { margin-top: 20px; color: var(--ink); }
-  .story strong { font-weight: 700; }
-
-  .ticks, .facts { list-style: none; padding: 0; margin-top: 24px; border-top: 1px solid var(--line); }
-  .ticks li, .facts li {
-    position: relative; padding: 18px 0 18px 30px;
-    border-bottom: 1px solid var(--line); color: var(--ink);
-  }
-  .ticks li::before {
-    content: '✓'; position: absolute; left: 2px; top: 18px;
-    color: var(--accent-ink); font-weight: 700;
-  }
-  .facts li::before {
-    content: ''; position: absolute; left: 4px; top: 29px;
-    width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
-  }
+  .results { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .results li { background: var(--navy, #0b1230); color: #c7cde3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .results b { font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 34px); font-weight: 800; color: #fff; letter-spacing: -.02em; white-space: nowrap; }
+  @media (max-width: 860px) { .results { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .results { grid-template-columns: 1fr; } }
+  .story { max-width: 760px; }
+  .story p { margin-top: 16px; font-size: 18px; line-height: 1.7; }
+  .story a { color: var(--accent-ink); }
+  .ticks { list-style: none; padding: 0; margin: 20px 0 0; border-top: 1px solid var(--line); max-width: 860px; }
+  .ticks li { position: relative; padding: 16px 0 16px 30px; border-bottom: 1px solid var(--line); }
+  .ticks li::before { content: '✓'; position: absolute; left: 2px; top: 16px; color: var(--accent-ink); font-weight: 700; }
 </style>

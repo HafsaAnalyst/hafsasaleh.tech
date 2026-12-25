@@ -1,8 +1,7 @@
 ---
-import { site, moreNav } from '../site';
+import { site, nav } from '../site';
 
 const year = new Date().getFullYear();
-
 const links = [
   { href: site.socials.linkedin, label: 'LinkedIn' },
   { href: site.socials.upwork, label: 'Upwork' },
@@ -13,11 +12,15 @@ const links = [
 ---
 
 <footer class="site-footer">
-  <nav aria-label="More">
-    {moreNav.map((m) => <a href={m.href}>{m.label}</a>)}
-    {links.map((l) => (
-      <a href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined}>{l.label}</a>
-    ))}
-  </nav>
-  <p>Copyright &copy; {year} {site.name} · <a href="/">{site.domain}</a></p>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      {nav.map((m) => <a href={m.href}>{m.label}</a>)}
+    </nav>
+    <nav aria-label="Elsewhere">
+      {links.map((l) => (
+        <a href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <p>&copy; {year} {site.name} · {site.domain}</p>
+  </div>
 </footer>

@@ -1,0 +1,60 @@
+---
+// Model 1: Ad-to-Revenue Attribution. Markup renders on the server; the chart
+// code loads only when the model scrolls near the viewport.
+import ChartCard from '../ChartCard.astro';
+const named = [
+  { v: 'meta', l: 'Meta' },
+  { v: 'google', l: 'Google' },
+  { v: 'organic', l: 'Organic' },
+  { v: 'referral', l: 'Referral' },
+];
+---
+
+<section class="model" data-model="attribution" aria-labelledby="m1-title">
+  <div class="model-head">
+    <span class="sample-label">Interactive demo, sample data</span>
+    <h3 id="m1-title">Ad-to-Revenue Attribution</h3>
+    <p class="muted">400 sample customer journeys, January to December 2026. Change how credit is shared and watch the split move. The total doesn’t.</p>
+  </div>
+
+  <div class="controls model-controls">
+    <fieldset class="control">
+      <legend>Attribution model</legend>
+      <div class="seg">
+        <label><input type="radio" name="attr-model" value="first" /><span>First touch</span></label>
+        <label><input type="radio" name="attr-model" value="last" checked /><span>Last touch</span></label>
+        <label><input type="radio" name="attr-model" value="linear" /><span>Linear</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="control">
+      <legend>Channels</legend>
+      <div class="chips">
+        {named.map((c) => (
+          <label class={`chip-toggle ch-${c.v}`}><input type="checkbox" name="attr-ch" value={c.v} checked /><span><i class="swatch"></i>{c.l}</span></label>
+        ))}
+        <label class="chip-toggle ch-unknown" title="Always shown"><input type="checkbox" checked disabled /><span><i class="swatch"></i>Source unknown</span></label>
+      </div>
+    </fieldset>
+    <div class="control date-range">
+      <label class="control"><span>From</span><select name="from" aria-label="From month"></select></label>
+      <label class="control"><span>To</span><select name="to" aria-label="To month"></select></label>
+    </div>
+  </div>
+
+  <p class="insight" aria-live="polite">Loading the model…</p>
+  <div class="totals" aria-live="polite"></div>
+
+  <div class="model-grid">
+    <ChartCard chart="sankey" title="Where each channel’s leads end up" sub="Leads credited to each channel, flowing to the furthest stage they reached" wide />
+    <ChartCard chart="revenue" title="Revenue by channel" sub="Attributed revenue, US$" />
+    <ChartCard chart="cost" title="Cost per paid client" sub="Ad spend ÷ paid clients credited, US$" />
+    <ChartCard chart="monthly" title="Monthly ad spend and revenue" sub="Selected channels, one US$ axis" wide />
+  </div>
+</section>
+
+<script>
+  import { whenVisible } from '../../lib/viz';
+  document.querySelectorAll<HTMLElement>('[data-model="attribution"]').forEach((root) => {
+    whenVisible(root, () => import('../../lib/models/attribution').then((m) => m.mount(root)));
+  });
+</script>

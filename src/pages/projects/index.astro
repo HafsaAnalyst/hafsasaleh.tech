@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BookPanel from '../../components/BookPanel.astro';
+import { models } from '../../data/content';
+import { site } from '../../site';
+---
+
+<BaseLayout
+  title="Interactive Revenue & Attribution Models"
+  description="Four interactive models with sample data: ad-to-revenue attribution, show-rate recovery, lead priority scoring and revenue reconciliation. Each shows the problem, what it costs and what I build."
+  ogImage="/og/projects.png"
+  schema={[
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Models', item: `${site.url}/projects/` },
+      ],
+    },
+  ]}
+>
+  <div class="wrap page-head">
+    <p class="eyebrow">Models</p>
+    <h1>Four places revenue goes missing</h1>
+    <p class="lead">Each model is an interactive demo with sample data. Change the inputs, see what moves, then read what I build to fix it in a real business.</p>
+  </div>
+
+  <div class="wrap section models-list">
+    {models.map((m) => (
+      <a class="model-card" data-tilt="5" href={`/projects/${m.slug}/`}>
+        <span class="mc-n" aria-hidden="true" data-depth>{m.n}</span>
+        <div class="mc-body">
+          <p class="mc-q">“{m.question}”</p>
+          <h2>{m.name}</h2>
+          <p class="muted">{m.problem}</p>
+          <p class="mc-meta">
+            <span class="sample-label">Interactive demo, sample data</span>
+            {m.result ? <span class="mc-result">Real result: <b>{m.result.big}</b> {m.result.text}</span> : <span class="mc-result">Method shown, no published result</span>}
+          </p>
+        </div>
+        <span class="mc-go">Open the model <span aria-hidden="true">→</span></span>
+      </a>
+    ))}
+  </div>
+
+  <div class="wrap section">
+    <BookPanel where="projects-index" />
+  </div>
+</BaseLayout>
+
+<style>
+  .models-list { display: grid; gap: 18px; padding-top: 32px; }
+  .model-card { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 20px; align-items: start; padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink); text-decoration: none; }
+  .model-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .model-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .mc-n { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--accent-tint); color: var(--accent-ink); font-family: var(--font-display); font-weight: 800; font-size: 22px; }
+  .mc-q { font-size: 15px; font-weight: 600; color: var(--accent-ink); }
+  .model-card h2 { font-size: clamp(22px, 2.4vw, 28px); margin-top: 4px; }
+  .mc-body .muted { margin-top: 8px; max-width: 720px; }
+  .mc-meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
+  .mc-result { color: var(--ink-2); }
+  .mc-go { align-self: center; font-weight: 600; color: var(--accent-ink); white-space: nowrap; }
+  @media (max-width: 760px) {
+    .model-card { grid-template-columns: 1fr; gap: 12px; padding: 20px; }
+    .mc-go { align-self: start; }
+  }
+</style>

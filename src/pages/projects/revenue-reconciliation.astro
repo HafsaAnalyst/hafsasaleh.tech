@@ -1,0 +1,24 @@
+---
+import ModelLayout from '../../layouts/ModelLayout.astro';
+import ReconciliationModel from '../../components/models/ReconciliationModel.astro';
+import { modelBySlug } from '../../data/content';
+const model = modelBySlug('revenue-reconciliation');
+---
+
+<ModelLayout model={model}>
+  <ReconciliationModel />
+  <div class="explain prose">
+    <h3>How each step is defined</h3>
+    <ul>
+      <li><strong>Double-counted:</strong> one sale claimed as a conversion by two platforms. It is counted once.</li>
+      <li><strong>Unpaid invoices:</strong> a conversion was reported and an invoice raised, but no payment has arrived.</li>
+      <li><strong>Refunds:</strong> the payment arrived and was later returned.</li>
+      <li><strong>Missing-source sales:</strong> money in the bank with no platform record. Real revenue that no channel gets credit for.</li>
+    </ul>
+  </div>
+</ModelLayout>
+
+<style>
+  .explain { margin-top: 28px; }
+  .explain h3 { font-size: 19px; }
+</style>

@@ -1,0 +1,20 @@
+---
+import ModelLayout from '../../layouts/ModelLayout.astro';
+import AttributionModel from '../../components/models/AttributionModel.astro';
+import { modelBySlug } from '../../data/content';
+const model = modelBySlug('ad-to-revenue-attribution');
+---
+
+<ModelLayout model={model}>
+  <AttributionModel />
+  <div class="explain prose">
+    <h3>How to read it</h3>
+    <p><strong>First touch</strong> gives all the credit to the channel that brought the lead in. <strong>Last touch</strong> gives it to the channel just before they booked. <strong>Linear</strong> splits it evenly across every channel they touched.</p>
+    <p>The total never changes: each client’s revenue is split to the cent, so the parts always add back to the same figure. Revenue from leads with no source stays visible as its own line, because hiding it would make every channel look better than it is.</p>
+  </div>
+</ModelLayout>
+
+<style>
+  .explain { margin-top: 28px; }
+  .explain h3 { font-size: 19px; }
+</style>

@@ -1,0 +1,107 @@
+---
+// Before/after comparison. A range input moves the divide; the "after" panel
+// is revealed with clip-path. All figures are sample data and add up:
+// after-view total = 52 clients, US$117,000 = banked.
+const before = [
+  { src: 'Meta Ads Manager', rows: [['Purchases', '61'], ['Conversion value', 'US$96,400'], ['ROAS', '3.4']] },
+  { src: 'Google Ads', rows: [['Conversions', '44'], ['Conversion value', 'US$71,300'], ['ROAS', '3.1']] },
+  { src: 'GA4', rows: [['Key events', '83'], ['Revenue', 'Not tracked'], ['Unassigned', '19%']] },
+];
+const after = [
+  { k: 'meta', l: 'Meta', clients: 21, rev: 46800 },
+  { k: 'google', l: 'Google', clients: 14, rev: 31500 },
+  { k: 'organic', l: 'Organic', clients: 7, rev: 15400 },
+  { k: 'referral', l: 'Referral', clients: 5, rev: 12600 },
+  { k: 'unknown', l: 'Source unknown', clients: 5, rev: 10700 },
+];
+const totalClients = after.reduce((a, r) => a + r.clients, 0);
+const totalRev = after.reduce((a, r) => a + r.rev, 0);
+const usd = (v: number) => 'US$' + v.toLocaleString('en-US');
+---
+
+<div class="ba" data-ba style="--pos:50%">
+  <div class="ba-stage">
+    <div class="ba-panel ba-before" role="group" aria-label="Before: three reports">
+      <p class="ba-label">Before · three reports</p>
+      <div class="ba-cards">
+        {before.map((b) => (
+          <div class="ba-card">
+            <b>{b.src}</b>
+            <dl>{b.rows.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}</dl>
+          </div>
+        ))}
+      </div>
+      <p class="ba-foot">Same month. Meta and Google together claim US$167,700. Nobody knows which is right.</p>
+    </div>
+    <div class="ba-panel ba-after" role="group" aria-label="After: one reconciled view">
+      <p class="ba-label">After · one reconciled view</p>
+      <table class="ba-table">
+        <thead><tr><th scope="col">Source</th><th scope="col">Paid clients</th><th scope="col">Revenue</th></tr></thead>
+        <tbody>
+          {after.map((r) => (
+            <tr><th scope="row"><span class={`swatch ba-sw-${r.k}`} aria-hidden="true"></span>{r.l}</th><td>{r.clients}</td><td>{usd(r.rev)}</td></tr>
+          ))}
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td>{totalClients}</td><td>{usd(totalRev)}</td></tr></tfoot>
+      </table>
+      <p class="ba-foot ba-ok">✓ Matches the bank: {usd(totalRev)}. Each client counted once.</p>
+    </div>
+  </div>
+  <label class="ba-range">
+    <span class="sr-only">Compare before and after</span>
+    <input type="range" min="0" max="100" value="50" step="1" aria-valuetext="Half before, half after" />
+  </label>
+  <div class="ba-hint" aria-hidden="true"><span>← Before</span><span>After →</span></div>
+</div>
+
+<style>
+  .ba { margin-top: 32px; position: relative; }
+  .ba-stage { position: relative; display: grid; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
+  .ba-panel { grid-area: 1 / 1; padding: clamp(16px, 3vw, 28px); display: flex; flex-direction: column; gap: 14px; }
+  .ba-before { background: var(--surface-2); }
+  .ba-after { background: var(--surface); clip-path: inset(0 0 0 var(--pos)); border-left: 0; }
+  .ba-stage::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: var(--accent); pointer-events: none; }
+  .ba-label { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .ba-after .ba-label { text-align: right; color: var(--accent-ink); }
+  .ba-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ba-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .ba-card b { font-size: 14px; }
+  .ba-card dl { margin: 8px 0 0; display: grid; grid-template-columns: auto auto; gap: 4px 10px; font-size: 14px; }
+  .ba-card dt { color: var(--muted); }
+  .ba-card dd { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ba-foot { font-size: 14px; color: var(--muted); }
+  .ba-ok { color: var(--good); font-weight: 600; text-align: right; }
+  .ba-table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .ba-table th, .ba-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+  .ba-table th[scope="row"], .ba-table thead th:first-child { text-align: left; font-weight: 600; }
+  .ba-table thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .ba-table tfoot th, .ba-table tfoot td { font-weight: 800; border-bottom: 0; }
+  .ba-sw-meta { --ch: var(--c-meta); } .ba-sw-google { --ch: var(--c-google); } .ba-sw-organic { --ch: var(--c-organic); }
+  .ba-sw-referral { --ch: var(--c-referral); } .ba-sw-unknown { --ch: var(--c-unknown); }
+  .ba-range { display: block; margin-top: 12px; }
+  .ba-range input { width: 100%; accent-color: var(--accent); min-height: 32px; cursor: ew-resize; }
+  .ba-range input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .ba-hint { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 700px) { .ba-cards { grid-template-columns: 1fr; } .ba-table { font-size: 14px; } }
+</style>
+
+<script>
+  import { trackModel } from '../../lib/track';
+  const ba = document.querySelector<HTMLElement>('[data-ba]');
+  if (ba) {
+    const input = ba.querySelector('input')!;
+    const before = ba.querySelector('.ba-before')!, after = ba.querySelector('.ba-after')!;
+    const set = () => {
+      const v = +input.value;
+      ba.style.setProperty('--pos', v + '%');
+      input.setAttribute('aria-valuetext', v <= 5 ? 'Showing the reconciled view' : v >= 95 ? 'Showing the three reports' : `${v}% before, ${100 - v}% after`);
+      // Keep the hidden panel out of the accessibility tree at the ends
+      before.toggleAttribute('aria-hidden', v <= 5);
+      after.toggleAttribute('aria-hidden', v >= 95);
+    };
+    if (matchMedia('(max-width: 700px)').matches) input.value = '85';
+    input.addEventListener('input', () => { set(); trackModel('before_after', 'slider'); });
+    set();
+  }
+</script>

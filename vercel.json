@@ -1,0 +1,134 @@
+{
+  "redirects": [
+    {
+      "source": "/recruitment-agencies",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/recruitment-agencies/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/packages",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/packages/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/upwork",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/upwork/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/recruitment-funnel-calculator",
+      "destination": "/#calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/recruitment-funnel-calculator/",
+      "destination": "/#calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools",
+      "destination": "/#calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/",
+      "destination": "/#calculator",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-data-connector",
+      "destination": "/projects/ad-to-revenue-attribution/",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-data-connector/",
+      "destination": "/projects/ad-to-revenue-attribution/",
+      "permanent": true
+    },
+    {
+      "source": "/services/lead-tracking-dashboard",
+      "destination": "/projects/ad-to-revenue-attribution/",
+      "permanent": true
+    },
+    {
+      "source": "/services/lead-tracking-dashboard/",
+      "destination": "/projects/ad-to-revenue-attribution/",
+      "permanent": true
+    },
+    {
+      "source": "/services/weekly-business-review-dashboard",
+      "destination": "/projects/ad-to-revenue-attribution/",
+      "permanent": true
+    },
+    {
+      "source": "/services/weekly-business-review-dashboard/",
+      "destination": "/projects/ad-to-revenue-attribution/",
+      "permanent": true
+    },
+    {
+      "source": "/services/sales-team-performance-report",
+      "destination": "/projects/lead-priority-scoring/",
+      "permanent": true
+    },
+    {
+      "source": "/services/sales-team-performance-report/",
+      "destination": "/projects/lead-priority-scoring/",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-lead-follow-up-automation",
+      "destination": "/projects/show-rate-recovery/",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-lead-follow-up-automation/",
+      "destination": "/projects/show-rate-recovery/",
+      "permanent": true
+    },
+    {
+      "source": "/services/finance-reconciliation-dashboard",
+      "destination": "/projects/revenue-reconciliation/",
+      "permanent": true
+    },
+    {
+      "source": "/services/finance-reconciliation-dashboard/",
+      "destination": "/projects/revenue-reconciliation/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/report-automation",
+      "destination": "/projects/ad-to-revenue-attribution/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/report-automation/",
+      "destination": "/projects/ad-to-revenue-attribution/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/lead-conversion-model",
+      "destination": "/projects/lead-priority-scoring/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/lead-conversion-model/",
+      "destination": "/projects/lead-priority-scoring/",
+      "permanent": true
+    }
+  ]
+}

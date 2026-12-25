@@ -1,0 +1,42 @@
+---
+import ChartCard from '../ChartCard.astro';
+---
+
+<section class="model" data-model="reconciliation" aria-labelledby="m4-title">
+  <div class="model-head">
+    <span class="sample-label">Interactive demo, sample data</span>
+    <h3 id="m4-title">Revenue Reconciliation</h3>
+    <p class="muted">One sample month, 90 records. Select any bar to see the records behind it.</p>
+  </div>
+
+  <p class="rc-check num" aria-live="polite"></p>
+
+  <div class="model-grid rc-grid">
+    <ChartCard chart="waterfall" title="From reported revenue to banked revenue" sub="Select a bar to list its records" />
+    <ChartCard chart="gauge" title="Match rate" sub="Platform conversions matched to a bank payment" />
+  </div>
+  <div class="rc-records chart-card" aria-live="polite"></div>
+</section>
+
+<style>
+  .rc-check { margin-top: 18px; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); font-size: 15px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+  .rc-grid { grid-template-columns: 2fr 1fr; }
+  .rc-records { margin-top: 18px; }
+  .rc-records :global(.rank-wrap) { overflow-x: auto; margin-top: 10px; }
+  .rc-records :global(.rec-table) { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+  .rc-records :global(th), .rc-records :global(td) { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); }
+  .rc-records :global(th) { font-size: 12px; color: var(--muted); }
+  .rc-records :global(.r) { text-align: right; }
+  :global(.wf-bar) { cursor: pointer; }
+  :global(.wf-bar[aria-pressed="true"]) { stroke: var(--ink); stroke-width: 2; }
+  :global(.gauge-num) { font-family: var(--font-display); font-weight: 800; font-size: 34px !important; fill: var(--ink) !important; }
+  @keyframes -global-wf-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @media (max-width: 760px) { .rc-grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  import { whenVisible } from '../../lib/viz';
+  document.querySelectorAll<HTMLElement>('[data-model="reconciliation"]').forEach((root) => {
+    whenVisible(root, () => import('../../lib/models/reconciliation').then((m) => m.mount(root)));
+  });
+</script>

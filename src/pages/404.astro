@@ -2,13 +2,20 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Page not found">
-  <div class="index" style="text-align:center;">
+<BaseLayout title="Page not found" description="This page doesn’t exist. Go back to the home page or try the interactive models.">
+  <div class="wrap page-head nf">
     <p class="eyebrow">404</p>
-    <h1>This page doesn't exist</h1>
-    <p class="intro">The link may be out of date, or I may have moved something.</p>
-    <div class="actions" style="justify-content:center;">
+    <h1>This page doesn’t exist</h1>
+    <p class="lead">The link may be out of date, or the page has moved.</p>
+    <div class="actions">
       <a class="btn btn-primary" href="/">Back to home</a>
+      <a class="btn" href="/projects/">See the models</a>
     </div>
   </div>
 </BaseLayout>
+
+<style>
+  .nf { text-align: center; padding-bottom: 96px; }
+  .nf .lead { margin-inline: auto; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+</style>

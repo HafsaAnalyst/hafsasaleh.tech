@@ -1,112 +1,19 @@
 ---
-import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
-import StorySteps from '../../components/StorySteps.astro';
-import StatBand from '../../components/charts/StatBand.astro';
-
-// Figures stay as [result] placeholders until Hafsa confirms them.
-// The client is not named until they agree to it.
-const steps = [
-  {
-    kicker: 'The problem',
-    headline: 'Ad spend was judged on bookings, and many bookings never happened',
-    body:
-      "Show rate was [result: X%]. Consultation outcomes weren't recorded consistently, so nobody could say which channels produced consultations that actually took place. A missed booking is paid for twice: the ad spend that won the lead, and the consultant's empty slot.",
-  },
-  {
-    kicker: 'What I did',
-    headline: 'Made outcomes measurable, then found where the drop happened',
-    body:
-      'I made sure every consultation outcome was recorded in GoHighLevel. Then I broke show rate down by source channel and by the gap between booking and appointment. That pointed to three fixes: automated reminders, a confirmation step before each consultation, and same-day follow-up on the bookings most likely to slip.',
-  },
-  {
-    kicker: 'The attribution change',
-    headline: 'Channels judged on attended consultations, not bookings',
-    body:
-      'With outcomes recorded, each channel could be measured on the consultations that actually happened. [result: which channels changed rank, if you can share it]',
-  },
-  {
-    kicker: 'The result',
-    headline: 'Show rate [result: from X% to Y%]',
-    body:
-      'More consultations attended from the same leads. Extra ad spend: [result: confirm A$0].',
-  },
-];
-
-const fixes = [
-  {
-    title: 'Reliable outcome tracking',
-    desc: 'Every consultation outcome recorded in GoHighLevel, so show rate could be measured, by channel, before anyone tried to move it.',
-  },
-  {
-    title: 'Reminders and a confirmation step',
-    desc: 'Automated reminders and an explicit confirm action before each consultation, so intent was re-checked closer to the appointment.',
-  },
-  {
-    title: 'Same-day follow-ups',
-    desc: 'Fast follow-up on the bookings the analysis flagged as most likely to slip: long booking-to-appointment gaps and lower-intent channels.',
-  },
-];
+import ModelLayout from '../../layouts/ModelLayout.astro';
+import ShowRateModel from '../../components/models/ShowRateModel.astro';
+import { modelBySlug } from '../../data/content';
+const model = modelBySlug('show-rate-recovery');
 ---
 
-<CaseStudyLayout
-  title="More booked consultations attended, from the same ad spend"
-  eyebrow="Case study · Attribution → Revenue"
-  hook="The consultancy was paying for booked consultations that never happened. I fixed how outcomes were recorded, found where the drop happened by channel, and the show rate rose [result: from X% to Y%]."
-  description="Show-rate recovery for an Australian migration consultancy: consultation outcomes tracked in GoHighLevel, show rate broken down by channel, and three targeted fixes."
-  org="An Australian migration consultancy"
-  year="[year]"
-  stack={['Funnel analytics', 'Attribution', 'GoHighLevel', 'Data governance', 'Python']}
->
-  <p class="lead">
-    A booking is only worth what it turns into. Judging channels on bookings hid which ones
-    produced consultations that actually happened.
-  </p>
-
-  <StorySteps steps={steps} />
-
-  <StatBand
-    stats={[
-      { value: '[result]', label: 'Show-rate change' },
-      { value: '[result]', label: 'Share of no-shows recovered' },
-      { value: '[result]', label: 'Extra ad spend' },
-      { value: 'Same', label: 'Leads and booking flow' },
-    ]}
-  />
-
-  <h2>Where the drop-off was hiding</h2>
-  <p>
-    Once outcomes were recorded reliably, two things explained most of the missed
-    consultations: the channel a booking came from, and how many days sat between the booking
-    and the appointment. Bookings with long gaps were where the most consultations were lost,
-    which made them the target for the confirmation step and same-day follow-up.
-  </p>
-
-  <h2>The three fixes</h2>
-  <div class="fix-grid">
-    {fixes.map((f) => (
-      <div class="card">
-        <h3>{f.title}</h3>
-        <p>{f.desc}</p>
-      </div>
-    ))}
+<ModelLayout model={model}>
+  <ShowRateModel />
+  <div class="explain prose">
+    <h3>Where the formula comes from</h3>
+    <p>Recovered revenue = monthly bookings × (target show rate − current show rate) × close rate × average client value. Every extra person who attends gets the same chance to buy as everyone else, so the close rate stays the same. That is why this money comes without extra ad spend: the bookings are already paid for.</p>
   </div>
-
-  <h2>Why this matters for attribution</h2>
-  <p>
-    Most businesses quote a number that nobody can check. The order that works is to make it
-    measurable first, let the data show where the loss concentrates, then spend effort there.
-    Once outcomes are recorded against each lead's source, every channel can be judged on the
-    consultations and clients it actually produced.
-  </p>
-</CaseStudyLayout>
+</ModelLayout>
 
 <style>
-  .fix-grid {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    margin-block: 1.8rem 2.5rem;
-  }
-  .fix-grid h3 { font-size: 1rem; }
-  .fix-grid p { font-size: .9rem; }
+  .explain { margin-top: 28px; }
+  .explain h3 { font-size: 19px; }
 </style>

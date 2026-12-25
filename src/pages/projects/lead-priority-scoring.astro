@@ -1,0 +1,20 @@
+---
+import ModelLayout from '../../layouts/ModelLayout.astro';
+import LeadScoringModel from '../../components/models/LeadScoringModel.astro';
+import { modelBySlug } from '../../data/content';
+const model = modelBySlug('lead-priority-scoring');
+---
+
+<ModelLayout model={model}>
+  <LeadScoringModel />
+  <div class="explain prose">
+    <h3>Why a perfect score is a warning sign</h3>
+    <p>The first version of the real model looked almost perfect. It was reading fields that only get filled in after a lead converts, such as the later pipeline stages and payment fields. A score like that can only describe leads that have already bought, so it is useless on new ones.</p>
+    <p>I checked every field for one thing: does this value exist when the lead first arrives? Fields that didn’t were removed. The honest score is less impressive on paper, and it works on Monday morning’s new leads. Tick “Add the leaky field” above to see the difference.</p>
+  </div>
+</ModelLayout>
+
+<style>
+  .explain { margin-top: 28px; }
+  .explain h3 { font-size: 19px; }
+</style>
