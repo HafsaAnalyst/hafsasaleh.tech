@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://hafsasaleh.tech',
   integrations: [sitemap()],
-  redirects: { '/upwork': '/services/', '/tools': '/tools/recruitment-funnel-calculator/' },
+  redirects: { '/upwork': '/services/', '/recruitment-agencies': '/packages/' },
   markdown: {
     shikiConfig: { theme: 'github-dark-dimmed', wrap: true },
   },

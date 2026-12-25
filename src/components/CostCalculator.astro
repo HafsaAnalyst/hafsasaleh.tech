@@ -7,20 +7,20 @@ import { site } from '../site';
 <div class="calc" data-calc>
   <div class="inputs">
     <label>
-      Hours a week spent on reporting
+      Hours a week spent matching ad, CRM and revenue numbers by hand
       <input type="number" name="hours" min="0" max="80" step="0.5" value="4" inputmode="decimal" />
     </label>
     <label>
-      Hourly cost of whoever does it (US$)
-      <input type="number" name="rate" min="0" max="1000" step="5" value="50" inputmode="decimal" />
+      Hourly cost of whoever does it (A$)
+      <input type="number" name="rate" min="0" max="1000" step="5" value="60" inputmode="decimal" />
     </label>
   </div>
   <p class="result" aria-live="polite">
-    That's <b data-out="cost">US$10,400</b> a year, and <b data-out="hours">208 hours</b>,
-    spent rebuilding numbers by hand.
+    That's <b data-out="cost">A$12,480</b> a year, and <b data-out="hours">208 hours</b>,
+    spent reconciling numbers by hand.
   </p>
-  <p class="note">Your own figures. Nothing you type here is sent anywhere.</p>
-  <a class="btn btn-primary" href={site.booking} rel="noopener">Get those hours back</a>
+  <p class="note">Example figures. Change them to your own; nothing you type is sent anywhere. This counts staff time only. It doesn't count ad spend going to channels you can't measure.</p>
+  <a class="btn btn-primary" href={site.booking} rel="noopener">Book a free attribution check</a>
 </div>
 
 <style>
@@ -51,7 +51,7 @@ import { site } from '../site';
     const update = () => {
       const h = Math.max(0, Number(hours.value) || 0);
       const r = Math.max(0, Number(rate.value) || 0);
-      outCost.textContent = `US$${Math.round(h * r * 52).toLocaleString('en-US')}`;
+      outCost.textContent = `A$${Math.round(h * r * 52).toLocaleString('en-US')}`;
       outHours.textContent = `${Math.round(h * 52).toLocaleString('en-US')} hours`;
     };
     hours.addEventListener('input', update);

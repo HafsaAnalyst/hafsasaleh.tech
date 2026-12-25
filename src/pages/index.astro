@@ -1,4 +1,4 @@
-﻿---
+---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SampleDashboard from '../components/SampleDashboard.astro';
 import Row from '../components/Row.astro';
@@ -7,37 +7,38 @@ import CtaCard from '../components/CtaCard.astro';
 import CostCalculator from '../components/CostCalculator.astro';
 import { site } from '../site';
 import {
-  proofBar, beforeAfter, problemFix, steps, proof, whyMe, countsNotCvs, faq, founding, DELIVERY,
-} from '../data/recruitment';
+  proofBar, beforeAfter, problemFix, steps, proof, whyMe, countsNotCvs, privacy, faq, founding,
+} from '../data/offer';
 ---
 
 <BaseLayout
-  fullTitle="Recruitment Agency Dashboards & Reporting Automation | Hafsa Saleh"
+  fullTitle="Revenue & Attribution Reporting for Lead-Driven Businesses | Hafsa Saleh"
   description={site.description}
 >
   <div class="index home-index">
     <!-- ============ 1. HERO + PROOF BAR ============ -->
     <header class="index-header">
       <div class="hero-copy">
-      <p class="eyebrow">For recruitment agency owners</p>
-      <h1>Know which recruiters, clients and candidates actually <span class="hl">make you money.</span></h1>
+      <p class="eyebrow">Revenue &amp; attribution infrastructure</p>
+      <h1>See which ad spend turns into <span class="hl">paying clients.</span></h1>
       <p class="intro">
-        Your ATS already holds the answers. I turn it into a live dashboard and an automated
-        Monday report, live within {DELIVERY}, so you stop rebuilding numbers in Excel.
+        I build the tracking, data pipelines and reporting that connect every lead, booking and
+        client outcome to the channel and campaign that produced it. You get one view of revenue
+        by source, checked against your own records.
       </p>
       <div class="actions">
-        <a class="btn btn-primary" href={site.booking} rel="noopener">Book a free reporting check</a>
+        <a class="btn btn-primary" href={site.booking} rel="noopener">Book a free attribution check</a>
         <a class="text-link" href="#demo">See a sample dashboard →</a>
       </div>
-      <p class="hero-trust">Free 20-minute call · Fixed prices, no hourly billing · NDA on request</p>
+      <p class="hero-trust">Free 20-minute call · Fixed prices in A$ · NDA on request</p>
       </div>
       <figure class="hero-visual">
         <div class="hero-frame">
           <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>owner-dashboard · sample data</span></div>
-          <img src="/demo/harbour-overview.webp" alt="Sample owner dashboard: billings against target, placements, fill rate and plain-English insights (sample data)" width="1040" height="760" fetchpriority="high" />
+          <img src="/demo/harbour-overview.webp" alt="Sample owner dashboard: revenue against monthly target, headline totals and plain-English notes (sample data)" width="1040" height="760" fetchpriority="high" />
         </div>
-        <div class="chip chip-a" aria-hidden="true"><span class="dot">✓</span><span><b>Monday report sent</b><small>Automatically, 8:00am</small></span></div>
-        <div class="chip chip-b" aria-hidden="true"><span class="dot">!</span><span><b>2 offers at risk</b><small>Follow up today</small></span></div>
+        <div class="chip chip-a" aria-hidden="true"><span class="dot">✓</span><span><b>Weekly report sent</b><small>Automatically, Monday 8:00am</small></span></div>
+        <div class="chip chip-b" aria-hidden="true"><span class="dot">!</span><span><b>Leads with no source</b><small>Flagged for review</small></span></div>
         <small>Sample data from a fictional agency</small>
       </figure>
 
@@ -57,7 +58,7 @@ import {
     <!-- ============ 1b. BEFORE / AFTER ============ -->
     <section class="section">
       <p class="eyebrow">Before and after</p>
-      <h2>What changes when your reporting runs itself</h2>
+      <h2>What changes when attribution runs itself</h2>
       <div class="ba">
         <div class="ba-col before">
           <p class="date">Before</p>
@@ -69,13 +70,13 @@ import {
         </div>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href={site.booking} rel="noopener">Get your free reporting check</a>
+        <a class="btn btn-primary" href={site.booking} rel="noopener">Book a free attribution check</a>
       </div>
     </section>
 
     <!-- ============ 2. PROBLEM → FIX → OUTCOME ============ -->
     <section class="section services-section">
-      <p class="eyebrow">Less admin. More perspective.</p>
+      <p class="eyebrow">Where attribution breaks</p>
       <h2>Sound familiar? Here's the fix.</h2>
       <ul class="rows">
         {problemFix.map((p, i) => (
@@ -93,11 +94,11 @@ import {
 
     <!-- ============ 3. RESULTS ============ -->
     <section class="section results-section">
-      <p class="eyebrow">Measured, not promised</p>
-      <h2>Results from pipelines like yours</h2>
+      <p class="eyebrow">Case studies</p>
+      <h2>Work on long, multi-stage lead journeys</h2>
       <p class="section-intro">
-        <strong>Same pipeline problem, different industry.</strong> People moving through
-        stages, and numbers nobody trusted. Here's what changed when I fixed it.
+        Leads moving through stages to a paid outcome, and numbers nobody fully trusted.
+        Results shown as [result: X] are waiting on confirmation before they are published.
       </p>
       <ul class="rows">
         {proof.map((s) => (
@@ -111,20 +112,20 @@ import {
 
     <!-- ============ 4. SAMPLE DASHBOARD ============ -->
     <section class="section" id="demo">
-      <h2>A recruiter performance dashboard, at a glance</h2>
+      <h2>A sample owner dashboard</h2>
       <p class="section-intro">
-        This is the kind of owner dashboard I build: billings against target, recruiter
-        performance, where placements leak, and a Monday summary. Built on sample data for a
-        fictional agency.
+        Built on sample data for a fictional agency. It shows the parts an attribution dashboard
+        is made of: revenue against target, stage-by-stage conversion, conversion by source, and
+        a weekly summary that sends itself.
       </p>
       <SampleDashboard />
     </section>
 
     <!-- ============ 5. HOW IT WORKS ============ -->
     <section class="section process-section">
-      <div class="process-image"><div class="shot-frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>monday-summary · sample data</span></div><img src="/demo/harbour-monday-summary.webp" alt="Automated Monday summary listing billings, placements, pipeline and what needs attention (sample data)" width="1040" height="760" loading="lazy" /></div><p class="date">Step 5: the report that lands every Monday. Sample data.</p></div>
+      <div class="process-image"><div class="shot-frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>monday-summary · sample data</span></div><img src="/demo/harbour-monday-summary.webp" alt="Sample automated weekly summary: the week’s totals and what needs attention (sample data)" width="1040" height="760" loading="lazy" /></div><p class="date">Step 5: a weekly summary generated automatically from the dashboard data. Sample data from a fictional agency.</p></div>
       <div class="process-copy">
-      <p class="eyebrow">From scattered data to a clear picture</p>
+      <p class="eyebrow">From scattered data to one trusted number</p>
       <h2>How it works</h2>
       <ul class="rows compact">
         {steps.map((s) => (
@@ -132,7 +133,7 @@ import {
             <Thumb slot="thumb" kind="text" value={String(s.n).padStart(2, '0')} />
           </Row>
         ))}
-        <CtaCard inList heading="See where your numbers leak" button="Book a free reporting check" />
+        <CtaCard inList heading="Find out where your attribution breaks" button="Book a free attribution check" />
       </ul>
       </div>
     </section>
@@ -143,24 +144,32 @@ import {
       <ul class="rows compact">
         {whyMe.map((x) => <Row title={x.t} text={x.d} />)}
       </ul>
+    </section>
+
+    <!-- ============ 6b. DATA PRIVACY ============ -->
+    <section class="section">
+      <h2>What data I work with</h2>
       <div class="callout">
         <p class="date">{countsNotCvs.t}</p>
         <p>{countsNotCvs.d}</p>
       </div>
+      <ul class="rows compact">
+        {privacy.map((x) => <Row title={x.t} text={x.d} />)}
+      </ul>
     </section>
 
     <!-- ============ 7. PRICING + FOUNDING OFFER ============ -->
     <section class="section">
-      <h2>Fixed prices, no hourly billing</h2>
+      <h2>Fixed prices in Australian dollars</h2>
       <p class="section-intro">
-        Packages from <strong>US$600</strong>, agreed before any work starts.
-        <a class="inline" href="/recruitment-agencies/#pricing">See all packages →</a>
+        Packages from <strong>[A$ X]</strong>, agreed before any work starts. No hourly billing.
+        <a class="inline" href="/packages/#pricing">See all packages →</a>
       </p>
       <div class="founding">
         <p class="date">Founding clients</p>
         <h3>{founding.headline}</h3>
         <p>{founding.text}</p>
-        <a class="btn btn-primary" href={site.booking} rel="noopener">Get your Monday report automated</a>
+        <a class="btn btn-primary" href={site.booking} rel="noopener">Book a free attribution check</a>
       </div>
     </section>
 
@@ -179,26 +188,20 @@ import {
 
     <!-- ============ 9. NOT READY? CALCULATOR ============ -->
     <section class="section">
-      <h2>Not ready to book? Work out what Monday reporting costs you</h2>
+      <h2>Not ready to book? Work out what manual revenue reporting costs you</h2>
       <CostCalculator />
-      <p class="tool-link">
-        Or check your pipeline: the <a href="/tools/recruitment-funnel-calculator/">free recruitment funnel calculator</a>
-        shows your CV-to-placement ratio and what offer-stage fall-offs cost you.
-      </p>
     </section>
 
     <!-- ============ 10. FINAL CTA ============ -->
     <CtaCard
-      heading="If your weekly reporting takes more than an hour, let's talk."
-      button="Book a free 20-minute reporting check"
-      fine={`Founding-client offer: ${founding.spots} agencies at ${founding.discount} off, and you don't pay if the numbers don't reconcile.`}
+      heading="If you can't say which channel produced last month's paying clients, let's talk."
+      button="Book a free 20-minute attribution check"
+      fine={founding.text}
     />
   </div>
 </BaseLayout>
 
 <style>
-  .tool-link { margin-top: 18px; font-size: 15px; color: var(--muted); }
-  .tool-link a { color: var(--accent-ink); }
   /* ---- hero proof bar ---- */
   .proof-bar {
     list-style: none; padding: 0; margin: 40px 0 0;

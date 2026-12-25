@@ -1,117 +1,84 @@
 ---
 import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
 import StorySteps from '../../components/StorySteps.astro';
-import Figure from '../../components/charts/Figure.astro';
-import CompareBars from '../../components/charts/CompareBars.astro';
-import BarChart from '../../components/charts/BarChart.astro';
 import StatBand from '../../components/charts/StatBand.astro';
 
+// Figures stay as [result] placeholders until Hafsa confirms them.
+// The client is not named until they agree to it.
 const steps = [
   {
     kicker: 'The problem',
-    headline: 'A third of bookings never happened',
+    headline: 'Ad spend was judged on bookings, and many bookings never happened',
     body:
-      'Show rate sat near 68% — and outcomes were not being recorded consistently, so the true number and its causes were invisible. A booking that no-shows is wasted twice: the ad spend that won the lead, and the counsellor slot that sat empty.',
+      "Show rate was [result: X%]. Consultation outcomes weren't recorded consistently, so nobody could say which channels produced consultations that actually took place. A missed booking is paid for twice: the ad spend that won the lead, and the consultant's empty slot.",
   },
   {
     kicker: 'What I did',
-    headline: 'Made it measurable, then fixed the leak',
+    headline: 'Made outcomes measurable, then found where the drop happened',
     body:
-      'First the measurement: every consultation outcome recorded, so show rate was finally trustworthy. Then the analysis — where the drop happened, by channel and by the gap between booking and appointment. That pointed at three targeted fixes: automated reminders, a confirmation step, and same-day follow-ups on the bookings most likely to slip.',
+      'I made sure every consultation outcome was recorded in GoHighLevel. Then I broke show rate down by source channel and by the gap between booking and appointment. That pointed to three fixes: automated reminders, a confirmation step before each consultation, and same-day follow-up on the bookings most likely to slip.',
+  },
+  {
+    kicker: 'The attribution change',
+    headline: 'Channels judged on attended consultations, not bookings',
+    body:
+      'With outcomes recorded, each channel could be measured on the consultations that actually happened. [result: which channels changed rank, if you can share it]',
   },
   {
     kicker: 'The result',
-    headline: '68% → 82% show rate',
+    headline: 'Show rate [result: from X% to Y%]',
     body:
-      'Roughly one in five no-shows recovered — more consultations attended every week from the same bookings, with zero extra ad spend. That is the leverage of analytics: I did not spend a dollar more on leads, I just made the leak visible and closed it.',
+      'More consultations attended from the same leads. Extra ad spend: [result: confirm A$0].',
   },
 ];
 
 const fixes = [
   {
     title: 'Reliable outcome tracking',
-    desc: 'Every consultation outcome recorded in GoHighLevel, so show rate could be measured and trusted before anyone tried to move it.',
+    desc: 'Every consultation outcome recorded in GoHighLevel, so show rate could be measured, by channel, before anyone tried to move it.',
   },
   {
-    title: 'Reminders + a confirmation step',
-    desc: 'Automated nudges and an explicit confirm action before each consultation, so intent was re-tested closer to the appointment.',
+    title: 'Reminders and a confirmation step',
+    desc: 'Automated reminders and an explicit confirm action before each consultation, so intent was re-checked closer to the appointment.',
   },
   {
     title: 'Same-day follow-ups',
-    desc: 'Fast follow-up routed to the bookings the analysis flagged as most likely to slip — long booking-to-appointment gaps and lower-intent channels.',
+    desc: 'Fast follow-up on the bookings the analysis flagged as most likely to slip: long booking-to-appointment gaps and lower-intent channels.',
   },
 ];
 ---
 
 <CaseStudyLayout
-  title="The half that never showed up"
-  eyebrow="Impact story · Analytics → Revenue"
-  hook="How fixing what we could see lifted the show rate — same leads, same spend, more consultations attended."
-  description="Show rate rose from 68% to 82% by fixing outcome tracking first, then closing the drop-off it revealed. No additional ad spend."
-  org="The Migration"
-  year="2026"
-  stack={['Funnel Analytics', 'Data Governance', 'GoHighLevel', 'Attribution', 'Python']}
+  title="More booked consultations attended, from the same ad spend"
+  eyebrow="Case study · Attribution → Revenue"
+  hook="The consultancy was paying for booked consultations that never happened. I fixed how outcomes were recorded, found where the drop happened by channel, and the show rate rose [result: from X% to Y%]."
+  description="Show-rate recovery for an Australian migration consultancy: consultation outcomes tracked in GoHighLevel, show rate broken down by channel, and three targeted fixes."
+  org="An Australian migration consultancy"
+  year="[year]"
+  stack={['Funnel analytics', 'Attribution', 'GoHighLevel', 'Data governance', 'Python']}
 >
   <p class="lead">
-    We were paying to book consultations — and quietly, nearly a third of them never
-    happened.
+    A booking is only worth what it turns into. Judging channels on bookings hid which ones
+    produced consultations that actually happened.
   </p>
 
   <StorySteps steps={steps} />
 
-  <Figure
-    title="Show rate, before and after"
-    sub="Out of every 100 booked consultations"
-  >
-    <CompareBars
-      states={[
-        { label: 'Before', value: 68 },
-        { label: 'After', value: 82, after: true },
-      ]}
-      positiveLabel="Attended"
-      negativeLabel="No-show"
-    />
-  </Figure>
-
   <StatBand
     stats={[
-      { value: '+14 pts', label: 'Show rate lift' },
-      { value: '~1 in 5', label: 'No-shows recovered' },
-      { value: '$0', label: 'Extra ad spend' },
-      { value: 'Same', label: 'Leads and bookings' },
+      { value: '[result]', label: 'Show-rate change' },
+      { value: '[result]', label: 'Share of no-shows recovered' },
+      { value: '[result]', label: 'Extra ad spend' },
+      { value: 'Same', label: 'Leads and booking flow' },
     ]}
   />
 
   <h2>Where the drop-off was hiding</h2>
   <p>
-    Once outcomes were recorded reliably, the pattern was not uniform. Two variables
-    explained most of the variance: the acquisition channel a booking came from, and
-    how many days sat between the booking and the appointment itself.
-  </p>
-
-  <Figure
-    title="Show rate by booking-to-appointment gap"
-    sub="The longer the wait, the more intent decays"
-    note="Illustrative shape based on the pattern the analysis surfaced; exact figures are commercially sensitive."
-  >
-    <BarChart
-      rows={[
-        { label: 'Same day', value: 89, display: '89%' },
-        { label: '1–2 days', value: 81, display: '81%' },
-        { label: '3–5 days', value: 70, display: '70%' },
-        { label: '6+ days', value: 54, display: '54%' },
-      ]}
-      max={100}
-      highlight={['6+ days']}
-      categoryHeader="Booking-to-appointment gap"
-      valueHeader="Show rate"
-    />
-  </Figure>
-
-  <p>
-    The 6+ day cohort was the one to attack. It was not the largest group, but it was
-    where the most attended consultations were being lost per booking — which made it
-    the obvious target for the confirmation step and same-day follow-up.
+    Once outcomes were recorded reliably, two things explained most of the missed
+    consultations: the channel a booking came from, and how many days sat between the booking
+    and the appointment. Bookings with long gaps were where the most consultations were lost,
+    which made them the target for the confirmation step and same-day follow-up.
   </p>
 
   <h2>The three fixes</h2>
@@ -124,17 +91,12 @@ const fixes = [
     ))}
   </div>
 
-  <h2>Why this one matters</h2>
+  <h2>Why this matters for attribution</h2>
   <p>
-    Every marketing team has a version of this problem: a number everyone quotes that
-    nobody can actually trust. The instinct is to go straight to fixing the number.
-    The order that works is the other one — make it measurable, let the data tell you
-    where the loss concentrates, then spend your effort there.
-  </p>
-  <p>
-    It also cost nothing. No additional media budget, no new headcount, no new tool.
-    The same leads and the same bookings produced meaningfully more attended
-    consultations, which is exactly where analytics earns its keep.
+    Most businesses quote a number that nobody can check. The order that works is to make it
+    measurable first, let the data show where the loss concentrates, then spend effort there.
+    Once outcomes are recorded against each lead's source, every channel can be judged on the
+    consultations and clients it actually produced.
   </p>
 </CaseStudyLayout>
 

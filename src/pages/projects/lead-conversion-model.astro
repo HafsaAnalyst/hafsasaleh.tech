@@ -1,83 +1,59 @@
 ---
 import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
 import StorySteps from '../../components/StorySteps.astro';
-import Figure from '../../components/charts/Figure.astro';
-import BarChart from '../../components/charts/BarChart.astro';
 import StatBand from '../../components/charts/StatBand.astro';
 
+// Figures stay as [result] placeholders until Hafsa confirms them.
+// The client is not named until they agree to it.
 const steps = [
   {
     kicker: 'The situation',
-    headline: 'A model to prioritise the leads worth chasing',
+    headline: 'Rank leads by their chance of becoming paying clients',
     body:
-      'Counsellor time is the scarce resource, not leads. I built a model to predict which leads would convert, so the team could spend that time on the ones most likely to become clients.',
+      "Consultants' time is limited. I built a model that predicts which leads will convert to a paid outcome, so the team calls those first.",
   },
   {
     kicker: 'The red flag',
-    headline: 'It scored 100% — which meant it was cheating',
+    headline: 'The first version scored [result: X%], too high to be real',
     body:
-      'A perfect score is not a win, it is a symptom. The model had access to information that only exists after a lead has already converted, so it was reading the answer off the back of the page. Ship that, and the team trusts something that collapses on the first real lead.',
+      'It was using fields that are only filled in after a lead converts, such as later pipeline stages. A model like that looks perfect in testing and fails on the first real lead.',
   },
   {
     kicker: 'What I did',
-    headline: 'Found the leakage, deleted it, rebuilt honestly',
+    headline: 'Removed the leaking fields and retrained',
     body:
-      'I audited every feature for whether it would actually be available at scoring time, removed the leaking fields, and retrained. The honest model lands at 77% accuracy against a 62% majority-class baseline — a real 15-point lift over guessing.',
+      'I checked every field for whether it exists at the moment a lead is scored, removed the ones that leaked the answer, and retrained. The honest model scores [result: X%] accuracy, against a baseline of [result: Y%] from guessing "won\'t convert" every time.',
   },
   {
     kicker: 'The commercial result',
-    headline: 'A defensible way to rank leads and channels',
+    headline: 'A ranked call list, and evidence on channel quality',
     body:
-      'The top-scoring 20% of leads convert at 84%, more than double the average. And the model surfaced something leadership could act on immediately: referral leads convert at 90% against 26% for paid social. That is a quality-over-volume argument with evidence behind it.',
+      'The top-scored [result: 20%] of leads convert at [result: X%], against an average of [result: Y%]. By source, referral leads convert at [result: X%] and paid social at [result: Y%]. That is evidence for setting budget by paid outcomes instead of lead volume.',
   },
 ];
 ---
 
 <CaseStudyLayout
-  title="The most valuable thing was what I threw away"
-  eyebrow="Impact story · Modelling → Strategy"
-  hook="The top 20% of leads this model scores convert at 84%, more than double the average, so the team knows who to call first. Getting there meant deleting the data that made it look perfect."
-  description="A lead conversion model that scored 100% was leaking. Audited, rebuilt honestly at 77% versus a 62% baseline, and turned into a commercial insight about lead quality."
-  org="The Migration"
-  year="2026"
-  stack={['Python', 'scikit-learn', 'Pandas', 'Feature Leakage', 'Lead Scoring', 'Model Validation']}
+  title="Ranking leads by their chance of becoming paying clients"
+  eyebrow="Case study · Modelling → Budget decisions"
+  hook="I built a model that scores each lead on how likely it is to become a paying client, which also produced a finding on which channels bring the best leads. Getting there meant removing the data that made the first version look perfect."
+  description="Lead-to-revenue conversion modelling for an Australian migration consultancy: a leaking model found and rebuilt honestly, then used to rank leads and compare channel quality."
+  org="An Australian migration consultancy"
+  year="[year]"
+  stack={['Python', 'scikit-learn', 'Pandas', 'Lead scoring', 'Feature leakage checks', 'Model validation']}
 >
   <p class="lead">
-    A model that is never wrong has usually been told the answer. The interesting part
-    of this project was not building it — it was working out why it was too good.
+    A model that is never wrong has usually been told the answer. The useful part of this
+    project was working out why the first version was too good.
   </p>
 
   <StorySteps steps={steps} />
 
-  <Figure
-    title="Accuracy: the leaking model, the honest model, and the baseline"
-    sub="Majority-class baseline is what you get by guessing 'will not convert' every time"
-  >
-    <BarChart
-      rows={[
-        { label: 'Leaking model', value: 100, display: '100%' },
-        { label: 'Honest model', value: 77, display: '77%' },
-        { label: 'Baseline (guess)', value: 62, display: '62%' },
-      ]}
-      max={100}
-      highlight={['Honest model']}
-      categoryHeader="Model"
-      valueHeader="Accuracy"
-    />
-  </Figure>
-
-  <p>
-    The bar on top is the one to distrust. The only number that means anything here is
-    the gap between the honest model and the baseline: <strong>77% against 62%</strong>.
-    That gap is the actual value the model adds over doing nothing, and it is the number
-    I would defend in a room.
-  </p>
-
   <h2>What the model was reading</h2>
   <p>
-    Leakage is rarely malicious and almost never obvious. It hides in fields that look
-    innocuous until you ask <em>when does this value get written?</em> — the question
-    that separates a feature from a label in disguise.
+    Leakage hides in fields that look harmless until you ask <em>when does this value get
+    written?</em> If the answer is "after the lead converts", the field can't be used to
+    predict conversion.
   </p>
 
   <div class="leak-table">
@@ -124,82 +100,31 @@ const steps = [
 
   <h2>From model to decision</h2>
   <p>
-    An accuracy figure is not an insight. What made this useful to leadership was
-    translating it into two things they could act on: which leads to work first, and
-    which channels are worth the money.
+    An accuracy figure on its own changes nothing. The model became useful once it answered
+    two questions leadership could act on: which leads to work first, and which channels
+    produce paying clients.
   </p>
-
-  <Figure
-    title="Conversion rate by lead score decile"
-    sub="Leads ranked by model score, split into ten equal groups"
-    note="Illustrative deciles; the top-20% and overall-average figures are the measured ones."
-  >
-    <BarChart
-      rows={[
-        { label: 'Top 10%', value: 89, display: '89%' },
-        { label: '10–20%', value: 79, display: '79%' },
-        { label: '20–40%', value: 52, display: '52%' },
-        { label: '40–60%', value: 33, display: '33%' },
-        { label: '60–80%', value: 17, display: '17%' },
-        { label: 'Bottom 20%', value: 6, display: '6%' },
-      ]}
-      max={100}
-      highlight={['Top 10%', '10–20%']}
-      categoryHeader="Score decile"
-      valueHeader="Conversion rate"
-    />
-  </Figure>
-
   <p>
-    The top two deciles — the highest-scoring 20% of leads — convert at
-    <strong>84%</strong>, more than double the overall average. That is a concrete
-    working instruction: these are the calls to make first thing in the morning.
-  </p>
-
-  <Figure
-    title="Conversion rate by acquisition channel"
-    sub="The same leads, cut by where they came from"
-  >
-    <BarChart
-      rows={[
-        { label: 'Referral', value: 90, display: '90%' },
-        { label: 'Organic / SEO', value: 48, display: '48%' },
-        { label: 'Paid social', value: 26, display: '26%' },
-      ]}
-      max={100}
-      highlight={['Referral']}
-      categoryHeader="Channel"
-      valueHeader="Conversion rate"
-    />
-  </Figure>
-
-  <p>
-    Referral leads convert at <strong>90%</strong> against <strong>26%</strong> for paid
-    social — a 3.5× difference in quality that a cost-per-lead figure completely hides.
-    A cheap lead that never converts is not cheap. This gave the team a defensible reason
-    to shift effort toward the sources that actually produce clients.
+    The highest-scored [result: 20%] of leads convert at [result: X%]. That gives the team a
+    call list for the start of each day. Cut by source, referral leads convert at
+    [result: X%] and paid social at [result: Y%], a difference that cost per lead hides. A
+    channel with cheap leads that rarely convert costs more per paying client than its CPL
+    suggests.
   </p>
 
   <StatBand
     stats={[
-      { value: '77%', label: 'Honest accuracy (62% baseline)' },
-      { value: '84%', label: 'Conversion in the top-scoring 20%' },
-      { value: '3.5×', label: 'Referral vs paid social conversion' },
+      { value: '[result]', label: 'Honest accuracy (vs [result] baseline)' },
+      { value: '[result]', label: 'Conversion in the top-scored 20%' },
+      { value: '[result]', label: 'Referral vs paid social conversion' },
       { value: '0', label: 'Leaking features shipped' },
     ]}
   />
 
   <h2>Why I tell this story</h2>
   <p>
-    It shows the two things I want a team to know about how I work. I am technically
-    capable enough to build the thing — and I care more about a number being
-    <em>true</em> than <em>impressive</em>. A 100% model would have looked better in a
-    slide deck for exactly as long as it took someone to rely on it.
-  </p>
-  <p>
-    And the output was not a model. It was a commercial insight about consumer
-    behaviour — quality over volume, with the evidence to back it — which is where
-    analytics actually earns its keep.
+    I'd rather report a number that is true than one that looks impressive. A perfect model
+    would have looked good in a slide deck right up until someone relied on it.
   </p>
 </CaseStudyLayout>
 

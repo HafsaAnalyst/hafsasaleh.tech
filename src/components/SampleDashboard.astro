@@ -2,7 +2,7 @@
 // Screenshots of the Harbour Talent demo: a fictional Sydney agency built on
 // sample data. Labelled SAMPLE DATA everywhere it appears. Once DEMO_URL is set,
 // the caption links to the live version.
-import { DEMO_URL, demoShots } from '../data/recruitment';
+import { DEMO_URL, demoShots } from '../data/offer';
 
 const [lead, ...rest] = demoShots;
 ---
@@ -28,7 +28,7 @@ const [lead, ...rest] = demoShots;
   </div>
 
   <figcaption>
-    Harbour Talent is a fictional 8-recruiter agency; every name and number is sample data.
+    Harbour Talent is a fictional agency; every name and number is sample data.
     {DEMO_URL && <> <a href={DEMO_URL} rel="noopener">Open the live demo ↗</a></>}
     Click any view to see it full size.
   </figcaption>

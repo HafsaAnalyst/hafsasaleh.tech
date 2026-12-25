@@ -3,14 +3,14 @@
 // banner and the pricing sections can never disagree. Dismissal is remembered
 // per browser; without JS (or storage) the banner simply stays visible.
 import { site } from '../site';
-import { founding } from '../data/recruitment';
+import { founding } from '../data/offer';
 ---
 
 <div class="offer" id="offer-banner" role="region" aria-label="Current offer">
   <p>
     <strong>Founding-client offer:</strong>
-    {founding.spots} recruitment agencies get {founding.discount} off, and you don't pay if
-    the numbers don't reconcile.
+    my first {founding.spots} attribution clients get {founding.discount} off, and you don't pay if
+    the dashboard doesn't reconcile with your CRM and accounting.
     <a href={site.booking} rel="noopener">Claim a spot →</a>
   </p>
   <button type="button" class="offer-x" aria-label="Dismiss offer">×</button>
@@ -18,7 +18,7 @@ import { founding } from '../data/recruitment';
 
 <script is:inline>
   (function () {
-    var KEY = 'offer-dismissed:founding-3';
+    var KEY = 'offer-dismissed:founding-attribution';
     var el = document.getElementById('offer-banner');
     if (!el) return;
     try { if (localStorage.getItem(KEY) === '1') el.hidden = true; } catch (e) {}

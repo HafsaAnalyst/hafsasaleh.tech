@@ -3,26 +3,50 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Thumb from '../../components/Thumb.astro';
 import { site } from '../../site';
 import { services, imagesFor } from '../../data/services';
+import { builds, packages } from '../../data/offer';
+
+const core = builds.map((b) => ({ ...b, pkg: packages.find((p) => p.t.startsWith(b.t.split(' ')[0])) }));
 import { breadcrumbSchema } from '../../data/seo';
 ---
 
 <BaseLayout
-  title="Fixed-Price Dashboard, Reporting & Automation Services"
+  title="Attribution & Revenue Reporting Services"
   schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }])]}
-  description="Fixed-price dashboards, reporting and automation by Hafsa Saleh: lead tracking in Looker Studio, weekly KPI dashboards, sales team reports, finance reconciliation, n8n automation and AI data connectors."
+  description="Tracking audits, attribution setup and revenue dashboards by Hafsa Saleh, plus fixed-price builds for lead tracking, weekly KPI dashboards, sales reports and AI data connectors."
 >
   <div class="index">
     <header class="index-header">
       <p class="eyebrow">Services</p>
-      <h1>Fixed-price dashboards, reports and automations</h1>
+      <h1>Attribution and revenue reporting services</h1>
       <p class="intro">
-        Six packages, each with a set price, delivery time and number of revisions agreed before
-        any work starts. Pick one, or book a free call and I'll tell you which fits.
+        Three fixed-price services. They can be done separately or in order: audit, setup, then
+        dashboard.
       </p>
       <div class="actions">
-        <a class="btn btn-primary" href={site.booking} rel="noopener">Book a free call</a>
+        <a class="btn btn-primary" href={site.booking} rel="noopener">Book a free attribution check</a>
+        <a class="btn" href="/#demo">See a sample dashboard</a>
       </div>
     </header>
+
+    <ol class="core">
+      {core.map((c, i) => (
+        <li>
+          <span class="core-n">{String(i + 1).padStart(2, '0')}</span>
+          <h2>{c.t}</h2>
+          <p>{c.d}</p>
+          {c.pkg && <p class="core-price">{c.pkg.price} · {c.pkg.note}</p>}
+          <a class="svc-more" href="/packages/#pricing">See what's included →</a>
+        </li>
+      ))}
+    </ol>
+
+    <section class="section">
+      <h2>Other fixed-price builds</h2>
+      <p class="section-intro">
+        Six catalogue builds, each with a set scope, delivery time and number of revisions.
+        Catalogue prices are in US$, as listed on Upwork; A$ prices are [to confirm].
+      </p>
+    </section>
 
     <div class="svc-grid">
       {services.map((s) => (
@@ -43,6 +67,13 @@ import { breadcrumbSchema } from '../../data/seo';
 
 <style>
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .core { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .core li { padding: 24px; border: 1px solid var(--card-line); border-radius: var(--radius); background: var(--surface-2); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px; }
+  .core-n { font-family: var(--font-display); font-weight: 800; font-size: 14px; color: var(--accent-ink); }
+  .core h2 { font-size: 1.3rem; margin: 0; }
+  .core p { color: var(--muted); margin: 0; flex: 1; }
+  .core .core-price { flex: 0; font-weight: 700; color: var(--ink); padding-top: 10px; border-top: 1px solid var(--line); }
+  @media (max-width: 860px) { .core { grid-template-columns: 1fr; } }
   .svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; margin-top: 40px; }
   .svc-card {
     display: flex; flex-direction: column; gap: 12px; padding: 22px;

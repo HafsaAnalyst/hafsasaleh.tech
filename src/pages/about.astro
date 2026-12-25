@@ -4,56 +4,50 @@ import Row from '../components/Row.astro';
 import Thumb from '../components/Thumb.astro';
 import CtaCard from '../components/CtaCard.astro';
 import { site } from '../site';
-import { builds } from '../data/recruitment';
+import { builds } from '../data/offer';
 
-const services = [
-  { thumb: 'dashboard', t: 'Owner dashboard', d: 'Billings, placements, recruiter performance and pipeline conversion in one live view.' },
-  { thumb: 'report', t: 'Automated weekly report', d: 'Delivered every Monday, with no manual exports.' },
-  { thumb: 'alert', t: 'Follow-up automations', d: "Reminders and alerts so candidates and clients don't go quiet." },
-] satisfies { thumb: (typeof builds)[number]['thumb']; t: string; d: string }[];
+const services = builds;
 
 const steps = [
-  { t: 'Listen first', d: 'A 20-minute call about how you report today.' },
-  { t: 'Check the data', d: "Find out what's in your ATS and spreadsheets, and what can be trusted." },
-  { t: 'Build fast', d: 'I use Python, Streamlit and AI-assisted development to ship in days, not months.' },
-  { t: 'Validate', d: 'Check the numbers against what you already know.' },
-  { t: 'Hand over', d: 'Your report runs on its own, and your team knows how to use it.' },
+  { t: 'Listen first', d: 'A 20-minute call on how your leads arrive, where they are recorded, and how you report revenue today.' },
+  { t: 'Trace the data', d: 'Follow a sample of leads from ad click to paid outcome, and find where the source or stage gets lost.' },
+  { t: 'Build', d: 'Tracking fixes, the data pipeline and the dashboard, set up in your own accounts.' },
+  { t: 'Validate', d: 'Reconcile every total against your CRM, ad platforms and accounting before you see it.' },
+  { t: 'Hand over', d: 'Your weekly report runs on its own, with written definitions your team can check against.' },
 ];
 
 const expect = [
-  'I work inside your accounts with counts and pipeline data, not candidate CVs.',
+  'I work inside your accounts with counts, stages, dates, source fields and revenue values, not client files.',
   "I'll tell you when a number can't be trusted rather than give you a confident wrong answer.",
-  "I'm based in Lahore (UTC+5), which overlaps with UK afternoons and Australian mornings. US calls are in my evening.",
+  "I'm based in Lahore (UTC+5), which overlaps with Australian mornings and UK afternoons. US calls are in my evening.",
 ];
 
-// Results first; in-progress credentials last, since they weaken a results-led page.
+// Results stay as placeholders until Hafsa confirms them.
 const facts = [
-  'Show rate lifted from 68% to 82%, with no extra ad spend',
-  'A recurring 1-hour report automated down to 14 seconds',
-  'Top-scored 20% of leads converting at 84%, more than double the average',
+  '[result: one confirmed attribution or revenue result]',
   'BSc (Honours) Statistics, University of the Punjab',
   'Published in Acta Geophysica (Springer, 2025)',
-  'Tools: Python, SQL, Streamlit, Power BI, GA4, Claude Code',
+  'Tools: Python, SQL, GA4, GoHighLevel, Looker Studio, Power BI',
   'In progress: IBM Generative AI and IBM AI-Native Data Engineer certificates (Coursera)',
 ];
 ---
 
 <BaseLayout
   title="About"
-  description="Hafsa Saleh is a statistics-trained data analyst who builds live dashboards and automated reports for small recruitment agencies, so owners can see which recruiters, clients and candidates turn into placements and fees."
+  description="Hafsa Saleh is a statistics-trained senior data analyst who builds the tracking, data pipelines and reporting that connect leads, bookings and paid clients to ad spend and channels."
 >
   <div class="index">
     <header class="index-header">
       <p class="eyebrow">About</p>
-      <h1>I lifted a consultancy's show rate from 68% to 82% without a dollar more in ad spend. Now I do the same for recruitment agencies.</h1>
+      <h1>I build the reporting that shows which marketing produces paying clients.</h1>
       <p class="intro">
-        I'm Hafsa, a data analyst with a statistics degree and a habit of asking "can we trust
-        this number?" before anyone acts on it. I build live dashboards and automated reports for
-        small recruitment agencies, so owners can see which recruiters, clients and candidates
-        turn into placements and fees, without rebuilding numbers in Excel every Monday.
+        I'm Hafsa, a senior data analyst with a BSc (Hons) in Statistics and [3] years'
+        experience. I build the tracking, data pipelines and reporting that connect leads,
+        bookings and client outcomes to ad spend and channels, and I check every number before
+        anyone acts on it.
       </p>
       <div class="actions">
-        <a class="btn btn-primary" href={site.booking} rel="noopener">Book a reporting check</a>
+        <a class="btn btn-primary" href={site.booking} rel="noopener">Book a free attribution check</a>
       </div>
     </header>
 
@@ -64,7 +58,7 @@ const facts = [
           I started at Sapphire Finishing Mills as a Management Trainee Officer, working as a data
           analyst on reporting and forecasting from SAP data. That's where I learned that a number
           is only useful if someone trusts it enough to act on it. One recurring report there took
-          an hour to build by hand; I automated it down to 14 seconds.
+          [result: time before] to build by hand; I automated it down to [result: time after].
         </p>
         <p>
           Since 2022 I've also worked as a freelance analyst for research clients, and I've
@@ -72,25 +66,24 @@ const facts = [
           <a href="https://rdcu.be/eF8VH" rel="noopener"><em>Acta Geophysica</em></a>.
         </p>
         <p>
-          Today I'm a Marketing Intelligence Analyst at an Australian migration consultancy. I
-          track thousands of people through a long pipeline, from first enquiry to booked
-          consultation to final outcome. By fixing how outcomes were recorded, I helped lift the
-          consultation show rate from <a href="/projects/show-rate-recovery/">68% to 82%</a> with
-          no extra ad spend.
+          Today I work at an Australian migration consultancy, tracking leads from first enquiry
+          through consultation to paid outcome across [confirm: channels]. By fixing how
+          consultation outcomes were recorded, I helped lift the
+          <a href="/projects/show-rate-recovery/">show rate</a> [result: from X% to Y%].
         </p>
         <p>
-          Recruitment works the same way: CVs sent, interviews, offers, placements. Most agencies
-          already hold the data in their ATS but can't get a straight answer out of it.
-          <strong>That's the gap I close.</strong>
+          Most businesses that run ads already hold this data across their ad accounts, CRM and
+          accounting system, but can't get one straight answer out of it.
+          <strong>I connect those sources so you can see which spend produces paying clients.</strong>
         </p>
       </div>
     </section>
 
     <section class="section">
-      <h2>What I do for recruitment agencies</h2>
+      <h2>What I do</h2>
       <ul class="rows">
         {services.map((s) => (
-          <Row label="What you get" title={s.t} text={s.d} href="/recruitment-agencies/">
+          <Row label="What you get" title={s.t} text={s.d} href="/packages/">
             <Thumb slot="thumb" kind={s.thumb} />
           </Row>
         ))}
@@ -123,8 +116,8 @@ const facts = [
     </section>
 
     <CtaCard
-      heading="If your weekly reporting takes more than an hour, let's talk."
-      button="Book a free 20-minute reporting check"
+      heading="If you can't say which channel produced last month's paying clients, let's talk."
+      button="Book a free 20-minute attribution check"
     />
   </div>
 </BaseLayout>

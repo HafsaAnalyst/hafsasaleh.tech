@@ -21,7 +21,7 @@ export const services: Service[] = [
     "slug": "ai-data-connector",
     "thumb": "report",
     "title": "Custom API connector linking GA4, Meta Ads and GoHighLevel to Claude AI",
-    "from": "From $149",
+    "from": "From US$149",
     "delivery": "4 days delivery",
     "intro": [
       "Ask Claude or ChatGPT \"Which ad brought the most booked calls last week?\" and get an answer from your real data.",
@@ -42,9 +42,9 @@ export const services: Service[] = [
     "tiers": [
       [
         "Price",
-        "$149",
-        "$299",
-        "$499"
+        "US$149",
+        "US$299",
+        "US$499"
       ],
       [
         "Delivery",
@@ -107,7 +107,7 @@ export const services: Service[] = [
     "slug": "sales-team-performance-report",
     "thumb": "funnel",
     "title": "Sales team performance report for pre-sales, counsellors and call center",
-    "from": "From $149",
+    "from": "From US$149",
     "delivery": "4 days delivery",
     "intro": [
       "Most businesses know how many leads they get. Few know where those leads are lost.",
@@ -128,9 +128,9 @@ export const services: Service[] = [
     "tiers": [
       [
         "Price",
-        "$149",
-        "$299",
-        "$499"
+        "US$149",
+        "US$299",
+        "US$499"
       ],
       [
         "Delivery",
@@ -181,7 +181,7 @@ export const services: Service[] = [
     "slug": "weekly-business-review-dashboard",
     "thumb": "dashboard",
     "title": "Weekly Business Review (WBR) KPI dashboard for your leadership team",
-    "from": "From $149",
+    "from": "From US$149",
     "delivery": "4 days delivery",
     "intro": [
       "Your leadership team should not have to dig through five spreadsheets every Monday to know how the business did last week.",
@@ -196,15 +196,15 @@ export const services: Service[] = [
       "A metric dictionary that explains how every number is calculated"
     ],
     "outro": [
-      "I built this for an Australian migration agency handling 1,000+ leads a month, pulling from GoHighLevel, GA4, Meta Ads and Google Sheets. Weekly reporting went from hours to minutes.",
+      "I built this for an Australian migration agency handling [result: leads per month] a month, pulling from GoHighLevel, GA4, Meta Ads and Google Sheets. Weekly reporting went from [result: time before] to [result: time after].",
       "Works with Looker Studio or Google Sheets, and with GoHighLevel, HubSpot, GA4, Meta and Google Ads."
     ],
     "tiers": [
       [
         "Price",
-        "$149",
-        "$299",
-        "$499"
+        "US$149",
+        "US$299",
+        "US$499"
       ],
       [
         "Delivery",
@@ -255,7 +255,7 @@ export const services: Service[] = [
     "slug": "finance-reconciliation-dashboard",
     "thumb": "sheet",
     "title": "Google Sheets finance dashboard with Apps Script data reconciliation",
-    "from": "From $99",
+    "from": "From US$99",
     "delivery": "3 days delivery",
     "intro": [
       "Your bank, invoices and accounting exports never line up, month-end takes days of copy-paste, and you only find overdue invoices when cash is already tight.",
@@ -276,9 +276,9 @@ export const services: Service[] = [
     "tiers": [
       [
         "Price",
-        "$99",
-        "$249",
-        "$499"
+        "US$99",
+        "US$249",
+        "US$499"
       ],
       [
         "Delivery",
@@ -323,7 +323,7 @@ export const services: Service[] = [
     "slug": "ai-lead-follow-up-automation",
     "thumb": "alert",
     "title": "AI workflow automation for lead follow-up and CRM updates with n8n",
-    "from": "From $120",
+    "from": "From US$120",
     "delivery": "3 days delivery",
     "intro": [
       "Leads wait hours for a reply, your team copies data between tools, and follow-ups get forgotten. Every manual step costs you booked calls.",
@@ -344,9 +344,9 @@ export const services: Service[] = [
     "tiers": [
       [
         "Price",
-        "$120",
-        "$350",
-        "$750"
+        "US$120",
+        "US$350",
+        "US$750"
       ],
       [
         "Delivery",
@@ -409,7 +409,7 @@ export const services: Service[] = [
     "slug": "lead-tracking-dashboard",
     "thumb": "bars",
     "title": "GoHighLevel + GA4 + Meta Ads lead tracking dashboard in Looker Studio",
-    "from": "From $99",
+    "from": "From US$99",
     "delivery": "3 days delivery",
     "intro": [
       "GoHighLevel says one thing, GA4 says another, and Meta Ads takes credit for everything. You can't see which campaign books appointments, so ad budget gets wasted.",
@@ -424,15 +424,15 @@ export const services: Service[] = [
       "Plain-English 'biggest problem / next step' notes"
     ],
     "outro": [
-      "Proof: I built this for an agency spending $10K/month on ads. 5,200+ leads and 3,300+ appointments attributed, CPL $7.45, cost per appointment $11.58, weekly reporting cut from hours to seconds.",
+      "Proof: I built this for an agency spending [result: monthly ad spend] on ads. [result: leads] leads and [result: appointments] appointments attributed, CPL [result], cost per appointment [result], weekly reporting cut from [result: time before] to [result: time after].",
       "For agencies, coaches, clinics, real estate and other service businesses on GoHighLevel."
     ],
     "tiers": [
       [
         "Price",
-        "$99",
-        "$299",
-        "$599"
+        "US$99",
+        "US$299",
+        "US$599"
       ],
       [
         "Delivery",
