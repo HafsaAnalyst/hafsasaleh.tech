@@ -30,7 +30,7 @@ const sliders = [
   </div>
 
   <div class="model-grid">
-    <ChartCard chart="funnel" title="Funnel today and at your target show rate" sub="Grey: today. Indigo: at the target show rate. Per month." />
+    <ChartCard chart="funnel" title="Funnel today and at your target show rate" sub="Light grey: today. Dark: at your target show rate. Per month." />
     <ChartCard chart="gap" title="Show rate by days between booking and appointment" sub="Sample data">
       <label class="chip-toggle toggle gap-toggle"><input type="checkbox" name="gap-after" /><span>Show with follow-up workflow</span></label>
     </ChartCard>
@@ -59,7 +59,7 @@ const sliders = [
   .workflow { margin-top: 22px; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
   .workflow ol { list-style: none; padding: 0; margin-top: 14px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; counter-reset: wf; }
   .workflow li { position: relative; padding: 14px; border-radius: 12px; background: var(--surface-2); counter-increment: wf; display: flex; flex-direction: column; gap: 4px; }
-  .workflow li::before { content: counter(wf); font-family: var(--font-display); font-weight: 800; color: var(--accent-ink); font-size: 14px; }
+  .workflow li::before { content: counter(wf); font-family: var(--font-display); font-weight: 800; color: var(--muted); font-size: 14px; }
   .workflow li:not(:last-child)::after { content: '→'; position: absolute; right: -10px; top: 50%; transform: translate(50%, -50%); color: var(--muted); font-weight: 700; z-index: 1; }
   .workflow b { font-family: var(--font-display); }
   .workflow span { font-size: 14px; color: var(--muted); }

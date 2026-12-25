@@ -12,12 +12,12 @@ const dx = (i: number) => 112 + i * 16.5;
 
 // Model 4: waterfall bars (y top, y bottom) on a 0..100 scale mapped to px
 const wf = [
-  { l: 'Reported', a: 14, b: 108, c: 'f-accent', v: '' },
+  { l: 'Reported', a: 14, b: 108, c: 'f-data', v: '' },
   { l: 'Double', a: 14, b: 27, c: 'f-bad', v: '−' },
   { l: 'Unpaid', a: 27, b: 36, c: 'f-bad', v: '−' },
   { l: 'Refund', a: 36, b: 42, c: 'f-bad', v: '−' },
   { l: 'Missing', a: 32, b: 42, c: 'f-good', v: '+' },
-  { l: 'Bank', a: 32, b: 108, c: 'f-accent', v: '' },
+  { l: 'Bank', a: 32, b: 108, c: 'f-data', v: '' },
 ];
 const wx = (i: number) => 14 + i * 44;
 // running total after each bar: the dashed connector carries it to the next bar
@@ -35,7 +35,7 @@ const levels = [14, 27, 36, 42, 32];
       <text x="8" y="90" class="mp-t">With follow-up</text>
       <text x="8" y="104" class="mp-s">8 of 10 show</text>
       {dots.map((i) => (i < after
-        ? <circle cx={dx(i)} cy="94" r="6.5" class={i === today ? 'f-accent mp-pop' : 'f-good'} />
+        ? <circle cx={dx(i)} cy="94" r="6.5" class={i === today ? 'f-good mp-pop' : 'f-good'} />
         : <circle cx={dx(i)} cy="94" r="5.5" class="mp-miss" />))}
       <path d={`M${dx(today)} 50 V 84`} class="mp-arrow" />
       <text x={dx(today)} y="70" dx="9" class="mp-s">recovered</text>
@@ -61,7 +61,7 @@ const levels = [14, 27, 36, 42, 32];
       <path d="M24 118 L268 14" class="mp-random" />
       <path d="M24 118 C 60 50, 130 22, 268 14" class="mp-curve" />
       <path d="M73 97 V 66" class="mp-arrow" />
-      <circle cx="72" cy="63" r="5" class="f-accent mp-ring" />
+      <circle cx="72" cy="63" r="5" class="f-data mp-ring" />
       <circle cx="72" cy="97.5" r="4" class="f-spend mp-ring" />
       <text x="112" y="54" class="mp-s mp-strong">Called by score</text>
       <text x="168" y="88" class="mp-s">Called at random</text>
@@ -95,12 +95,12 @@ const levels = [14, 27, 36, 42, 32];
   /* a background-coloured outline keeps labels readable where they cross a line */
   .mp-s { paint-order: stroke; stroke: var(--surface-2); stroke-width: 3px; stroke-linejoin: round; }
   .mp-miss { fill: none; stroke: var(--bad); stroke-width: 1.8; stroke-dasharray: 2.5 2; }
-  .mp-pop { stroke: var(--surface); stroke-width: 2; }
+  .mp-pop { stroke: var(--ink); stroke-width: 2; }
   .mp-arrow { stroke: var(--ink-2); stroke-width: 1.4; marker-end: none; stroke-dasharray: 3 3; }
-  .mp-band { fill: var(--accent); fill-opacity: .1; stroke: var(--accent); stroke-opacity: .35; stroke-dasharray: 3 3; }
-  .mp-area-a { stop-color: var(--accent); stop-opacity: .38; }
-  .mp-area-b { stop-color: var(--accent); stop-opacity: .02; }
-  .mp-curve { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+  .mp-band { fill: var(--data); fill-opacity: .08; stroke: var(--data); stroke-opacity: .35; stroke-dasharray: 3 3; }
+  .mp-area-a { stop-color: var(--data); stop-opacity: .3; }
+  .mp-area-b { stop-color: var(--data); stop-opacity: .02; }
+  .mp-curve { fill: none; stroke: var(--data); stroke-width: 3; stroke-linecap: round; }
   .mp-random { fill: none; stroke: var(--c-spend); stroke-width: 2; stroke-dasharray: 5 4; }
   .mp-ring { stroke: var(--surface); stroke-width: 2; }
   .mp-axis { stroke: var(--axis); stroke-width: 1; }

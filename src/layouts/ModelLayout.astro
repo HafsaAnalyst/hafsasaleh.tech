@@ -63,14 +63,27 @@ const schema = [
       {model.gallery.length > 0 && (
         <div class="gallery">
           <p class="sample-label">Demo builds, illustrative data</p>
-          <div class:list={['shots', `n${Math.min(model.gallery.length, 4)}`]}>
-            {model.gallery.map((g) => (
-              <figure>
-                <a href={g.src} data-zoom={g.caption} aria-label={`Enlarge: ${g.caption}`}><img src={g.src} alt={g.alt} loading="lazy" decoding="async" width="1200" height="900" /></a>
-                <figcaption>{g.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+          {(() => {
+            const [lead, ...rest] = model.gallery;
+            return (
+              <>
+                <figure class="lead-shot">
+                  <a href={lead.src} data-zoom={lead.caption} aria-label={`Open full size: ${lead.caption}`}><img src={lead.src} alt={lead.alt} loading="lazy" decoding="async" width={lead.w} height={lead.h} /></a>
+                  <figcaption>{lead.caption} <span class="zoom-hint">Click or tap to open full size.</span></figcaption>
+                </figure>
+                {rest.length > 0 && (
+                  <div class="shots">
+                    {rest.map((g) => (
+                      <figure>
+                        <a href={g.src} data-zoom={g.caption} aria-label={`Open full size: ${g.caption}`}><img src={g.src} alt={g.alt} loading="lazy" decoding="async" width={g.w} height={g.h} /></a>
+                        <figcaption>{g.caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
+              </>
+            );
+          })()}
           <dialog class="zoom" aria-label="Enlarged screenshot">
             <button type="button" class="zoom-close" aria-label="Close">✕ Close</button>
             <img alt="" />
@@ -84,9 +97,10 @@ const schema = [
       <h2 id="result">Result</h2>
       {model.result ? (
         <div class="result-block">
-          <p class="eyebrow">Real result, from client work</p>
+          <p class="eyebrow">Result from my work</p>
           <p class="big">{model.result.big}</p>
           <p>{model.result.text}</p>
+          <p class="small result-src">{model.result.source}</p>
           <p class="small" style="margin-top:10px;color:#a9b2c8">Separate from the demo above, which runs on sample data.</p>
         </div>
       ) : (
@@ -125,19 +139,22 @@ const schema = [
   .cost-list li::before { content: '−'; position: absolute; left: 18px; top: 14px; font-weight: 800; color: var(--bad); font-size: 20px; line-height: 1.2; }
   .built-list li::before { content: '✓'; position: absolute; left: 18px; top: 15px; font-weight: 800; color: var(--good); }
   .gallery { margin-top: 30px; }
-  .shots { display: grid; gap: 16px; margin-top: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .shots.n1 { grid-template-columns: minmax(0, 760px); }
+  .lead-shot { margin: 14px 0 0; }
+  .lead-shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 10px 30px -18px rgba(11, 18, 48, .45); }
+  .lead-shot figcaption, .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .zoom-hint { white-space: nowrap; }
+  .shots { display: grid; gap: 14px; margin-top: 22px; grid-template-columns: repeat(auto-fill, minmax(200px, 260px)); }
   .shots figure { margin: 0; }
-  .shots img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid var(--line); }
-  .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
   .result-block { margin-top: 20px; max-width: 760px; }
   .result-block p:not(.eyebrow):not(.big) { font-size: 18px; margin-top: 8px; }
+  .result-block p.result-src { font-size: 14px; font-weight: 600; color: #d6dbea; margin-top: 4px; }
   .method { margin-top: 20px; max-width: 760px; }
   .method p:last-child { margin-top: 8px; }
   .next-model { margin-top: 32px; text-align: right; }
-  @media (max-width: 640px) { .shots { grid-template-columns: 1fr; } }
-  .shots a { display: block; border-radius: 12px; cursor: zoom-in; }
-  .shots a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 640px) { .shots { grid-template-columns: 1fr 1fr; } }
+  .shots a, .lead-shot a { display: block; border-radius: 12px; cursor: zoom-in; }
+  .shots a:focus-visible, .lead-shot a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .zoom { margin: auto; width: min(1200px, 94vw); max-height: 92vh; padding: 14px; border: 0; border-radius: 16px; background: var(--surface); color: var(--ink); overflow: auto; }
   .zoom::backdrop { background: rgba(11, 18, 48, .78); }
   .zoom img { display: block; width: 100%; height: auto; max-height: calc(92vh - 120px); object-fit: contain; border-radius: 10px; }

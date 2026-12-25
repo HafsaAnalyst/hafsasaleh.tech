@@ -52,7 +52,7 @@ import ChartCard from '../ChartCard.astro';
   .rank th, .rank td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
   .rank th { font-size: 12px; color: var(--muted); font-weight: 600; }
   .rank tr { position: relative; background: var(--surface); }
-  .rank :global(.score) { display: inline-block; min-width: 38px; padding: 2px 6px; border-radius: 6px; text-align: center; font-weight: 700; background: color-mix(in srgb, var(--accent) calc(var(--s) * 1%), var(--surface-2)); color: var(--ink); }
+  .rank :global(.score) { display: inline-block; min-width: 38px; padding: 2px 6px; border-radius: 6px; text-align: center; font-weight: 700; background: color-mix(in srgb, var(--data) calc(var(--s) * .3%), var(--surface-2)); color: var(--ink); }
   :global(.leak-line) { stroke: var(--bad); }
 </style>
 

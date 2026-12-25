@@ -50,7 +50,7 @@ export function mount(root: HTMLElement) {
       el('text', { x: x(N * 0.22) + 6, y: y(leaky.curve[Math.round(N * 0.22)]) + 16, class: 'lbl halo' }, svg).textContent = 'Leaky score';
       if (!reduceMotion()) animateDraw(lp as SVGPathElement);
     }
-    const hp = path(honest.curve, 's-accent');
+    const hp = path(honest.curve, 's-data');
     if (!reduceMotion()) animateDraw(hp as SVGPathElement);
     if (W >= 500) {
       el('text', { x: W - m.r + 6, y: y(1) + 4, class: 'lbl halo' }, svg).textContent = 'Model score';
@@ -61,7 +61,7 @@ export function mount(root: HTMLElement) {
     el('text', { x: x(N * 0.62), y: y(0.62) + 18, class: 'halo' }, svg).textContent = 'Random calling';
     // marker at n
     el('line', { x1: x(n), x2: x(n), y1: m.t, y2: H - m.b, style: 'stroke:var(--ink)', 'stroke-dasharray': '2 3' }, svg);
-    const dot = el('circle', { cx: x(n), cy: y(honest.curve[n]), r: 6, class: 'f-accent', stroke: 'white', 'stroke-width': 2 }, svg);
+    const dot = el('circle', { cx: x(n), cy: y(honest.curve[n]), r: 6, class: 'f-data', stroke: 'white', 'stroke-width': 2 }, svg);
     bindTip(dot, tip, () => `<b>Top ${n} leads called</b><br>${pct(honest.curve[n])} of paying clients reached<br>Random: ${pct(n / N)}`, `Top ${n} leads reach ${pct(honest.curve[n])} of paying clients`);
     q('[data-summary="gains"]').textContent =
       `The model line rises faster than random calling: the top 20% of leads by score hold ${pct(honest.curve[100])} of all paying clients in this sample, against 20% if you called at random.`;
@@ -85,7 +85,7 @@ export function mount(root: HTMLElement) {
     const x = scale(0, 1, 0, W - labelW - valW);
     bandRows.forEach((b, i) => {
       el('text', { x: 0, y: i * rowH + rowH / 2 + 4, class: 'lbl' }, svg).textContent = b.label;
-      const r = el('rect', { x: labelW, y: i * rowH + 9, height: rowH - 18, rx: 4, width: Math.max(2, x(b.rate)), class: 'f-accent', 'fill-opacity': 1 - i * 0.15 }, svg);
+      const r = el('rect', { x: labelW, y: i * rowH + 9, height: rowH - 18, rx: 4, width: Math.max(2, x(b.rate)), class: 'f-data', 'fill-opacity': 1 - i * 0.15 }, svg);
       bindTip(r, tip, () => `<b>${b.label} of scores</b><br>${b.conv} of ${b.n} converted (${pct(b.rate)})`, `${b.label}: ${pct(b.rate)}`);
       el('text', { x: labelW + x(b.rate) + 8, y: i * rowH + rowH / 2 + 4, class: 'val' }, svg).textContent = pct(b.rate);
     });

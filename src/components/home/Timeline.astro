@@ -17,19 +17,20 @@ import { steps } from '../../data/content';
 
 <style>
   .tl { position: relative; margin: 36px 0 0; }
-  .tl-list { list-style: none; padding: 0; margin: 0; perspective: 900px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
-  .tl-line { position: absolute; left: 20px; right: 20px; top: 19px; height: 2px; background: var(--accent); transform-origin: left center; }
+  .tl-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+  .tl-line { position: absolute; left: 20px; right: 20px; top: 19px; height: 2px; background: var(--data); transform-origin: left center; }
   .tl li { position: relative; }
   .tl-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #fff; font-family: var(--font-display); font-weight: 800;
     /* a lit sphere */
-    background: radial-gradient(circle at 34% 28%, #a5b4fc 0, #4f46e5 34%, #4338ca 70%, #312e81 100%);
-    box-shadow: 0 8px 14px -6px rgba(67, 56, 202, .65), inset 0 -3px 6px rgba(0, 0, 0, .25); }
+    background: radial-gradient(circle at 34% 28%, #94a3b8 0, #2d3a5c 36%, #1e2742 72%, #0b1230 100%);
+    box-shadow: 0 8px 14px -6px rgba(11, 18, 48, .55), inset 0 -3px 6px rgba(0, 0, 0, .25); }
+  :global(:root[data-theme="dark"]) .tl-dot { color: #0b1230; background: radial-gradient(circle at 34% 28%, #fff 0, #d5dbe8 40%, #94a3b8 100%); box-shadow: 0 8px 14px -6px rgba(0, 0, 0, .6); }
   .tl h3 { margin-top: 14px; font-size: 19px; }
   .tl p { margin-top: 6px; color: var(--muted); font-size: 15px; }
 
   /* Draw-on-scroll: only when JS has armed it, so content never hides without JS */
   .tl.armed .tl-line { transform: scaleX(0); transition: transform 600ms ease-out; }
-  .tl.armed li { opacity: 0; transform: rotateX(-70deg) translateZ(-30px); transform-origin: 50% 0; transition: opacity 450ms ease-out, transform 600ms cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i) * 110ms); }
+  .tl.armed li { opacity: 0; transform: perspective(700px) rotateX(-70deg); transform-origin: 50% 0; transition: opacity 450ms ease-out, transform 600ms cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i) * 110ms); }
   .tl.armed.in .tl-line { transform: none; }
   .tl.armed.in li { opacity: 1; transform: none; }
 

@@ -11,7 +11,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       <svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true">
         <rect x="1" y="12" width="5" height="9" rx="1.5" fill="var(--c-meta)" />
         <rect x="8.5" y="7" width="5" height="14" rx="1.5" fill="var(--c-organic)" />
-        <rect x="16" y="1" width="5" height="20" rx="1.5" fill="var(--accent)" />
+        <rect x="16" y="1" width="5" height="20" rx="1.5" fill="var(--data)" />
       </svg>
       {site.name}
     </a>
@@ -49,10 +49,6 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   .theme-btn svg { grid-area: 1 / 1; }
   .i-sun { display: none; }
   .i-moon { display: block; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .i-sun { display: block; }
-    :root:not([data-theme="light"]) .i-moon { display: none; }
-  }
   :root[data-theme="dark"] .i-sun { display: block; }
   :root[data-theme="dark"] .i-moon { display: none; }
   :root[data-theme="light"] .i-sun { display: none; }
@@ -72,10 +68,23 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 </style>
 
 <script>
+  // Phones/tablets: tuck the two-row header away on scroll down, bring it back on scroll up
+  const top = document.querySelector<HTMLElement>('.site-top');
+  if (top) {
+    const narrow = matchMedia('(max-width: 900px)');
+    let lastY = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      if (!narrow.matches || y < 140 || y < lastY - 4 || top.contains(document.activeElement)) top.classList.remove('tucked');
+      else if (y > lastY + 4) top.classList.add('tucked');
+      lastY = y;
+    }, { passive: true });
+  }
+
   const btn = document.getElementById('theme-toggle');
   btn?.addEventListener('click', () => {
     const root = document.documentElement;
-    const showing = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const showing = root.dataset.theme === 'dark' ? 'dark' : 'light'; // light is the default
     const next = showing === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('theme', next); } catch (e) {}

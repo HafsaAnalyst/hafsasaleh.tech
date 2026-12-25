@@ -33,10 +33,10 @@ const expect = [
   </div>
 
   <section class="wrap section" aria-labelledby="results-h">
-    <h2 id="results-h">Results from client work</h2>
+    <h2 id="results-h">Results from my work</h2>
     <ul class="results" role="list">
       {proof.map((p) => (
-        <li><b>{p.display}</b><span>{p.label}</span></li>
+        <li><b>{p.display}</b><span>{p.label}</span><span class="r-src">{p.source}</span></li>
       ))}
     </ul>
   </section>
@@ -86,10 +86,11 @@ const expect = [
   .results b { font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 34px); font-weight: 800; color: #fff; letter-spacing: -.02em; white-space: nowrap; }
   @media (max-width: 860px) { .results { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 420px) { .results { grid-template-columns: 1fr; } }
+  .results .r-src { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; color: #d6dbea; }
   .story { max-width: 760px; }
   .story p { margin-top: 16px; font-size: 18px; line-height: 1.7; }
   .story a { color: var(--accent-ink); }
   .ticks { list-style: none; padding: 0; margin: 20px 0 0; border-top: 1px solid var(--line); max-width: 860px; }
   .ticks li { position: relative; padding: 16px 0 16px 30px; border-bottom: 1px solid var(--line); }
-  .ticks li::before { content: '✓'; position: absolute; left: 2px; top: 16px; color: var(--accent-ink); font-weight: 700; }
+  .ticks li::before { content: '✓'; position: absolute; left: 2px; top: 16px; color: var(--ink-2); font-weight: 700; }
 </style>

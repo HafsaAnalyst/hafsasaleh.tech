@@ -50,7 +50,7 @@ const previews = models.slice(1);
   <section class="wrap section" aria-labelledby="problems-h">
     <div class="section-head">
       <p class="eyebrow">Four common gaps</p>
-      <h2 id="problems-h">Where does your revenue go missing?</h2>
+      <h2 id="problems-h">Where revenue goes missing</h2>
       <p>Pick the one that sounds like your business. Each opens an interactive model with sample data.</p>
     </div>
     <ul class="problems" role="list">
@@ -70,11 +70,12 @@ const previews = models.slice(1);
   <section class="wrap section" id="model-1" aria-labelledby="m1-h">
     <div class="section-head">
       <p class="eyebrow">Model 1 · Ad-to-Revenue Attribution</p>
-      <h2 id="m1-h">Which channel really brings in paying clients?</h2>
+      <h2 id="m1-h">Which channel really pays?</h2>
       <p>Switch between first touch, last touch and linear credit. Revenue moves between channels; the total stays the same, and revenue with no known source is always shown.</p>
     </div>
     <AttributionModel />
-    <p class="more-link"><a href="/projects/ad-to-revenue-attribution/">What I build for this, and the real result →</a></p>
+    <a class="btn btn-primary m1-full" href="/projects/ad-to-revenue-attribution/#model">See the full model</a>
+    <p class="more-link"><a href="/projects/ad-to-revenue-attribution/">What I build for this, and the result →</a></p>
   </section>
 
   <!-- 5. Model previews -->
@@ -100,29 +101,35 @@ const previews = models.slice(1);
   <section class="wrap section" aria-labelledby="ba-h">
     <div class="section-head">
       <p class="eyebrow">Before and after</p>
-      <h2 id="ba-h">Three reports that disagree, or one you can trust</h2>
+      <h2 id="ba-h">One report you can trust</h2>
       <p>Drag the handle to compare. Every number here is sample data.</p>
     </div>
+    <details class="fold" open data-fold><summary class="fold-sum btn">Show the comparison</summary>
     <BeforeAfter />
+    </details>
   </section>
 
   <!-- 7. Process -->
   <section class="wrap section" aria-labelledby="process-h">
     <div class="section-head">
       <p class="eyebrow">How it works</p>
-      <h2 id="process-h">From a free check to a report that runs on its own</h2>
+      <h2 id="process-h">From free check to live report</h2>
     </div>
+    <details class="fold" open data-fold><summary class="fold-sum btn">Show the four steps</summary>
     <Timeline />
+    </details>
   </section>
 
   <!-- Lost revenue calculator -->
   <section class="wrap section" id="calculator" aria-labelledby="calc-h">
     <div class="section-head">
       <p class="eyebrow">Lost revenue calculator</p>
-      <h2 id="calc-h">What could the gaps be costing you?</h2>
+      <h2 id="calc-h">What the gaps cost you</h2>
       <p>Put in your own monthly numbers. You get two estimates, with the formula behind each one.</p>
     </div>
+    <details class="fold" open data-fold><summary class="fold-sum btn">Open the calculator</summary>
     <LostRevenueCalc />
+    </details>
   </section>
 
   <!-- 8. Services, FAQ, booking -->
@@ -130,13 +137,13 @@ const previews = models.slice(1);
     <div class="section-head">
       <p class="eyebrow">Services</p>
       <h2 id="services-h">What I build</h2>
-      <p>Fixed prices in US$, agreed before work starts. Everything is built in your own accounts.</p>
+      <p>Prices in US$, confirmed before work starts. Everything is built in your own accounts.</p>
     </div>
     <ul class="svc-list" role="list">
       {services.map((s) => (
         <li>
           <a href={s.href} class="svc">
-            <span class="svc-t">{s.t}</span>
+            <span class="svc-t">{s.t}{s.badge && <span class="badge">{s.badge}</span>}</span>
             <span class="svc-d">{s.d}</span>
             <span class="svc-p">{s.price}</span>
           </a>
@@ -166,6 +173,11 @@ const previews = models.slice(1);
   </div>
 </BaseLayout>
 
+<script is:inline>
+  // Phones: start the long optional sections folded (they stay open on wider screens and without JS)
+  if (matchMedia('(max-width: 767px)').matches) document.querySelectorAll('[data-fold]').forEach(function (d) { d.open = false; });
+</script>
+
 <style>
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 4vw, 56px); align-items: center; padding-block: clamp(40px, 6vw, 80px) 0; }
   .hero h1 { margin-top: 14px; }
@@ -177,7 +189,7 @@ const previews = models.slice(1);
   .problem { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); text-decoration: none; color: var(--ink); }
   .problem:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 24px -18px rgba(79, 70, 229, .6); }
   .problem:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .problem-n { font-size: 13px; font-weight: 700; color: var(--accent-ink); letter-spacing: .04em; text-transform: uppercase; }
+  .problem-n { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
   .problem-q { font-family: var(--font-display); font-size: clamp(19px, 2vw, 23px); font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
   .problem-m { margin-top: auto; font-size: 15px; font-weight: 600; color: var(--muted); }
   .problem:hover .problem-m { color: var(--accent-ink); }
@@ -200,7 +212,36 @@ const previews = models.slice(1);
   .svc-t { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
   .svc-d { color: var(--muted); }
   .svc-p { font-weight: 700; font-size: 15px; text-align: right; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 10px; padding: 3px 9px; border-radius: 999px; background: var(--data); color: var(--surface); font: 700 11px var(--font-body); letter-spacing: .04em; text-transform: uppercase; }
   @media (max-width: 760px) { .svc { grid-template-columns: 1fr; } .svc-p { text-align: left; white-space: normal; } }
 
   .faq { margin-top: 28px; max-width: 820px; }
+
+  /* Phones: a shorter homepage. Model 1 keeps its controls, insight, totals and
+     revenue chart, with a button to the full model; the other three become
+     compact cards. Desktop and tablet are unchanged. */
+  .m1-full { display: none; }
+  .fold-sum { display: none; }
+  .fold-sum::-webkit-details-marker { display: none; }
+  @media (max-width: 767px) {
+    #model-1 :global(.chart-card:has([data-chart="sankey"])),
+    #model-1 :global(.chart-card:has([data-chart="cost"])),
+    #model-1 :global(.chart-card:has([data-chart="monthly"])) { display: none; }
+    .m1-full { display: flex; justify-content: center; margin-top: 18px; }
+    .previews { gap: 10px; margin-top: 20px; }
+    .preview { padding: 16px 18px; gap: 6px; }
+    .preview :global(.mp) { display: none; }
+    .preview p { font-size: 15px; }
+    .problems { gap: 10px; margin-top: 20px; }
+    .problem { padding: 14px 16px; gap: 4px; }
+    .problem-q { font-size: 17px; }
+    .problem-m { font-size: 14px; }
+    .section { padding-top: 48px; }
+    .fold-sum { display: flex; justify-content: center; text-align: center; list-style: none; margin-top: 4px; cursor: pointer; }
+    .fold[open] > .fold-sum { margin-bottom: 18px; }
+    .svc { padding: 14px 2px; gap: 4px; }
+    .svc-d { display: none; }
+    #model-1 :global(.model-head .muted) { display: none; }
+    .section-head p { font-size: 16px; }
+  }
 </style>

@@ -57,7 +57,7 @@ export function mount(root: HTMLElement) {
         g = el('g', { 'data-i': i, transform: `translate(0,${i * groupH})` }, svg!);
         el('text', { x: 0, y: rowH - 6, class: 'lbl' }, g).textContent = s.k;
         ['now', 'then'].forEach((k, j) => {
-          const r = el('rect', { x: labelW, y: j * rowH + 4, height: rowH - 8, rx: 4, width: 0, class: (j ? 'f-accent' : 'f-spend') + ' bar-' + k }, g!);
+          const r = el('rect', { x: labelW, y: j * rowH + 4, height: rowH - 8, rx: 4, width: 0, class: (j ? 'f-data' : 'f-data-soft') + ' bar-' + k }, g!);
           const gg = g!;
           bindTip(r, tip, () => gg.dataset['tip' + j] ?? '');
           el('text', { y: j * rowH + rowH / 2 + 4, class: 'val val-' + k }, g!);
@@ -99,7 +99,7 @@ export function mount(root: HTMLElement) {
         el('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }, svg!).textContent = pct(v);
       });
       GAP.forEach((g, i) => {
-        const r = el('rect', { x: m.l + i * bw + bw * 0.18, width: bw * 0.64, y: y(0), height: 0, rx: 4, class: 'f-accent', 'data-i': i }, svg!);
+        const r = el('rect', { x: m.l + i * bw + bw * 0.18, width: bw * 0.64, y: y(0), height: 0, rx: 4, class: 'f-data', 'data-i': i }, svg!);
         bindTip(r, tip, () => r.dataset.tip ?? '');
         const lt = el('text', { x: m.l + i * bw + bw / 2, y: narrow ? H - 24 : H - 10, 'text-anchor': 'middle' }, svg!);
         if (narrow) {

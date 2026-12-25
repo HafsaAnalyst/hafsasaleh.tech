@@ -35,7 +35,7 @@ import { site } from '../../site';
           <p class="muted">{m.problem}</p>
           <p class="mc-meta">
             <span class="sample-label">Interactive demo, sample data</span>
-            {m.result ? <span class="mc-result">Real result: <b>{m.result.big}</b> {m.result.text}</span> : <span class="mc-result">Method shown, no published result</span>}
+            {m.result ? <span class="mc-result">Result from my work: <b>{m.result.big}</b> {m.result.text}</span> : <span class="mc-result">Method shown, no published result</span>}
           </p>
         </div>
         <span class="mc-go">Open the model <span aria-hidden="true">→</span></span>
@@ -53,8 +53,8 @@ import { site } from '../../site';
   .model-card { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 20px; align-items: start; padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink); text-decoration: none; }
   .model-card:hover { border-color: var(--accent); transform: translateY(-2px); }
   .model-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .mc-n { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--accent-tint); color: var(--accent-ink); font-family: var(--font-display); font-weight: 800; font-size: 22px; }
-  .mc-q { font-size: 15px; font-weight: 600; color: var(--accent-ink); }
+  .mc-n { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--surface-2); color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: 22px; }
+  .mc-q { font-size: 15px; font-weight: 600; color: var(--muted); }
   .model-card h2 { font-size: clamp(22px, 2.4vw, 28px); margin-top: 4px; }
   .mc-body .muted { margin-top: 8px; max-width: 720px; }
   .mc-meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }

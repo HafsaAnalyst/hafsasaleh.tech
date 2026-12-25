@@ -52,18 +52,18 @@ const still = [
           <g>
             <rect x={s.x - 34} y="54" width="68" height="268" rx="12" fill="url(#hf-lane)" class={i === 3 ? 'hf-lane hf-lane-paid' : 'hf-lane'} />
             <line x1={s.x} x2={s.x} y1="62" y2="314" class="hf-rail" />
-            <text x={s.x} y="40" text-anchor="middle" class="hf-stage">{s.l}</text>
+            <text x={s.x} y="40" text-anchor="middle" class={i === 3 ? 'hf-stage hf-stage-paid' : 'hf-stage'}>{s.l}</text>
           </g>
         ))}
       </g>
       <g class="hf-sources">
         {sources.map((s) => (
           <g>
-            <!-- extruded block: a darker side under the face -->
-            <rect x="8" y={s.y - 11} width="92" height="30" rx="8" class={`hf-src-side f-${s.k}`} />
+            <!-- neutral extruded chip; a small dot keys the channel colour -->
+            <rect x="8" y={s.y - 11} width="92" height="30" rx="8" class="hf-src-side" />
             <rect x="8" y={s.y - 15} width="92" height="30" rx="8" class="hf-src-face" />
-            <rect x="8" y={s.y - 15} width="92" height="30" rx="8" class={`hf-src f-${s.k}`} />
-            <text x="54" y={s.y + 5} text-anchor="middle" class="hf-src-label">{s.l}</text>
+            <circle cx="22" cy={s.y} r="4" class={`f-${s.k}`} />
+            <text x="58" y={s.y + 5} text-anchor="middle" class="hf-src-label">{s.l}</text>
             <path d={`M100 ${s.y} C 160 ${s.y}, 170 188, 222 188`} class="hf-path" />
           </g>
         ))}
@@ -86,7 +86,7 @@ const still = [
       <li><span class="hf-ball f-meta-bg" aria-hidden="true"></span>Lead with a known source</li>
       <li><span class="hf-ball f-unknown-bg" aria-hidden="true"></span>Source unknown</li>
       <li><span class="hf-drop" aria-hidden="true">↓</span>Dropped out</li>
-      <li><span class="hf-drop" aria-hidden="true">↑</span>Paid</li>
+      <li><span class="hf-drop hf-up" aria-hidden="true">↑</span>Paid</li>
     </ul>
     <button type="button" class="hf-pause" data-pause aria-pressed="false" hidden>Pause animation</button>
   </figcaption>
@@ -106,23 +106,24 @@ const still = [
   .hf-lane-a { stop-color: var(--surface-2); stop-opacity: .9; }
   .hf-lane-b { stop-color: var(--surface-2); stop-opacity: .25; }
   .hf-lane { stroke: var(--line); stroke-width: 1; }
-  .hf-lane-paid { stroke: var(--good); stroke-opacity: .45; }
+  .hf-lane-paid { stroke: var(--good); stroke-width: 2; }
   .hf-rail { stroke: var(--grid); stroke-width: 2; stroke-dasharray: 3 5; }
   .hf-stage { font: 700 14px var(--font-display); fill: var(--ink); }
-  .hf-src-side { opacity: .55; }
-  .hf-src-face { fill: var(--surface); }
-  .hf-src { opacity: .2; }
+  .hf-src-side { fill: var(--line-2); }
+  .hf-src-face { fill: var(--surface-2); stroke: var(--line-2); stroke-width: 1; }
+  .hf-stage-paid { fill: var(--good); }
   .hf-src-label { font: 600 13px var(--font-body); fill: var(--ink); }
   .hf-path { fill: none; stroke: var(--grid); stroke-width: 1.5; }
   .hero-flow figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-top: 6px; }
-  .hf-legend { margin: 0; padding: 0; list-style: none; font-size: 13px; }
+  .hf-legend { margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--ink-2); }
   .hf-legend li { display: inline-flex; align-items: center; }
   .hf-legend li::before, .hf-legend li::after { content: none; }
   .hf-ball { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; box-shadow: inset -2px -2px 3px rgba(0, 0, 0, .3), inset 2px 2px 3px rgba(255, 255, 255, .45); }
+  .hf-up { color: var(--good); }
   .f-meta-bg { background: var(--c-meta); }
   .f-unknown-bg { background: var(--c-unknown); }
-  .hf-drop { display: inline-block; width: 12px; color: var(--muted); font-weight: 700; margin-right: 6px; }
-  .hf-pause { font: inherit; font-size: 13px; font-weight: 600; color: var(--accent-ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
+  .hf-drop { display: inline-block; width: 12px; color: var(--ink-2); font-weight: 700; margin-right: 6px; }
+  .hf-pause { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink-2); background: none; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
   .hf-pause:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 

@@ -102,7 +102,7 @@ export function mount(root: HTMLElement) {
       t.textContent = W < 560 ? `${LABEL[ln.c]}` : `${LABEL[ln.c]} ${Math.round(sum.byCh[ln.c].leads)}`;
     });
     right.forEach((rn, i) => {
-      const r = el('rect', { x: xR, y: rn.y, width: nodeW, height: Math.max(1, rn.h), rx: 3, class: rn.st === 3 ? 'f-accent' : 'f-muted' }, svg);
+      const r = el('rect', { x: xR, y: rn.y, width: nodeW, height: Math.max(1, rn.h), rx: 3, class: rn.st === 3 ? 'f-good' : 'f-muted' }, svg);
       const rev = chans.reduce((a, c) => a + (rn.st === 3 ? sum.byCh[c].revenueCents : 0), 0);
       bindTip(r, tip, () => `<b>${STAGES[rn.st]}</b><br>${Math.round(stageTot[i])} leads${rn.st === 3 ? `<br>${usd(rev / 100)} revenue` : ''}`);
       const t = el('text', { x: W < 560 ? xR - 6 : xR + nodeW + 8, y: rn.y + rn.h / 2 + 4, 'text-anchor': W < 560 ? 'end' : 'start', class: 'lbl halo' }, svg);
@@ -209,7 +209,7 @@ export function mount(root: HTMLElement) {
       if (last) el('text', { x: x(pts.length - 1) + 8, y: y(last[k]) + 4, class: 'lbl halo' }, svg).textContent = k === 'spend' ? 'Ad spend' : 'Revenue';
     };
     line('spend', 's-spend');
-    line('rev', 's-accent');
+    line('rev', 's-data');
     // crosshair
     const cross = el('line', { y1: m.t, y2: H - m.b, style: 'stroke:var(--axis)', opacity: 0 }, svg);
     const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent', tabindex: 0, 'aria-label': 'Monthly values; use arrow keys' }, svg);

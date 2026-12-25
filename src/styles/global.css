@@ -1,10 +1,12 @@
 /* =====================================================================
    hafsasaleh.tech — "calm analytics product" theme.
-   Brand colours kept from the Insight theme (navy + indigo). Colour is
-   reserved for meaning: indigo for actions, one fixed colour per channel
-   in every chart, grey for "source unknown".
-   Three theme states: bare :root is light; the media query covers an OS set
-   to dark (unless the viewer chose light); [data-theme] lets the toggle win.
+   Colour is reserved for meaning:
+   - solid indigo: primary buttons, links and the active nav item only
+   - green: paid, matched and success only
+   - one fixed colour per channel in every chart; grey = source unknown
+   - non-channel chart series use the neutral --data / --data-soft inks
+   Light is the default for everyone. Dark applies only when the visitor
+   picks it with the toggle ([data-theme="dark"], remembered in localStorage).
    ===================================================================== */
 :root {
   --paper:      #f7f8fb;
@@ -25,14 +27,21 @@
   --shadow-sm:  0 1px 2px rgba(15, 23, 42, .04), 0 2px 10px rgba(15, 23, 42, .04);
   --shadow:     0 1px 2px rgba(15, 23, 42, .05), 0 10px 30px rgba(15, 23, 42, .07);
 
-  /* Channel colours — fixed across every chart (validated for colour-vision
-     deficiency on adjacent pairs, light + dark). Text never wears them. */
+  /* Channel colours — fixed across every chart, legend, filter and the hero.
+     Validated (dataviz validate_palette.js, --pairs all): every pair of the
+     four channels and grey passes colour-vision-deficiency separation and the
+     normal-vision floor, in light and dark. Organic purple is ΔE >= 15 from
+     the indigo accent. Text never wears these; direct labels always present. */
   --c-meta:     #257de0;
-  --c-google:   #f47230;
-  --c-organic:  #00b894;
-  --c-referral: #f2a600;
+  --c-google:   #d9480f;
+  --c-organic:  #9d3aa8;
+  --c-referral: #d4b106;
   --c-unknown:  #94a3b8;
   --c-spend:    #64748b;
+
+  /* Neutral data inks for non-channel series (targets, scores, totals) */
+  --data:       #2d3a5c;
+  --data-soft:  #a3afc2;
 
   /* Chart chrome */
   --grid:       #e7ebf1;
@@ -49,25 +58,14 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0a0f1f; --surface: #111a30; --surface-2: #17213a; --line: #24304d; --line-2: #33415f;
-    --ink: #eef1f8; --ink-2: #c9d0e0; --muted: #aab3c7; --faint: #929cb3;
-    --accent: #818cf8; --accent-ink: #a5b4fc; --accent-tint: rgba(129, 140, 248, .14);
-    --good: #34d399; --bad: #f87171;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3); --shadow: 0 12px 32px rgba(0, 0, 0, .35);
-    --c-meta: #338ced; --c-google: #e76624; --c-organic: #00a888; --c-referral: #d28e05; --c-unknown: #64748b; --c-spend: #94a3b8;
-    --grid: #1f2a44; --axis: #3a4766;
-    color-scheme: dark;
-  }
-}
 :root[data-theme="dark"] {
   --paper: #0a0f1f; --surface: #111a30; --surface-2: #17213a; --line: #24304d; --line-2: #33415f;
   --ink: #eef1f8; --ink-2: #c9d0e0; --muted: #aab3c7; --faint: #929cb3;
   --accent: #818cf8; --accent-ink: #a5b4fc; --accent-tint: rgba(129, 140, 248, .14);
   --good: #34d399; --bad: #f87171;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3); --shadow: 0 12px 32px rgba(0, 0, 0, .35);
-  --c-meta: #338ced; --c-google: #e76624; --c-organic: #00a888; --c-referral: #d28e05; --c-unknown: #64748b; --c-spend: #94a3b8;
+  --c-meta: #338ced; --c-google: #c43c1e; --c-organic: #c45ec0; --c-referral: #bc9700; --c-unknown: #64748b; --c-spend: #94a3b8;
+  --data: #d5dbe8; --data-soft: #55627d;
   --grid: #1f2a44; --axis: #3a4766;
   color-scheme: dark;
 }
@@ -76,6 +74,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 90px; }
+/* Safety net: nothing may make the page scroll sideways (which cuts off the left edge) */
+html, body { overflow-x: clip; }
 body {
   font-family: var(--font-body); font-size: 17px; line-height: 1.65;
   background: var(--paper); color: var(--ink);
@@ -100,7 +100,7 @@ p { text-wrap: pretty; }
 .lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; color: var(--muted); max-width: 640px; }
 .eyebrow {
   font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: .08em;
-  text-transform: uppercase; color: var(--accent-ink);
+  text-transform: uppercase; color: var(--muted);
 }
 .muted { color: var(--muted); }
 .small { font-size: 14px; }
@@ -134,7 +134,8 @@ main { flex: 1; }
 .nav { display: flex; gap: 2px; }
 .nav a { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--muted); text-decoration: none; padding: 8px 13px; border-radius: 999px; white-space: nowrap; }
 .nav a:hover { color: var(--ink); background: var(--surface-2); }
-.nav a[aria-current="page"] { color: var(--accent-ink); background: var(--accent-tint); }
+.nav a[aria-current="page"] { color: #fff; background: #4f46e5; }
+:root[data-theme="dark"] .nav a[aria-current="page"] { color: #0b1230; background: var(--accent); }
 .top-right { display: flex; align-items: center; gap: 10px; }
 
 /* ---------- Buttons ---------- */
@@ -182,7 +183,7 @@ main { flex: 1; }
   border-radius: var(--radius); padding: 28px; background: var(--navy); color: #d6dbea;
   border: 1px solid #1e2a4f;
 }
-.result-block .eyebrow { color: #a5b4fc; }
+.result-block .eyebrow { color: #c7cde3; }
 .result-block h2, .result-block h3, .result-block strong { color: #fff; }
 .result-block .big { font-family: var(--font-display); font-weight: 800; font-size: clamp(36px, 5vw, 54px); letter-spacing: -.035em; color: #fff; line-height: 1.05; }
 
@@ -234,13 +235,13 @@ fieldset.control { border: 0; padding: 0; min-width: 0; }
 .chip-toggle:not(.toggle) input:not(:checked) + span .swatch { opacity: .4; }
 /* On/off toggles: a box that fills when on */
 .chip-toggle.toggle span::before { content: ''; width: 14px; height: 14px; margin-right: 8px; border: 2px solid var(--line-2); border-radius: 4px; flex: 0 0 auto; }
-.chip-toggle.toggle input:checked + span { background: var(--accent-tint); border-color: var(--accent); color: var(--accent-ink); }
-.chip-toggle.toggle input:checked + span::before { background: var(--accent); border-color: var(--accent); }
+.chip-toggle.toggle input:checked + span { background: var(--surface-2); border-color: var(--data); color: var(--ink); }
+.chip-toggle.toggle input:checked + span::before { background: var(--data); border-color: var(--data); }
 .chip-toggle input:focus-visible + span { outline: 2px solid var(--accent); }
 select, input[type="number"] {
   min-height: 42px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface); font-size: 15px;
 }
-input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+input[type="range"] { width: 100%; accent-color: var(--data); min-height: 32px; }
 .slider { display: grid; gap: 4px; }
 .slider-top { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
 .slider-top span:first-child { color: var(--muted); font-weight: 600; }
@@ -251,7 +252,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 32px
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { cursor: pointer; list-style: none; position: relative; padding: 20px 40px 20px 0; font-family: var(--font-display); font-weight: 700; font-size: 18px; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: '+'; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 24px; color: var(--accent-ink); }
+.faq summary::after { content: '+'; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 24px; color: var(--ink-2); }
 .faq details[open] summary::after { content: '−'; }
 .faq p { color: var(--muted); padding-bottom: 20px; }
 .faq a { color: var(--accent-ink); }
@@ -286,18 +287,27 @@ input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 32px
 @media (max-width: 760px) {
   body { font-size: 16px; }
   .nav a { font-size: 14px; padding: 7px 9px; }
+  /* Phones: 16px form text stops iOS zooming in on tap; 44px-tall tap targets */
+  select, input, textarea { font-size: 16px !important; }
+  .viz-table summary { padding-block: 10px; }
+  .site-footer a { display: inline-block; padding-block: 10px; }
+  .site-footer nav { gap: 0 18px; }
 }
+/* Phones: the header slides away while scrolling down and returns on scroll up */
+.site-top { transition: transform 250ms ease; }
+.site-top.tucked { transform: translateY(-100%); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .btn:hover, .btn:active, .btn-primary:hover, .btn-primary:active, .card:hover, .back-btn:hover, [data-tilt]:hover { transform: none !important; }
 }
 
 /* Channel fills/strokes for SVG marks (CSS vars, so dark mode swaps them) */
 .f-meta { fill: var(--c-meta); } .f-google { fill: var(--c-google); } .f-organic { fill: var(--c-organic); }
 .f-referral { fill: var(--c-referral); } .f-unknown { fill: var(--c-unknown); } .f-spend { fill: var(--c-spend); }
-.f-accent { fill: var(--accent); } .f-good { fill: var(--good); } .f-bad { fill: var(--bad); } .f-muted { fill: var(--line-2); }
+.f-accent { fill: var(--accent); } .f-data { fill: var(--data); } .f-data-soft { fill: var(--data-soft); } .f-good { fill: var(--good); } .f-bad { fill: var(--bad); } .f-muted { fill: var(--line-2); }
 .s-meta { stroke: var(--c-meta); } .s-google { stroke: var(--c-google); } .s-organic { stroke: var(--c-organic); }
-.s-referral { stroke: var(--c-referral); } .s-unknown { stroke: var(--c-unknown); } .s-spend { stroke: var(--c-spend); } .s-accent { stroke: var(--accent); }
+.s-referral { stroke: var(--c-referral); } .s-unknown { stroke: var(--c-unknown); } .s-spend { stroke: var(--c-spend); } .s-accent { stroke: var(--accent); } .s-data { stroke: var(--data); } .s-good { stroke: var(--good); }
 .viz [tabindex]:focus { outline: none; }
 .viz [tabindex]:focus-visible { stroke: var(--ink); stroke-width: 2; }
 .viz text.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }

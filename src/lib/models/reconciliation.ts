@@ -32,7 +32,7 @@ export function mount(root: HTMLElement) {
       if (s.total) { lo = 0; hi = v; running = v; }
       else { const next = running + v; lo = Math.min(running, next); hi = Math.max(running, next); running = next; }
       const x0 = m.l + i * bw + bw * 0.14, w = bw * 0.72;
-      const cls = s.total ? 'f-accent' : v < 0 ? 'f-bad' : 'f-good';
+      const cls = s.total ? 'f-data' : v < 0 ? 'f-bad' : 'f-good';
       const r = el('rect', { x: x0, y: y(hi), width: w, height: Math.max(1, y(lo) - y(hi)), rx: 4, class: cls + ' wf-bar', role: 'button', 'data-key': s.key, 'aria-pressed': String(s.key === selected) }, svg);
       if (!reduceMotion()) { r.style.transformOrigin = `${x0}px ${y(lo)}px`; r.style.animation = `wf-grow .45s ease ${i * 70}ms both`; }
       bindTip(r, tip, () => `<b>${s.label}</b><br>${s.total ? '' : v < 0 ? '−' : '+'}${usd(Math.abs(v))}<br>Click to list the records`, `${s.label}: ${s.total ? '' : v < 0 ? 'minus ' : 'plus '}${usd(Math.abs(v))}. Press Enter to list records.`);
@@ -78,7 +78,7 @@ export function mount(root: HTMLElement) {
       return `M${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1}`;
     };
     el('path', { d: arc(0, 1), fill: 'none', style: 'stroke:var(--line)', 'stroke-width': 18, 'stroke-linecap': 'round' }, svg);
-    const fg = el('path', { d: arc(0, wf.matchRate), fill: 'none', class: 's-accent', 'stroke-width': 18, 'stroke-linecap': 'round' }, svg);
+    const fg = el('path', { d: arc(0, wf.matchRate), fill: 'none', class: 's-good', 'stroke-width': 18, 'stroke-linecap': 'round' }, svg);
     if (!reduceMotion()) { const len = (fg as SVGPathElement).getTotalLength(); fg.style.strokeDasharray = `${len}`; fg.style.strokeDashoffset = `${len}`; fg.getBoundingClientRect(); fg.style.transition = 'stroke-dashoffset .6s ease'; fg.style.strokeDashoffset = '0'; }
     el('text', { x: cx, y: cy - 18, 'text-anchor': 'middle', class: 'gauge-num' }, svg).textContent = pct(wf.matchRate);
     el('text', { x: cx, y: cy + 2, 'text-anchor': 'middle' }, svg).textContent = 'match rate';

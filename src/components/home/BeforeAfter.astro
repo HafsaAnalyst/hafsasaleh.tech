@@ -60,9 +60,9 @@ const usd = (v: number) => 'US$' + v.toLocaleString('en-US');
   .ba-panel { grid-area: 1 / 1; padding: clamp(16px, 3vw, 28px); display: flex; flex-direction: column; gap: 14px; }
   .ba-before { background: var(--surface-2); }
   .ba-after { background: var(--surface); clip-path: inset(0 0 0 var(--pos)); border-left: 0; }
-  .ba-stage::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: var(--accent); pointer-events: none; }
+  .ba-stage::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: var(--data); pointer-events: none; }
   .ba-label { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  .ba-after .ba-label { text-align: right; color: var(--accent-ink); }
+  .ba-after .ba-label { text-align: right; color: var(--ink-2); }
   .ba-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .ba-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
   .ba-card b { font-size: 14px; }
@@ -79,7 +79,7 @@ const usd = (v: number) => 'US$' + v.toLocaleString('en-US');
   .ba-sw-meta { --ch: var(--c-meta); } .ba-sw-google { --ch: var(--c-google); } .ba-sw-organic { --ch: var(--c-organic); }
   .ba-sw-referral { --ch: var(--c-referral); } .ba-sw-unknown { --ch: var(--c-unknown); }
   .ba-range { display: block; margin-top: 12px; }
-  .ba-range input { width: 100%; accent-color: var(--accent); min-height: 32px; cursor: ew-resize; }
+  .ba-range input { width: 100%; accent-color: var(--data); min-height: 32px; cursor: ew-resize; }
   .ba-range input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .ba-hint { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
